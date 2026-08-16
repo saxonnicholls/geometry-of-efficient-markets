@@ -1,0 +1,76 @@
+{
+  "FX_minute": {
+    "tag": "minute",
+    "n_sig_2sigma": 0,
+    "n_sig_3sigma": 0,
+    "n_pairs": 91,
+    "max_absZ": 0.96,
+    "top": [
+      {
+        "pair": "AUD-USD vs EUR-CHF",
+        "Z": -0.96
+      },
+      {
+        "pair": "EUR-GBP vs USD-CAD",
+        "Z": -0.67
+      },
+      {
+        "pair": "GBP-USD vs USD-CHF",
+        "Z": -0.54
+      },
+      {
+        "pair": "EUR-USD vs USD-CHF",
+        "Z": -0.5
+      },
+      {
+        "pair": "GBP-CHF vs USD-CAD",
+        "Z": -0.47
+      }
+    ]
+  },
+  "FX_daily": {
+    "tag": "daily",
+    "n_sig_2sigma": 0,
+    "n_sig_3sigma": 0,
+    "n_pairs": 91,
+    "max_absZ": 1.94,
+    "top": [
+      {
+        "pair": "AUD-JPY vs EUR-JPY",
+        "Z": 1.94
+      },
+      {
+        "pair": "AUD-USD vs USD-CHF",
+        "Z": -1.59
+      },
+      {
+        "pair": "EUR-CHF vs NZD-USD",
+        "Z": 1.48
+      },
+      {
+        "pair": "USD-CAD vs USD-CHF",
+        "Z": 1.39
+      },
+      {
+        "pair": "AUD-JPY vs USD-CHF",
+        "Z": -1.35
+      }
+    ]
+  },
+  "E4": {
+    "drift_latitude_60": 0.2882,
+    "drift_equator": 0.0,
+    "theory_half_cot_60": 0.2887,
+    "cov_max_abs_difference": 0.0007451927652205592,
+    "cov_diagonal_latitude": [
+      0.4992,
+      0.4992,
+      0.0
+    ],
+    "cov_diagonal_equator": [
+      0.4993,
+      0.4999,
+      0.0
+    ]
+  }
+}
