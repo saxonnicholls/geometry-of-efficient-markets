@@ -742,6 +742,74 @@ merely ``negatively curved''; it is \emph{necessarily inhomogeneous}
 --- calm regions and unstable regions coexist on the same manifold.
 Practitioners will recognise the phenomenology.
 
+\subsection{The $n$-factor market: what the induction proves}
+\label{sec:nfactor}
+
+Assumption~\ref{ass:manifold} fixed two factors because that is where
+the classification closes. The reader will want the $n$-factor
+statement, and the honest one is this: \emph{the induction from $r=2$
+carries existence and structure upward; it does not carry
+completeness.} ``True for $2$'' gives ``at least these three for
+$n$''; ``exactly three for $n$'' is the open frontier.
+
+\begin{theorem}[$n$-factor trichotomy, general form]\label{thm:nfactor}
+Let $M^r \subset \Sph^{d-1}$ be a closed embedded minimal submanifold
+--- an efficient $r$-factor market --- and measure its codimension $p$
+inside the smallest totally geodesic subsphere containing it. Then
+exactly one of the following holds.
+\begin{enumerate}[label=\emph{(\Roman*)},itemsep=1pt]
+\item $|A|^2 \equiv 0$: $M$ is a totally geodesic great $r$-sphere.
+This family is completely classified in \emph{every} dimension and
+codimension --- Type~I persists verbatim for all $n$.
+\item $|A|^2 \equiv c(r,p) = r/(2-\tfrac1p)$: $M$ is a rigid
+gap-endpoint market. These are completely classified
+(Chern--do Carmo--Kobayashi): the Clifford products
+$\Sph^{k}(\sqrt{k/r}\,)\times\Sph^{r-k}(\sqrt{(r-k)/r}\,)$ in essential
+codimension one, and the Veronese surface for $r=2$.
+\item $\sup_M |A|^2 > c(r,p)$: the generic family, which is nonempty
+for every $r$ and contains, among much else, all assembly products
+with a hyperbolic factor.
+\end{enumerate}
+Moreover the band $0 < |A|^2 \leq c(r,p)$, $|A|^2 \not\equiv c(r,p)$,
+is forbidden (Simons; Chern--do Carmo--Kobayashi): no efficient market
+of any factor dimension holds a bending level strictly between
+families \emph{(I)} and \emph{(II)}. The quantisation of efficient
+structure is dimension-free.
+\end{theorem}
+
+\begin{proof}
+(I) is the classical classification of totally geodesic submanifolds
+of the sphere. The gap statement and (II) are the Simons--CDK theorems
+\cite{simons,cdk} in their general form: a closed minimal $M^r$ with
+$|A|^2 \leq c(r,p)$ everywhere has $|A|^2 \equiv 0$ or
+$|A|^2 \equiv c(r,p)$, and the latter are exactly the Clifford
+products and the Veronese. (III) is the complement; nonemptiness for
+every $r$ follows from the assembly induction of
+Remark~\ref{rem:general}(ii): scaled products of minimal submanifolds
+are minimal, so $\Sph^1 \times \xi_{g,1}$ and its iterates populate
+the generic family in every dimension.
+\end{proof}
+
+\begin{remark}[What the induction does and does not give]
+\label{rem:induction}
+The assembly induction generates all three families at every $r$ from
+the dimension-$\leq2$ primes: products of great circles build the
+Clifford ladder of family (II); a single Lawson factor places the
+product in family (III); family (I) persists by itself. In this
+precise sense the two-factor theorem \emph{propagates}: every family
+it exhibits exists for all $n$, and every product-decomposable
+efficient market factors into primes whose types
+Theorem~\ref{thm:trichotomy} classifies. What the induction cannot
+deliver is that the primes of dimension $\geq 3$ are exhausted by
+known examples --- irreducible efficient markets genuinely new to each
+dimension may exist (isoparametric families already show the menu
+grows), and classifying them is equivalent to the hardest open
+problems of the subject. Dimension two is where ``at least three''
+and ``at most three'' meet; that is why the headline theorem lives
+there, and why its three families --- not its exhaustiveness proof ---
+are what generalises.
+\end{remark}
+
 \begin{remark}[Robustness: approximately efficient markets]
 \label{rem:robust}
 The classification is stable, not knife-edge. If a market is only
@@ -945,18 +1013,19 @@ the Euler characteristic partitions all cases into $\chi>0$ (spherical
 family), $\chi=0$ (flat family), $\chi<0$ (hyperbolic family), by
 Gauss--Bonnet and the uniformisation theorem; Lemma~\ref{lem:gauss}
 holds in every codimension. And for market manifolds of \emph{any}
-factor dimension $r$, the Gauss line generalises verbatim: a minimal
-$M^r$ in the unit sphere has scalar curvature
-$R_{\mathrm{scal}} = r(r-1) - |A|^2$, so the sign of the average
-scalar curvature again yields exactly three families --- totally
-geodesic great $r$-spheres at $|A|^2 \equiv 0$, the generalised
-Clifford products $\Sph^{k}(\sqrt{k/r})\times\Sph^{r-k}(\sqrt{(r-k)/r})$
-at the rigid Chern--do Carmo--Kobayashi value, and the generic
-remainder. What weakens for $r \geq 3$ is \emph{uniqueness within} the
-second and third families (the Clifford endpoint becomes a finite
-ladder indexed by $k$; the full classification is open --- the
-neighbourhood of the Chern conjecture), not the three-family
-structure. What higher $d$ adds is more \emph{representatives}
+factor dimension $r$, the trichotomy persists in the bending-level
+form of Section~\ref{sec:nfactor}: totally geodesic, rigid gap
+endpoint, and above-gap generic, separated by the Simons--CDK
+forbidden band. The curvature-\emph{sign} form of the trichotomy used
+in Theorem~\ref{thm:trichotomy} is special to $r=2$, where the gap
+endpoint happens to coincide with vanishing intrinsic curvature (the
+Gauss line gives $R_{\mathrm{scal}} = r(r-1)-|A|^2$ for minimal $M^r$,
+and only at $r=2$ does the rigid value $|A|^2=2$ sit exactly at
+$R_{\mathrm{scal}}=0$; the generalised Clifford products have
+$R_{\mathrm{scal}} = r(r-2) > 0$ for $r\geq3$). What weakens for
+$r \geq 3$ is \emph{completeness} --- classifying the above-gap family
+is open, the neighbourhood of the Chern conjecture --- not the
+three-family structure. What higher $d$ adds is more \emph{representatives}
 within the first family --- e.g.\ the Veronese surface in $\Sph^4$
 ($|A|^2\equiv\tfrac43$, $K\equiv\tfrac13>0$, the rigid point of the
 Chern--do Carmo--Kobayashi gap in codimension two,
@@ -1179,6 +1248,9 @@ geometry. \emph{Annals of Mathematics} 98 (1973), 427--450.
 \bibitem{marquesneves} F.~C. Marques and A. Neves. Min-max theory and
 the Willmore conjecture. \emph{Annals of Mathematics} 179 (2014),
 683--782.
+
+\bibitem{munzner} H.~F. M\"unzner. Isoparametrische Hyperfl\"achen in
+Sph\"aren. \emph{Mathematische Annalen} 251 (1980), 57--71.
 
 \bibitem{sharpe} W.~F. Sharpe. Capital asset prices: a theory of
 market equilibrium under conditions of risk. \emph{Journal of Finance}
