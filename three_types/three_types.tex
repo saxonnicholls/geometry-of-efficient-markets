@@ -208,9 +208,12 @@ $g^{\FR}_{ij}(b) = \delta_{ij}/b_i$ on $\simplex$.
 
 \begin{assumption}[Market manifold]\label{ass:manifold}
 The market's factor structure confines its log-optimal portfolio to a
-closed embedded surface $M^2 \subset \simplex$ (two effective factors;
-``closed embedded'' is discussed and defended in
-Section~\ref{sec:manifold}).
+closed embedded surface $M^2 \subset \simplex$. The superscripts denote
+dimension: $M^2$ is a \emph{two}-dimensional surface (two effective
+factors) sitting inside the $(d-1)$-dimensional simplex, so the market
+explores far fewer directions than the ambient space offers ---
+codimension $d-3$. ``Closed embedded'' is discussed and defended in
+Section~\ref{sec:manifold}.
 \end{assumption}
 
 \begin{assumption}[Isotropic exploration]\label{ass:isotropic}
@@ -651,6 +654,20 @@ merely ``negatively curved''; it is \emph{necessarily inhomogeneous}
 --- calm regions and unstable regions coexist on the same manifold.
 Practitioners will recognise the phenomenology.
 
+\begin{remark}[Robustness: approximately efficient markets]
+\label{rem:robust}
+The classification is stable, not knife-edge. If a market is only
+approximately efficient --- $\|\Hvec\|$ small rather than zero --- then
+compactness of the space of embedded minimal surfaces (Choi--Schoen)
+together with the rigidity of the three models implies that $M$ is
+$C^2$-close to one of the three types; quantitative versions of such
+rigidity (in the spirit of De~Lellis--M\"uller's sharp estimates for
+almost-umbilical surfaces) give explicit closeness in terms of
+$\|\Hvec\|_{L^2}$ in the cases where they are known. ``Almost
+efficient'' therefore means ``almost one of the three'', with the
+Willmore energy as the natural distance to the efficient set.
+\end{remark}
+
 \section{The three types as markets}\label{sec:economics}
 
 We now read Table~\ref{tab:types} row by row, as economics.
@@ -821,12 +838,24 @@ increasing strength. \emph{First}, the relevant $d$ is not the number
 of listed securities but the number of \emph{independent} directions
 the allocation actually explores --- factor-portfolios, not tickers;
 decades of factor literature put that number in single digits.
-\emph{Second}, the type trichotomy itself is dimension-free: for a
-closed surface $M$ in \emph{any} $\Sph^{d-1}$, the sign of the Euler
-characteristic partitions all cases into $\chi>0$ (spherical family),
-$\chi=0$ (flat family), $\chi<0$ (hyperbolic family), by Gauss--Bonnet
-and the uniformisation theorem; Lemma~\ref{lem:gauss} holds in every
-codimension. What higher $d$ adds is more \emph{representatives}
+\emph{Second}, the type trichotomy itself is dimension-free twice
+over. For a closed \emph{surface} $M$ in any $\Sph^{d-1}$, the sign of
+the Euler characteristic partitions all cases into $\chi>0$ (spherical
+family), $\chi=0$ (flat family), $\chi<0$ (hyperbolic family), by
+Gauss--Bonnet and the uniformisation theorem; Lemma~\ref{lem:gauss}
+holds in every codimension. And for market manifolds of \emph{any}
+factor dimension $r$, the Gauss line generalises verbatim: a minimal
+$M^r$ in the unit sphere has scalar curvature
+$R_{\mathrm{scal}} = r(r-1) - |A|^2$, so the sign of the average
+scalar curvature again yields exactly three families --- totally
+geodesic great $r$-spheres at $|A|^2 \equiv 0$, the generalised
+Clifford products $\Sph^{k}(\sqrt{k/r})\times\Sph^{r-k}(\sqrt{(r-k)/r})$
+at the rigid Chern--do Carmo--Kobayashi value, and the generic
+remainder. What weakens for $r \geq 3$ is \emph{uniqueness within} the
+second and third families (the Clifford endpoint becomes a finite
+ladder indexed by $k$; the full classification is open --- the
+neighbourhood of the Chern conjecture), not the three-family
+structure. What higher $d$ adds is more \emph{representatives}
 within the first family --- e.g.\ the Veronese surface in $\Sph^4$
 ($|A|^2\equiv\tfrac43$, $K\equiv\tfrac13>0$, the rigid point of the
 Chern--do Carmo--Kobayashi gap in codimension two,
@@ -838,18 +867,27 @@ claiming it.
 
 \begin{objection}[``The simplex has a boundary; your surfaces don't.'']
 \label{obj:boundary}
-Correct, and this is the honest edge of the theorem. Markets that hold
-every weight strictly positive (index-plus-tilts regimes) sit in the
-interior, where the closed classification governs. Markets that pin
-weights to zero touch $\partial\simplex$, and the right statement
-there is a free-boundary version of the classification --- for which
-the analogous programme (Fraser--Li, Fraser--Schoen and successors) is
-active mathematics rather than settled. Two things do carry over
-unconditionally: the drift lemma (local, boundary-blind) and the Gauss
-equation trichotomy of interior curvature. What could change is the
-\emph{list of rigid representatives}. We state it as the paper's main
-open problem: classify free-boundary minimal surfaces in the spherical
-orthant meeting $\partial \Sph^{d-1}_{+}$ orthogonally.
+Correct --- and here the theorem is more general than it first
+appears, via a reflection principle. The faces of the spherical
+orthant are totally geodesic, and Schwarz reflection across a totally
+geodesic wall preserves minimality: a compact efficient market that
+meets the open faces \emph{orthogonally} extends smoothly, by iterated
+reflection under the coordinate group $\mathbb{Z}_2^{d}$, to a
+\emph{closed} embedded minimal surface of the full sphere --- which is
+then one of the three types, with the original market as its
+fundamental domain. (This is exactly how Lawson built the surfaces
+$\xi_{g,1}$ in the first place.) Orthogonal contact is not an
+arbitrary boundary condition here: it is the reflecting, no-flux
+behaviour that the Wright--Fisher diffusion itself exhibits at zero
+weights in the geometric case (companion simplex notes) --- the
+long-only market whose weights can touch zero and bounce. So the
+trichotomy extends to reflecting long-only markets; what remains
+genuinely open is non-orthogonal contact (weights pinned to faces),
+where the free-boundary programme (Fraser--Schoen and successors) is
+active mathematics rather than settled, and where the \emph{list of
+rigid representatives} could change. The drift lemma and the Gauss
+trichotomy of interior curvature are boundary-blind and hold
+regardless.
 \end{objection}
 
 \begin{objection}[``Efficiency is about information, not geometry.'']
