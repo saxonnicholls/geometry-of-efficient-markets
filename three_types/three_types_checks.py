@@ -154,6 +154,27 @@ dmag3 = float(np.mean(np.sum((Q1 - Q0) * pole9, axis=1)) / dt)
 check("6c. great circle: zero predictable drift (minimal => efficient)",
       abs(dmag3) < 0.01, f"MC={dmag3:.4f}")
 
+# ------------- 8. short-selling doubling: block spectrum and d_eff invariance
+S_ = rng.standard_normal((5, 5)); S_ = S_ @ S_.T          # a covariance
+big = np.block([[S_, -S_], [-S_, S_]])
+lam_small = np.sort(np.linalg.eigvalsh(S_))
+lam_big = np.sort(np.linalg.eigvalsh(big))
+check("8. doubled matrix spectrum = {2 lambda_i} U {0}^d",
+      np.allclose(lam_big[:5], 0, atol=1e-9)
+      and np.allclose(lam_big[5:], 2 * lam_small, atol=1e-9))
+pr = lambda l: (l.sum())**2 / (l**2).sum()
+check("8. effective dimension invariant under leg-doubling",
+      abs(pr(lam_small) - pr(lam_big)) < 1e-9,
+      f"d_eff={pr(lam_small):.6f} both")
+# netted signed sqrt map lands on the unit sphere
+wp = rng.dirichlet(np.ones(10))                            # 2d legs, gross-normalised
+mask = rng.random(5) < 0.5                                 # net each name to one leg
+w_plus = np.where(mask, wp[:5] + wp[5:], 0.0)
+w_minus = np.where(~mask, wp[:5] + wp[5:], 0.0)
+u_ = np.sqrt(w_plus) - np.sqrt(w_minus)
+check("8. netted signed sqrt map: sum u_i^2 = 1 (full sphere)",
+      abs((u_**2).sum() - 1) < 1e-12)
+
 # ---------------------------------- 7. geodesic deviation (Jacobi equation)
 # J'' + K J = 0, J(0)=0, J'(0)=1:  sin t (K=1), t (K=0), sinh t (K=-1)
 t = 1.7
