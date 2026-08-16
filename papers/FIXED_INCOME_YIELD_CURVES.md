@@ -3,7 +3,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper IV.7** — *The Geometry of Efficient Markets*
+**Paper V.7** — Financial Applications
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 
@@ -81,8 +81,10 @@ Treasury market, the standard maturities are:
 giving $d = 11$ maturities and a portfolio simplex
 
 ```math
-\Delta_{10} = \bigl\{b = (b_1, \ldots, b_{11}) \in \mathbb{R}^{11}_{+} : \textstyle\sum_{i=1}^{11} b_i = 1\bigr\} \tag{1.1}
+\Delta_{10} = \bigl\{b = (b_1, \ldots, b_{11}) \in \mathbb{R}^{11}_{+} : \textstyle\sum_{i=1}^{11} b_i = 1\bigr\}
 ```
+
+(Equation 1.1)
 
 where $b_i$ is the fraction of wealth allocated to maturity $\tau_i$. The
 simplex carries the Fisher--Rao metric $g^{\mathrm{FR}}_{ij} = \delta_{ij}/b_i$,
@@ -123,8 +125,10 @@ exploits the $r = 3$ structure to its fullest.
 The bond market manifold is a 3-dimensional submanifold of $S^{10}_{+}$:
 
 ```math
-M^3_{\mathrm{bond}} = \bigl\{\phi(b^\ast(\xi)) : \xi \in \mathbb{R}^{3}\bigr\} \subset S^{10}_{+} \tag{1.2}
+M^3_{\mathrm{bond}} = \bigl\{\phi(b^\ast(\xi)) : \xi \in \mathbb{R}^{3}\bigr\} \subset S^{10}_{+}
 ```
+
+(Equation 1.2)
 
 where $\xi = (\xi_1, \xi_2, \xi_3)$ parameterises the three systematic factors.
 The induced metric $g_M = \iota^\ast g^{\mathrm{FR}}$ is a Riemannian metric on
@@ -149,15 +153,19 @@ The fundamental object in fixed income is the discount function
 $P(t, \tau)$ — the price at time $t$ of a zero-coupon bond maturing at time $\tau$:
 
 ```math
-P(t, \tau) = \exp\Bigl(-\int_t^\tau f(t, s)\,ds\Bigr) \tag{2.1}
+P(t, \tau) = \exp\Bigl(-\int_t^\tau f(t, s)\,ds\Bigr)
 ```
+
+(Equation 2.1)
 
 where $f(t, s)$ is the instantaneous forward rate. The continuously compounded
 yield is
 
 ```math
-y(t, \tau) = -\frac{\log P(t, \tau)}{\tau - t} = \frac{1}{\tau - t}\int_t^\tau f(t, s)\,ds \tag{2.2}
+y(t, \tau) = -\frac{\log P(t, \tau)}{\tau - t} = \frac{1}{\tau - t}\int_t^\tau f(t, s)\,ds
 ```
+
+(Equation 2.2)
 
 At each instant $t$, the map $\tau \mapsto y(t, \tau)$ traces a curve in the space
 of yields. Our geometric reinterpretation: this curve lives on the bond manifold.
@@ -167,8 +175,10 @@ of yields. Our geometric reinterpretation: this curve lives on the bond manifold
 **Definition 2.1.** The *yield curve at time $t$* is the one-dimensional submanifold
 
 ```math
-\gamma_t: [\tau_1, \tau_d] \to M^3_{\mathrm{bond}}, \qquad \tau \mapsto \phi\bigl(b^\ast_\tau(t)\bigr) \tag{2.3}
+\gamma_t: [\tau_1, \tau_d] \to M^3_{\mathrm{bond}}, \qquad \tau \mapsto \phi\bigl(b^\ast_\tau(t)\bigr)
 ```
+
+(Equation 2.3)
 
 where $b^\ast_\tau(t)$ is the log-optimal portfolio at time $t$ among bonds with
 maturity up to $\tau$. The image $\gamma_t([\tau_1, \tau_d])$ is a curve on the
@@ -220,8 +230,10 @@ The Nelson--Siegel [1987] parameterisation of the yield curve has become the
 standard in central banking (adopted by over 20 central banks worldwide):
 
 ```math
-y(\tau) = \beta_1 + \beta_2 \frac{1 - e^{-\tau/\lambda}}{\tau/\lambda} + \beta_3 \biggl(\frac{1 - e^{-\tau/\lambda}}{\tau/\lambda} - e^{-\tau/\lambda}\biggr) \tag{3.1}
+y(\tau) = \beta_1 + \beta_2 \frac{1 - e^{-\tau/\lambda}}{\tau/\lambda} + \beta_3 \biggl(\frac{1 - e^{-\tau/\lambda}}{\tau/\lambda} - e^{-\tau/\lambda}\biggr)
 ```
+
+(Equation 3.1)
 
 where:
 - $\beta_1$ is the long-run level (the asymptote as $\tau \to \infty$),
@@ -245,8 +257,10 @@ The Jacobi operator (CLASSIFICATION.md Section 3) on the bond manifold
 $M^3_{\mathrm{bond}} \subset S^{10}_{+}$ is
 
 ```math
-L_M = \Delta_M + |A|^2 + \overline{\mathrm{Ric}} \tag{3.2}
+L_M = \Delta_M + |A|^2 + \overline{\mathrm{Ric}}
 ```
+
+(Equation 3.2)
 
 where $\Delta_M$ is the Laplace--Beltrami operator on $(M^3, g_M)$, $|A|^2$
 is the squared norm of the second fundamental form, and $\overline{\mathrm{Ric}}$
@@ -340,8 +354,10 @@ The term premium is the excess yield that investors demand for holding long-matu
 bonds over a sequence of short-maturity bonds:
 
 ```math
-\mathrm{TP}(\tau) = y(t, \tau) - \frac{1}{\tau}\int_t^{t+\tau} \mathbb{E}_{t}[r(s)]\,ds \tag{4.1}
+\mathrm{TP}(\tau) = y(t, \tau) - \frac{1}{\tau}\int_t^{t+\tau} \mathbb{E}_{t}[r(s)]\,ds
 ```
+
+(Equation 4.1)
 
 where $r(s)$ is the short rate. The expectations hypothesis says $\mathrm{TP} = 0$;
 the data say otherwise. The term premium is positive on average (about 100--200 bps
@@ -355,8 +371,10 @@ curve at time $t$, viewed as a curve in $(M^3_{\mathrm{bond}}, g_M)$. The term
 premium at maturity $\tau$ equals the mean curvature of $\gamma_t$ at $\tau$:*
 
 ```math
-\mathrm{TP}(\tau) = H(\gamma_t, \tau) \tag{4.2}
+\mathrm{TP}(\tau) = H(\gamma_t, \tau)
 ```
+
+(Equation 4.2)
 
 *where $H$ is the mean curvature of $\gamma_t$ in the ambient Fisher--Rao
 geometry of the bond simplex $(\Delta_{d-1}, g^{\mathrm{FR}})$.*
@@ -374,8 +392,10 @@ $\square$
 $L^2$-norm of the mean curvature:*
 
 ```math
-\int_{\tau_1}^{\tau_d} |\mathrm{TP}(\tau)|^2\,d\tau = \int_{\tau_1}^{\tau_d} |H(\gamma_t, \tau)|^2\,d\tau = \|H\|^2_{L^2(\gamma_t)} \tag{4.3}
+\int_{\tau_1}^{\tau_d} |\mathrm{TP}(\tau)|^2\,d\tau = \int_{\tau_1}^{\tau_d} |H(\gamma_t, \tau)|^2\,d\tau = \|H\|^2_{L^2(\gamma_t)}
 ```
+
+(Equation 4.3)
 
 *By the Sharpe--curvature identity, the Sharpe ratio of duration strategies equals
 $\|H\|_{L^2(\gamma_t)}$ — the RMS mean curvature of the yield curve.*
@@ -420,8 +440,10 @@ they are specific geometric structures on the bond manifold.
 ### 5.2 Vasicek (1977)
 
 ```math
-dr = \kappa(\theta - r)\,dt + \sigma\,dW \tag{5.1}
+dr = \kappa(\theta - r)\,dt + \sigma\,dW
 ```
+
+(Equation 5.1)
 
 **Geometric interpretation.** The Ornstein--Uhlenbeck process on the level
 component $v_0$ of $M^3$. The mean-reversion rate $\kappa = \lambda_1$ (the
@@ -431,8 +453,10 @@ of the minimal surface — the "natural rate" of interest in geometric terms.
 The yield curve under Vasicek is an affine function of maturity:
 
 ```math
-y(\tau) = \theta + \frac{r - \theta}{\kappa\tau}(1 - e^{-\kappa\tau}) + \frac{\sigma^2}{2\kappa^2}\Bigl(1 - \frac{1 - e^{-\kappa\tau}}{\kappa\tau}\Bigr) \tag{5.2}
+y(\tau) = \theta + \frac{r - \theta}{\kappa\tau}(1 - e^{-\kappa\tau}) + \frac{\sigma^2}{2\kappa^2}\Bigl(1 - \frac{1 - e^{-\kappa\tau}}{\kappa\tau}\Bigr)
 ```
+
+(Equation 5.2)
 
 This is a geodesic on $M^3$ plus an exponential decay correction — the minimal
 curvature curve consistent with the current short rate $r$. The Vasicek yield
@@ -447,8 +471,10 @@ rates are empirically possible — see Section 12, OP-Y4.)
 ### 5.3 Cox--Ingersoll--Ross (1985)
 
 ```math
-dr = \kappa(\theta - r)\,dt + \sigma\sqrt{r}\,dW \tag{5.3}
+dr = \kappa(\theta - r)\,dt + \sigma\sqrt{r}\,dW
 ```
+
+(Equation 5.3)
 
 **Geometric interpretation.** This is the Jacobi diffusion on $\mathbb{R}_{+}$
 — the Wright--Fisher process restricted to one coordinate.
@@ -486,8 +512,10 @@ restriction of the Beta stationary distribution to one component.
 ### 5.4 Hull--White (1990)
 
 ```math
-dr = (\theta(t) - \kappa r)\,dt + \sigma\,dW \tag{5.4}
+dr = (\theta(t) - \kappa r)\,dt + \sigma\,dW
 ```
+
+(Equation 5.4)
 
 **Geometric interpretation.** The OU process with time-varying drift $\theta(t)$
 chosen so that the model exactly fits the current yield curve $y(0, \tau)$ for
@@ -528,14 +556,18 @@ Heath, Jarrow, and Morton [1992] proposed modelling the entire forward rate curv
 $f(t, \cdot)$ as a stochastic process in function space:
 
 ```math
-df(t, \tau) = \alpha(t, \tau)\,dt + \sigma(t, \tau)\,dW(t) \tag{6.1}
+df(t, \tau) = \alpha(t, \tau)\,dt + \sigma(t, \tau)\,dW(t)
 ```
+
+(Equation 6.1)
 
 The HJM drift condition — the fundamental no-arbitrage constraint — requires:
 
 ```math
-\alpha(t, \tau) = \sigma(t, \tau)\int_t^\tau \sigma(t, s)\,ds \tag{6.2}
+\alpha(t, \tau) = \sigma(t, \tau)\int_t^\tau \sigma(t, s)\,ds
 ```
+
+(Equation 6.2)
 
 This eliminates the drift as a free parameter: the volatility function
 $\sigma(t, \tau)$ completely determines the model. But (6.2) has always been
@@ -552,8 +584,10 @@ inherited from $(M^3, g_M)$.
 The mean curvature flow (MCF) on $\mathcal{C}$ evolves a curve $\gamma_t$ by:
 
 ```math
-\frac{\partial \gamma_t}{\partial t} = H_{\mathcal{C}}(\gamma_t) \tag{6.3}
+\frac{\partial \gamma_t}{\partial t} = H_{\mathcal{C}}(\gamma_t)
 ```
+
+(Equation 6.3)
 
 where $H_{\mathcal{C}}(\gamma_t)$ is the mean curvature of $\gamma_t$ in
 $\mathcal{C}$ — a functional of the curve's shape and its position in $M^3$.
@@ -563,8 +597,10 @@ condition (6.2) is the mean curvature flow on $\mathcal{C}$ constrained by
 no-arbitrage:*
 
 ```math
-\frac{\partial \gamma_t}{\partial t} = \Pi_{\mathrm{NA}}\bigl[H_{\mathcal{C}}(\gamma_t)\bigr] + \sigma(t, \cdot)\,dW(t) \tag{6.4}
+\frac{\partial \gamma_t}{\partial t} = \Pi_{\mathrm{NA}}\bigl[H_{\mathcal{C}}(\gamma_t)\bigr] + \sigma(t, \cdot)\,dW(t)
 ```
+
+(Equation 6.4)
 
 *where $\Pi_{\mathrm{NA}}$ is the projection onto the no-arbitrage subspace —
 the set of drifts satisfying (6.2). The HJM drift condition (6.2) is the
@@ -586,8 +622,10 @@ rate of interest. This is the flat curve — the minimal surface of the yield cu
 space.
 
 ```math
-H_{\mathcal{C}}(\gamma^\ast) = 0 \tag{6.5}
+H_{\mathcal{C}}(\gamma^\ast) = 0
 ```
+
+(Equation 6.5)
 
 The flat yield curve has zero curvature everywhere, zero torsion, zero term
 premium. It is the geometric equilibrium of the bond market.
@@ -604,8 +642,10 @@ evolve toward flat. The steepness of the yield curve is a measure of how far the
 market is from equilibrium — it is the Willmore energy of the yield curve:
 
 ```math
-\mathcal{W}(\gamma_t) = \int_{\tau_1}^{\tau_d} |H(\gamma_t, \tau)|^2\,d\tau \tag{6.6}
+\mathcal{W}(\gamma_t) = \int_{\tau_1}^{\tau_d} |H(\gamma_t, \tau)|^2\,d\tau
 ```
+
+(Equation 6.6)
 
 A steep curve has high Willmore energy; a flat curve has zero. The MCF
 monotonically decreases $\mathcal{W}$ (this is a theorem in MCF theory), so the
@@ -626,8 +666,10 @@ More precisely, define the *signed curvature* of the yield curve (as a curve in
 the maturity--yield plane) by:
 
 ```math
-\kappa_s(\tau) = \frac{y''(\tau)}{(1 + y'(\tau)^2)^{3/2}} \tag{7.1}
+\kappa_s(\tau) = \frac{y''(\tau)}{(1 + y'(\tau)^2)^{3/2}}
 ```
+
+(Equation 7.1)
 
 For a normal curve, $\kappa_s < 0$ everywhere (concave, upward-sloping). For an
 inverted curve, $\kappa_s > 0$ at the short end (convex, downward-sloping).
@@ -637,8 +679,10 @@ inverted curve, $\kappa_s > 0$ at the short end (convex, downward-sloping).
 **Definition 7.1.** The *winding number* of the yield curve is
 
 ```math
-w(\gamma_t) = \frac{1}{2\pi}\int_{\tau_1}^{\tau_d} \kappa_g(\tau)\,d\tau \tag{7.2}
+w(\gamma_t) = \frac{1}{2\pi}\int_{\tau_1}^{\tau_d} \kappa_g(\tau)\,d\tau
 ```
+
+(Equation 7.2)
 
 where $\kappa_g$ is the geodesic curvature of $\gamma_t$ in $(M^3, g_M)$.
 
@@ -821,8 +865,10 @@ The Manifold Universal Portfolio on $M^3_{\mathrm{bond}}$ (CONVERGENCE.md)
 achieves regret
 
 ```math
-R_T = \frac{3\log T}{2T} \tag{9.1}
+R_T = \frac{3\log T}{2T}
 ```
+
+(Equation 9.1)
 
 versus Cover's universal portfolio regret of $(d-1)\log T / (2T) = 5\log T / T$
 for $d = 11$. The MUP exploits the $r = 3$ structure: it integrates over
@@ -850,8 +896,10 @@ decomposes into three independent strategies along the Jacobi eigenmodes:*
 Sharpe ratio satisfies:*
 
 ```math
-\mathrm{Sharpe}^{2}_{\mathrm{total}} = \mathrm{Sharpe}^{2}_{\mathrm{level}} + \mathrm{Sharpe}^{2}_{\mathrm{slope}} + \mathrm{Sharpe}^{2}_{\mathrm{curvature}} \tag{9.2}
+\mathrm{Sharpe}^{2}_{\mathrm{total}} = \mathrm{Sharpe}^{2}_{\mathrm{level}} + \mathrm{Sharpe}^{2}_{\mathrm{slope}} + \mathrm{Sharpe}^{2}_{\mathrm{curvature}}
 ```
+
+(Equation 9.2)
 
 *Proof.* The Jacobi eigenmodes $\{v_0, v_1, v_2\}$ are orthogonal in
 $L^2(M^3, g_M)$ by construction. The MUP on $M^3$ is the Bayesian average over
@@ -873,8 +921,10 @@ capital appreciation as its yield falls.
 the yield curve in the maturity direction:
 
 ```math
-r_{\mathrm{roll}}(\tau) = -\frac{dy}{d\tau}\bigg|_\tau \cdot \mathrm{duration}(\tau) = \kappa_g(\tau) \cdot \|\gamma'(\tau)\| \tag{9.3}
+r_{\mathrm{roll}}(\tau) = -\frac{dy}{d\tau}\bigg|_\tau \cdot \mathrm{duration}(\tau) = \kappa_g(\tau) \cdot \|\gamma'(\tau)\|
 ```
+
+(Equation 9.3)
 
 The roll-down return is positive when the yield curve slopes upward (positive
 geodesic curvature in the roll direction) and negative when it slopes downward.
@@ -921,8 +971,10 @@ share the same short end. The German Bund curve serves as the risk-free referenc
 Other countries' curves are:
 
 ```math
-y_i(\tau) = y_{\mathrm{Bund}}(\tau) + s_i(\tau) \tag{10.1}
+y_i(\tau) = y_{\mathrm{Bund}}(\tau) + s_i(\tau)
 ```
+
+(Equation 10.1)
 
 where $s_i(\tau)$ is the sovereign spread for country $i$ at maturity $\tau$.
 

@@ -3,7 +3,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper VI.5** — Accessible
+**Paper VI.5** — Accessible Markets
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 
@@ -103,8 +103,10 @@ sub-σ-algebra of $\mathcal{F}^{A}_t$ such that $A$ is willing to condition
 their actions on any event in $\mathcal{F}^{\rm conf,A}_{t}$:*
 
 ```math
-\mathcal{F}^{\rm conf,A}_{t} = \{E \in \mathcal{F}^{A}_t : A \text{ will commit capital based on the occurrence of } E\} \tag{1.1}
+\mathcal{F}^{\rm conf,A}_{t} = \{E \in \mathcal{F}^{A}_t : A \text{ will commit capital based on the occurrence of } E\}
 ```
+
+(Equation 1.1)
 
 This is a σ-algebra (closed under complements and countable unions) because:
 - If you're willing to bet on $E$, you're willing to bet on "not $E$"
@@ -116,8 +118,10 @@ This is a σ-algebra (closed under complements and countable unions) because:
 at time $t$ is:*
 
 ```math
-\rho^A_t = \frac{\log |\mathcal{F}^{\rm conf,A}_{t}|}{\log |\mathcal{F}^{A}_t|} \in [0, 1] \tag{1.2}
+\rho^A_t = \frac{\log |\mathcal{F}^{\rm conf,A}_{t}|}{\log |\mathcal{F}^{A}_t|} \in [0, 1]
 ```
+
+(Equation 1.2)
 
 *where $|\cdot|$ denotes the number of atoms (for discrete σ-algebras) or
 the dimension of the generated L² space (for continuous ones). When
@@ -154,8 +158,10 @@ factors). An agent with confidence ratio $\rho$ effectively sees a manifold
 of dimension:
 
 ```math
-r_{\rm eff} = \lfloor \rho \cdot r \rfloor \tag{2.1}
+r_{\rm eff} = \lfloor \rho \cdot r \rfloor
 ```
+
+(Equation 2.1)
 
 because they are projecting $M^r$ onto a lower-dimensional submanifold
 corresponding to the factors they're willing to distinguish.
@@ -174,8 +180,10 @@ An agent with full confidence has $N$ cells. An agent with confidence $\rho$
 has:
 
 ```math
-N_{\rm eff} = N^{\rho} \tag{2.2}
+N_{\rm eff} = N^{\rho}
 ```
+
+(Equation 2.2)
 
 cells (exponential in the confidence ratio, because the number of cells grows
 exponentially with dimension). When $\rho = 1$: $N$ cells, full resolution.
@@ -185,8 +193,10 @@ $\rho = 0$: 1 cell (the entire manifold is one undifferentiated blob).
 The filtration capacity (INCOMPLETENESS.md Theorem C) drops accordingly:
 
 ```math
-\text{Cap}_{t}(\mathcal{F}^{\rm conf}) = \rho \cdot \log N = \rho \cdot \text{Cap}_{t}(\mathcal{F}^{A}) \tag{2.3}
+\text{Cap}_{t}(\mathcal{F}^{\rm conf}) = \rho \cdot \log N = \rho \cdot \text{Cap}_{t}(\mathcal{F}^{A})
 ```
+
+(Equation 2.3)
 
 Confidence scales the filtration capacity linearly. Half the confidence =
 half the bits per observation period.
@@ -228,8 +238,10 @@ Theorem MC1) is $C = h_{\rm Kelly}$ — the Kelly growth rate. But this assumes
 all agents act on their full information. With heterogeneous confidence:
 
 ```math
-C_{\rm eff} = \sum_{k=1}^{K} w_k \cdot \rho^{(k)} \cdot C^{(k)} \tag{3.1}
+C_{\rm eff} = \sum_{k=1}^{K} w_k \cdot \rho^{(k)} \cdot C^{(k)}
 ```
+
+(Equation 3.1)
 
 where $K$ is the number of agents, $w_k$ is agent $k$'s market weight,
 $\rho^{(k)}$ is their confidence ratio, and $C^{(k)}$ is the channel capacity
@@ -238,14 +250,18 @@ of their full information.
 The **aggregate confidence ratio:**
 
 ```math
-\bar{\rho} = \frac{\sum_k w_k \rho^{(k)} C^{(k)}}{\sum_k w_k C^{(k)}} \tag{3.2}
+\bar{\rho} = \frac{\sum_k w_k \rho^{(k)} C^{(k)}}{\sum_k w_k C^{(k)}}
 ```
+
+(Equation 3.2)
 
 (the capacity-weighted average confidence). The effective capacity is:
 
 ```math
-C_{\rm eff} = \bar{\rho} \cdot C_{\rm full} \tag{3.3}
+C_{\rm eff} = \bar{\rho} \cdot C_{\rm full}
 ```
+
+(Equation 3.3)
 
 When $\bar{\rho} = 1$: the market processes information at full capacity.
 When $\bar{\rho} \to 0$: the market freezes — information stops being
@@ -257,21 +273,27 @@ The Willmore energy $\mathcal{W}$ measures total market inefficiency.
 The Willmore decomposition from MANIFOLD_IS_THE_CHANNEL.md Section 9:
 
 ```math
-\mathcal{W} = \mathcal{W}^{\ast}_{\rm structural} + \mathcal{W}_{\rm Landauer} + \mathcal{W}_{\rm excess} \tag{3.4}
+\mathcal{W} = \mathcal{W}^{\ast}_{\rm structural} + \mathcal{W}_{\rm Landauer} + \mathcal{W}_{\rm excess}
 ```
+
+(Equation 3.4)
 
 Confidence adds a fourth term:
 
 ```math
-\mathcal{W} = \mathcal{W}^{\ast}_{\rm structural} + \mathcal{W}_{\rm Landauer} + \mathcal{W}_{\rm confidence} + \mathcal{W}_{\rm excess} \tag{3.5}
+\mathcal{W} = \mathcal{W}^{\ast}_{\rm structural} + \mathcal{W}_{\rm Landauer} + \mathcal{W}_{\rm confidence} + \mathcal{W}_{\rm excess}
 ```
+
+(Equation 3.5)
 
 where $\mathcal{W}_{\rm confidence}$ is the inefficiency due to agents not
 acting on information they possess:
 
 ```math
-\mathcal{W}_{\rm confidence} = (1 - \bar{\rho}) \cdot C_{\rm full} \cdot \text{Vol}(M) \tag{3.6}
+\mathcal{W}_{\rm confidence} = (1 - \bar{\rho}) \cdot C_{\rm full} \cdot \text{Vol}(M)
 ```
+
+(Equation 3.6)
 
 This term is large in crises ($\bar{\rho}$ small) and small in normal times
 ($\bar{\rho}$ near 1). It is the geometric content of the "fear premium" —
@@ -309,8 +331,10 @@ The confidence index (typically normalised to 100 for a reference period)
 is a proxy for:
 
 ```math
-\text{Index} \propto \log |\mathcal{F}^{\rm conf}_{\rm aggregate}| \tag{4.1}
+\text{Index} \propto \log |\mathcal{F}^{\rm conf}_{\rm aggregate}|
 ```
+
+(Equation 4.1)
 
 — the log of the number of distinguishable states in the aggregate
 confidence σ-algebra.
@@ -325,8 +349,10 @@ worst-case loss. For consumption decisions, the minimax action is:
 **don't spend.**
 
 ```math
-\text{Spending} = f(\text{Income}) \cdot g(\rho) \tag{4.2}
+\text{Spending} = f(\text{Income}) \cdot g(\rho)
 ```
+
+(Equation 4.2)
 
 where $g(\rho)$ is increasing in $\rho$ with $g(0) = 0$ (zero confidence
 = zero discretionary spending) and $g(1) = 1$ (full confidence = spend
@@ -349,8 +375,10 @@ $\mathcal{F}^{A \cap B}_{t}$ coarsens even if YOUR filtration hasn't changed.
 You can't trade on information that your counterparty can't distinguish:
 
 ```math
-\mathcal{F}^{\rm shared}_{t} = \mathcal{F}^{\rm conf,A}_{t} \cap \mathcal{F}^{\rm conf,B}_{t} \tag{4.3}
+\mathcal{F}^{\rm shared}_{t} = \mathcal{F}^{\rm conf,A}_{t} \cap \mathcal{F}^{\rm conf,B}_{t}
 ```
+
+(Equation 4.3)
 
 If agent B has $\rho^B = 0$ (no confidence), the shared filtration is
 trivial regardless of A's confidence. The trade can't happen. Confidence
@@ -403,15 +431,19 @@ fraction of agents who believe the market is efficient (and therefore
 invest passively). The market's effective inefficiency is:*
 
 ```math
-\mathcal{W}_{\rm eff}(\rho_{\rm EMH}) = \frac{\mathcal{W}_{\rm full}}{1 - \rho_{\rm EMH}} \tag{5.1}
+\mathcal{W}_{\rm eff}(\rho_{\rm EMH}) = \frac{\mathcal{W}_{\rm full}}{1 - \rho_{\rm EMH}}
 ```
+
+(Equation 5.1)
 
 *where $\mathcal{W}_{\rm full}$ is the inefficiency that would obtain if
 all agents were active. The equilibrium $\rho^{\ast}_{\rm EMH}$ satisfies:*
 
 ```math
-\mathrm{Sharpe}(\rho^{\ast}_{\rm EMH}) = \sqrt{\frac{\mathcal{W}_{\rm eff}(\rho^{\ast}_{\rm EMH})}{\text{Vol}(M)}} = s_{\rm entry} \tag{5.2}
+\mathrm{Sharpe}(\rho^{\ast}_{\rm EMH}) = \sqrt{\frac{\mathcal{W}_{\rm eff}(\rho^{\ast}_{\rm EMH})}{\text{Vol}(M)}} = s_{\rm entry}
 ```
+
+(Equation 5.2)
 
 *where $s_{\rm entry}$ is the minimum Sharpe ratio that makes active
 management worth the cost (observation costs, data, computation, fees).
@@ -477,8 +509,10 @@ nominal prices no longer carry clean information — the same nominal price
 could mean "expensive" today and "cheap" tomorrow.
 
 ```math
-\text{Effective resolution} = \frac{\text{Price signal}}{\text{Inflation noise}} = \frac{\sigma_{\rm real}}{\sigma_{\rm inflation}} \tag{6.1}
+\text{Effective resolution} = \frac{\text{Price signal}}{\text{Inflation noise}} = \frac{\sigma_{\rm real}}{\sigma_{\rm inflation}}
 ```
+
+(Equation 6.1)
 
 High inflation reduces the effective resolution of the price σ-algebra.
 This is why high inflation correlates with low confidence: the σ-algebra
@@ -536,8 +570,10 @@ Confidence determines which regime you're in.
 Fear, in our framework, is the contraction of $\mathcal{F}^{\rm conf}_{t}$:
 
 ```math
-\text{Fear:} \quad \frac{d\rho}{dt} < 0 \tag{7.1}
+\text{Fear:} \quad \frac{d\rho}{dt} < 0
 ```
+
+(Equation 7.1)
 
 The agent is retreating to a coarser partition. They are:
 - Selling differentiated positions (they can no longer distinguish good from bad)
@@ -550,8 +586,10 @@ manifold. The trajectory from a fine partition to a coarse partition is a
 geodesic on the space of σ-algebras — and it has a Fisher-Rao length:
 
 ```math
-d_{\rm FR}(\mathcal{F}^{\rm fine}, \mathcal{F}^{\rm coarse}) = \sqrt{\sum_i \frac{(\rho_i^{\rm fine} - \rho_i^{\rm coarse})^2}{\rho_i^{\rm fine}}} \tag{7.2}
+d_{\rm FR}(\mathcal{F}^{\rm fine}, \mathcal{F}^{\rm coarse}) = \sqrt{\sum_i \frac{(\rho_i^{\rm fine} - \rho_i^{\rm coarse})^2}{\rho_i^{\rm fine}}}
 ```
+
+(Equation 7.2)
 
 This is the COST of losing confidence — it is not free. Selling a
 differentiated portfolio to move to cash costs transaction costs,
@@ -563,8 +601,10 @@ the other side and gains what you lost).
 Greed is the OPPOSITE: claiming a finer σ-algebra than the data supports.
 
 ```math
-\text{Greed:} \quad \mathcal{F}^{\rm conf}_{t} \supsetneq \mathcal{F}^{\rm justified}_{t} \tag{7.3}
+\text{Greed:} \quad \mathcal{F}^{\rm conf}_{t} \supsetneq \mathcal{F}^{\rm justified}_{t}
 ```
+
+(Equation 7.3)
 
 where $\mathcal{F}^{\rm justified}_{t}$ is the σ-algebra that the data
 actually supports at confidence level $1 - \alpha$ (for some significance
@@ -625,8 +665,10 @@ communication channel. Confidence adds a crucial qualification: the
 confidence σ-algebra:
 
 ```math
-\mathcal{C}_{\rm eff} = \mathcal{C}_{M} |_{\mathcal{F}^{\rm conf}} \tag{8.1}
+\mathcal{C}_{\rm eff} = \mathcal{C}_{M} |_{\mathcal{F}^{\rm conf}}
 ```
+
+(Equation 8.1)
 
 The full channel exists. But agents only use the part they're confident
 about. The unused capacity is the "dark matter" of market efficiency —
@@ -654,8 +696,10 @@ axiomatic. Confidence creates a FOURTH wall that sits INSIDE the
 observational wall:
 
 ```math
-\mathcal{F}^{\rm conf}_{t} \subseteq \mathcal{F}^{\rm comp}_{t} \subseteq \mathcal{F}^{M}_t \subseteq \mathcal{F}^{\rm oracle}_{t} \tag{8.2}
+\mathcal{F}^{\rm conf}_{t} \subseteq \mathcal{F}^{\rm comp}_{t} \subseteq \mathcal{F}^{M}_t \subseteq \mathcal{F}^{\rm oracle}_{t}
 ```
+
+(Equation 8.2)
 
 The confidence wall is the innermost — the tightest constraint on what an
 agent actually DOES with their knowledge. The computational wall says

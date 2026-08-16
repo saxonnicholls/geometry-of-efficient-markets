@@ -3,7 +3,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper II.5** — *The Geometry of Efficient Markets*
+**Paper II.5** — Physics & Processes
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 
@@ -91,8 +91,10 @@ Between the extremes of maximum entropy (too random) and zero entropy (too order
 there is a unique critical point — the efficient market — where:
 
 ```math
-h_{\rm entropy} = h_{\rm Kelly} \tag{1.1}
+h_{\rm entropy} = h_{\rm Kelly}
 ```
+
+(Equation 1.1)
 
 The entropy rate of the return process *equals* the Kelly log-growth rate. This is the
 **market criticality condition**: the information content of returns (entropy rate) is
@@ -136,8 +138,10 @@ For financial markets, the natural RG procedure is **temporal coarse-graining**:
 with their geometric average:
 
 ```math
-\tilde x_t^{(k)} = \left(\prod_{s=0}^{k-1} x_{t+s}\right)^{1/k} \tag{2.1}
+\tilde x_t^{(k)} = \left(\prod_{s=0}^{k-1} x_{t+s}\right)^{1/k}
 ```
+
+(Equation 2.1)
 
 **Step 2 (Rescaling):** The block-averaged market has $T/k$ observations instead of $T$.
 Rescale time so the number of observations stays $T$: this rescales the volatility as
@@ -158,8 +162,10 @@ $b^{\ast}$ may change under this averaging. The RG "coupling constants" are:
 the evolution of the mean curvature $H$ satisfies:*
 
 ```math
-\beta_H \equiv k\frac{\partial H}{\partial k} = -H + O(H^3) \tag{2.2}
+\beta_H \equiv k\frac{\partial H}{\partial k} = -H + O(H^3)
 ```
+
+(Equation 2.2)
 
 *The mean curvature is a relevant coupling with RG eigenvalue $\lambda_H = -1$: it
 decreases (flows toward zero) under coarse-graining for markets near the efficient
@@ -186,8 +192,10 @@ metric by $k$ rescales lengths by $\sqrt{k}$, so curvatures scale as $1/\sqrt{k}
 So: $H^{(k)} = H/\sqrt{k}$, giving $\beta_H = k\partial H^{(k)}/\partial k = -H/2$.
 
 ```math
-\beta_H = -\frac{H}{2} + O(H^3) \tag{2.3}
+\beta_H = -\frac{H}{2} + O(H^3)
 ```
+
+(Equation 2.3)
 
 **The mean curvature has a negative beta function** — it is a *relevant* coupling in
 the infrared (it flows to zero at large scales / long times). This is the RG statement
@@ -242,14 +250,18 @@ the linearised RG flow — the eigenvalues of the Jacobi operator $L$ of CLASSIF
 For a perturbation $M = M^{\ast} + \delta M$ with $\delta M = \varepsilon f\vec{\nu}$:
 
 ```math
-\beta_H[\delta M] = -\lambda_f\,\varepsilon f + O(\varepsilon^2) \tag{3.1}
+\beta_H[\delta M] = -\lambda_f\,\varepsilon f + O(\varepsilon^2)
 ```
+
+(Equation 3.1)
 
 where $\lambda_f$ is the eigenvalue of $L$ for eigenfunction $f$:
 
 ```math
-L f = \Delta_{M^{\ast}} f + (|II^{\ast}|^2 + \frac{d-2}{4})f = \lambda_f f \tag{3.2}
+L f = \Delta_{M^{\ast}} f + (|II^{\ast}|^2 + \frac{d-2}{4})f = \lambda_f f
 ```
+
+(Equation 3.2)
 
 **Critical exponents from the Jacobi spectrum:**
 
@@ -260,8 +272,10 @@ In the RG language, eigenvalues $\lambda_k < 0$ correspond to **relevant operato
 $\lambda_k = 0$ to **marginal operators**, $\lambda_k > 0$ to **irrelevant operators** (decay):
 
 ```math
-\nu_k = \frac{1}{|\lambda_k|}: \text{ correlation length exponent for mode } k \tag{3.3}
+\nu_k = \frac{1}{|\lambda_k|}: \text{ correlation length exponent for mode } k
 ```
+
+(Equation 3.3)
 
 For $d=50$, $r=4$ (the realistic market):
 - $\lambda_0 = -(d-2)/4 = -12$ (uniform mode — relevant, decay rate 12)
@@ -286,8 +300,10 @@ $\nu_{\rm Cliff} = 1/|\nu_{00}| = 1/2$.
 The **correlation length** for a market near the Clifford torus scales as:
 
 ```math
-\xi \sim |\varepsilon|^{-\nu_{\rm Cliff}} = |\varepsilon|^{-1/2} \tag{3.4}
+\xi \sim |\varepsilon|^{-\nu_{\rm Cliff}} = |\varepsilon|^{-1/2}
 ```
+
+(Equation 3.4)
 
 where $\varepsilon = p - 1/2$ is the distance from the balanced group constraint
 (Example 3 of MINIMAL_SURFACE). The correlation time (how long it takes for the
@@ -295,8 +311,10 @@ inefficiency to be arbitraged away) scales as $\tau \sim \xi^z$ with dynamical e
 $z = 2$ (from the MCF diffusion time), giving:
 
 ```math
-\tau_{\rm arb} \sim |p - 1/2|^{-1} \tag{3.5}
+\tau_{\rm arb} \sim |p - 1/2|^{-1}
 ```
+
+(Equation 3.5)
 
 Markets near the Clifford torus (balanced two-factor) have arbitrage decay time inversely
 proportional to the deviation from balance. This is a precise, testable prediction.
@@ -345,8 +363,10 @@ $c$-function of the market RG:*
 *(ii) $\mathcal{W}(M)$ decreases monotonically along the RG flow (MCF):*
 
 ```math
-\frac{d\mathcal{W}}{d\log k} \leq 0 \tag{4.1}
+\frac{d\mathcal{W}}{d\log k} \leq 0
 ```
+
+(Equation 4.1)
 
 *(iii) $\mathcal{W}$ is stationary iff $M$ is a fixed point (minimal surface).*
 
@@ -376,15 +396,19 @@ of massless degrees of freedom. In our framework, at the CAPM fixed point:
 
 ```math
 c_{\rm CAPM}(r,d) = \mathcal{W}(S^r_+)\big|_{H=0}
-= \frac{r-1}{4}\cdot\mathrm{Area}(S^r_+) = \frac{r-1}{4}\cdot\frac{\omega_r}{2} \tag{4.2}
+= \frac{r-1}{4}\cdot\mathrm{Area}(S^r_+) = \frac{r-1}{4}\cdot\frac{\omega_r}{2}
 ```
+
+(Equation 4.2)
 
 where $\omega_r$ is the volume of the positive $r$-hemisphere.
 
 For the Clifford torus:
 ```math
-c_{\rm Cliff} = \mathcal{W}(\tau_{1,1}) = 2\pi^2 \tag{4.3}
+c_{\rm Cliff} = \mathcal{W}(\tau_{1,1}) = 2\pi^2
 ```
+
+(Equation 4.3)
 
 (the minimum over all tori — Marques–Neves).
 
@@ -404,8 +428,10 @@ At a critical point (efficient market, $H=0$), the Willmore energy is conformall
 Ward identities of a 2D CFT:
 
 ```math
-T(z) = -\frac{c}{12}\partial^2\log\det F_M(z) + \mathcal{O}(H^2) \tag{5.1}
+T(z) = -\frac{c}{12}\partial^2\log\det F_M(z) + \mathcal{O}(H^2)
 ```
+
+(Equation 5.1)
 
 where $T(z)$ is the stress tensor of the 2D theory living on the market manifold,
 $c$ is the central charge (4.2), and $z$ is a complex coordinate on $M^2$ (for $r=2$).
@@ -423,8 +449,10 @@ At a critical point, correlation functions are power laws. For the market:
 **Return autocorrelations** at the CAPM critical point:
 
 ```math
-\mathbb{E}[r_t r_{t+\tau}] \sim \tau^{-\alpha} \tag{5.2}
+\mathbb{E}[r_t r_{t+\tau}] \sim \tau^{-\alpha}
 ```
+
+(Equation 5.2)
 
 where $\alpha = 2 - \eta$ and $\eta$ is the anomalous dimension of the return operator.
 For the CAPM universality class: $\eta = 0$ (no anomalous dimension for the marginal
@@ -434,16 +462,20 @@ at all lags at the critical point. This is the **efficient market: zero autocorr
 **Cross-asset correlations** near the Clifford torus critical point:
 
 ```math
-\mathbb{E}[(b_i - b_i^{\ast})(b_j - b_j^{\ast})] \sim |i-j|^{-2\Delta_\phi} \tag{5.3}
+\mathbb{E}[(b_i - b_i^{\ast})(b_j - b_j^{\ast})] \sim |i-j|^{-2\Delta_\phi}
 ```
+
+(Equation 5.3)
 
 where $\Delta_\phi$ is the scaling dimension of the fundamental field $\phi = b - b^{\ast}$.
 For the Clifford torus: $\Delta_\phi = 1/4$ (from the $c=1$ free boson with compactification
 radius $R=1$), giving:
 
 ```math
-\mathbb{E}[(b_i - b_i^{\ast})(b_j - b_j^{\ast})] \sim |i-j|^{-1/2} \tag{5.4}
+\mathbb{E}[(b_i - b_i^{\ast})(b_j - b_j^{\ast})] \sim |i-j|^{-1/2}
 ```
+
+(Equation 5.4)
 
 Power-law decay of portfolio weight correlations across assets, with exponent $1/2$, is
 the signature of a market near the Clifford torus critical point.
@@ -479,11 +511,16 @@ in this expansion.
 The market's behaviour is controlled by two parameters:
 
 ```math
-\sigma^2 = \text{total return variance (noise level)} \tag{6.1}
+\sigma^2 = \text{total return variance (noise level)}
 ```
+
+(Equation 6.1)
+
 ```math
-r = \text{factor dimension (signal dimension)} \tag{6.2}
+r = \text{factor dimension (signal dimension)}
 ```
+
+(Equation 6.2)
 
 The ratio $\sigma^2/r$ is the "noise-to-signal" ratio — the natural coupling constant
 of the theory. The RG flow is in the space of $(\sigma^2/r, \text{topology of }M)$.
@@ -517,8 +554,10 @@ manifold of theories — the space of all minimal surfaces in $S^{d-1}_{+}$.
 The natural **order parameter** for the market phase transition is the mean curvature $H$:
 
 ```math
-\langle H\rangle = \begin{cases}0 \& \text{efficient phase}\\|H| > 0 \& \text{inefficient phase}\end{cases} \tag{6.3}
+\langle H\rangle = \begin{cases}0 \& \text{efficient phase}\\|H| > 0 \& \text{inefficient phase}\end{cases}
 ```
+
+(Equation 6.3)
 
 The phase transition is:
 
@@ -552,8 +591,10 @@ specific correlations (5.4) on short time scales before flowing to the CAPM clas
 The **crossover scale** from Clifford to CAPM behaviour:
 
 ```math
-\tau^{\ast} \sim e^{(c_{\rm Cliff} - c_{\rm CAPM})/\beta_0} = e^{2\pi^2/\beta_0} \tag{6.4}
+\tau^{\ast} \sim e^{(c_{\rm Cliff} - c_{\rm CAPM})/\beta_0} = e^{2\pi^2/\beta_0}
 ```
+
+(Equation 6.4)
 
 where $\beta_0 = |d\mathcal{W}/d\log k|$ is the rate of decrease of $\mathcal{W}$.
 For typical equity markets, $\tau^{\ast}$ corresponds to the time scale at which momentum
@@ -581,14 +622,18 @@ stability index $\mathrm{ind}(M)$ counts the number of relevant operators.
 $\delta M$ with Jacobi eigenvalue $\lambda_f < 0$:*
 
 ```math
-|\delta M_k| \sim k^{\lambda_f}\,|\delta M_0| \to 0 \text{ as } k \to \infty \tag{7.1}
+|\delta M_k| \sim k^{\lambda_f}\,|\delta M_0| \to 0 \text{ as } k \to \infty
 ```
+
+(Equation 7.1)
 
 *The half-life of the associated anomaly (in units of the coarse-graining block size $k$) is:*
 
 ```math
-k_{1/2} = 2^{1/|\lambda_f|} \tag{7.2}
+k_{1/2} = 2^{1/|\lambda_f|}
 ```
+
+(Equation 7.2)
 
 *For the most relevant mode ($\lambda_0 = -(d-2)/4$): $k_{1/2} = 2^{4/(d-2)}$. For $d=50$:
 $k_{1/2} = 2^{1/12} \approx 1.06$ — the anomaly decays in about one block-doubling,
@@ -608,8 +653,10 @@ efficient market.
 For the CAPM fixed point, the marginal operators satisfy:
 
 ```math
-\Delta_{M^{\ast}} f + \frac{d-2}{4}f = 0 \tag{7.3}
+\Delta_{M^{\ast}} f + \frac{d-2}{4}f = 0
 ```
+
+(Equation 7.3)
 
 These are the harmonic functions on $M^{\ast}$ with frequency $\sqrt{(d-2)/4}$ — a specific
 set of portfolio deformations. In the CAPM with $r=1$: the marginal operator corresponds
@@ -635,8 +682,10 @@ larger mean curvature $H$ (more exploitable alpha) at short horizons, which flow
 zero at longer horizons. The premium decays logarithmically with the holding period:
 
 ```math
-H(k) = \frac{H_0}{1 + \beta_0 H_0^2\log k} + O(H_0^5) \tag{7.4}
+H(k) = \frac{H_0}{1 + \beta_0 H_0^2\log k} + O(H_0^5)
 ```
+
+(Equation 7.4)
 
 (one-loop RG running of $H$ including the cubic correction in (2.3)). This is the
 one-loop **running of the curvature coupling** — the analogue of the running coupling
@@ -711,8 +760,10 @@ equilibrium).
 Given a Voronoi-discretised return sequence $\sigma_1, \sigma_2, \ldots, \sigma_T$, define the **block RG transformation** $R_b$:
 
 ```math
-R_b(\sigma)_i = \mathrm{majority}(\sigma_{(i-1)b+1}, \sigma_{(i-1)b+2}, \ldots, \sigma_{ib}) \tag{9.1}
+R_b(\sigma)_i = \mathrm{majority}(\sigma_{(i-1)b+1}, \sigma_{(i-1)b+2}, \ldots, \sigma_{ib})
 ```
+
+(Equation 9.1)
 
 — block-averaging with block size $b$. The coarse-grained sequence has
 length $T/b$ over the same alphabet (or a coarser one, depending on the
@@ -734,8 +785,10 @@ $\rho_{\rm pal}(\sigma)$ denote the palindromic density of sequence $\sigma$
 transformation $R_b$ with a symmetric block function:*
 
 ```math
-\rho_{\rm pal}(R_b(\sigma)) = \rho_{\rm pal}(\sigma) + O(b^{-2(1-H)}) \tag{9.2}
+\rho_{\rm pal}(R_b(\sigma)) = \rho_{\rm pal}(\sigma) + O(b^{-2(1-H)})
 ```
+
+(Equation 9.2)
 
 *where $H$ is the effective Hurst exponent. Palindromic density is
 invariant under RG to leading order; the correction is suppressed by
@@ -785,8 +838,10 @@ scales is so pronounced.
 In the Fractional Palindromic SDE (PALINDROMIC_SDE.md):
 
 ```math
-dX_t = \kappa[\theta_t - X_t]\,dt + \sigma\,dB^H_t \tag{9.3}
+dX_t = \kappa[\theta_t - X_t]\,dt + \sigma\,dB^H_t
 ```
+
+(Equation 9.3)
 
 the Hurst parameter $H$ is an RG-invariant critical exponent.
 
@@ -821,8 +876,10 @@ $\mathcal{W}(M^r)$. From MINIMAL_SURFACE.md and RENORMALIZATION.md
 Section 4:
 
 ```math
-\mathcal{W}(M^r) = \int_{M^r} \|H\|^2\,d\mathrm{vol} \tag{9.4}
+\mathcal{W}(M^r) = \int_{M^r} \|H\|^2\,d\mathrm{vol}
 ```
+
+(Equation 9.4)
 
 decreases monotonically along MCF — which IS the RG flow.
 
@@ -848,8 +905,10 @@ RG analysis predicts scaling relations between the various exponents.
 
 **Scaling relation 1** (Hurst-spectral):
 ```math
-H = 1 - \lambda_1 / (2\lambda_1^{\max}) \tag{9.5}
+H = 1 - \lambda_1 / (2\lambda_1^{\max})
 ```
+
+(Equation 9.5)
 
 The Hurst exponent and the Jacobi spectral gap are related. For a market
 at critical efficiency ($\lambda_1 = \lambda_1^{\max}$): $H = 1/2$ (BM).
@@ -858,16 +917,20 @@ with $H < 1/2$ are in the "super-efficient" regime.
 
 **Scaling relation 2** (Palindromic density and dimension):
 ```math
-\rho_{\rm pal} \sim \dim(M^r) \cdot (1 - 2H) \tag{9.6}
+\rho_{\rm pal} \sim \dim(M^r) \cdot (1 - 2H)
 ```
+
+(Equation 9.6)
 
 Higher-dimensional manifolds with more anti-persistent noise have more
 palindromic density.
 
 **Scaling relation 3** (Fibonacci spacing):
 ```math
-\tau = e^{\lambda_1} \approx \phi \text{ at criticality} \tag{9.7}
+\tau = e^{\lambda_1} \approx \phi \text{ at criticality}
 ```
+
+(Equation 9.7)
 
 The optimal nesting ratio for palindromic scales is the golden ratio.
 This is RG fixed-point behaviour — the golden ratio is the attractive
@@ -948,8 +1011,10 @@ measure $\beta_0 = |d\mathcal{W}/d\log T|$ from returns data at different time s
 **Prediction 4** *(Running Sharpe with horizon)*. From equation (7.4):
 
 ```math
-\mathrm{Sharpe}^{\ast}(k) \approx \frac{\mathrm{Sharpe}^{\ast}(1)}{(1 + \beta_0\,\mathrm{Sharpe}^{\ast}(1)^2\log k)^{1/2}} \tag{9.1}
+\mathrm{Sharpe}^{\ast}(k) \approx \frac{\mathrm{Sharpe}^{\ast}(1)}{(1 + \beta_0\,\mathrm{Sharpe}^{\ast}(1)^2\log k)^{1/2}}
 ```
+
+(Equation 9.1)
 
 The Sharpe ratio of factor strategies should decrease logarithmically with the investment
 horizon. **Testing:** measure Sharpe ratios of momentum, value, and quality factors at

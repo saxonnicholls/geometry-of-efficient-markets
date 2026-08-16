@@ -5,7 +5,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper IV.9** — *The Geometry of Efficient Markets*
+**Paper VIII.2** — Empirical
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 
@@ -99,8 +99,10 @@ observation is that it has a natural geometric embedding.
 Normalise the bid and ask quantity profiles:
 
 ```math
-b_i^{\rm bid} = \frac{q_i^{\rm bid}}{\sum_{k=1}^{d_{\rm bid}} q_k^{\rm bid}}, \qquad b_j^{\rm ask} = \frac{q_j^{\rm ask}}{\sum_{k=1}^{d_{\rm ask}} q_k^{\rm ask}} \tag{1.1}
+b_i^{\rm bid} = \frac{q_i^{\rm bid}}{\sum_{k=1}^{d_{\rm bid}} q_k^{\rm bid}}, \qquad b_j^{\rm ask} = \frac{q_j^{\rm ask}}{\sum_{k=1}^{d_{\rm ask}} q_k^{\rm ask}}
 ```
+
+(Equation 1.1)
 
 Now $b^{\rm bid} \in \Delta_{d-1}$ and $b^{\rm ask} \in \Delta_{d-1}$ are two
 points on the probability simplex, where $d = d_{\rm bid} = d_{\rm ask}$ after
@@ -113,15 +115,19 @@ transact, concentrated near the best ask.
 The LOB is thus a pair of points in the product simplex:
 
 ```math
-\mathrm{LOB}(t) = \bigl(b^{\rm bid}(t),\, b^{\rm ask}(t)\bigr) \in \Delta_{d-1} \times \Delta_{d-1} \tag{1.2}
+\mathrm{LOB}(t) = \bigl(b^{\rm bid}(t),\, b^{\rm ask}(t)\bigr) \in \Delta_{d-1} \times \Delta_{d-1}
 ```
+
+(Equation 1.2)
 
 Under the Bhattacharyya isometry $\phi: b \mapsto \sqrt{b}$, each side maps
 to a point on the positive hemisphere $S^{d-1}_{+}$, and the full LOB maps to:
 
 ```math
-\phi\bigl(\mathrm{LOB}(t)\bigr) \in S^{d-1}_{+} \times S^{d-1}_{+} \subset S^{2d-3}_{+} \tag{1.3}
+\phi\bigl(\mathrm{LOB}(t)\bigr) \in S^{d-1}_{+} \times S^{d-1}_{+} \subset S^{2d-3}_{+}
 ```
+
+(Equation 1.3)
 
 the product Bhattacharyya sphere.
 
@@ -130,14 +136,18 @@ the product Bhattacharyya sphere.
 The LOB state space is the product manifold:
 
 ```math
-M^{\rm LOB} = \Delta_{d-1} \times \Delta_{d-1} \tag{1.4}
+M^{\rm LOB} = \Delta_{d-1} \times \Delta_{d-1}
 ```
+
+(Equation 1.4)
 
 equipped with the product Fisher-Rao metric:
 
 ```math
-g^{\rm LOB} = g^{\rm FR}_{\rm bid} \oplus g^{\rm FR}_{\rm ask}, \qquad g^{\rm FR}_{ij}(b) = \frac{\delta_{ij}}{b_i} \tag{1.5}
+g^{\rm LOB} = g^{\rm FR}_{\rm bid} \oplus g^{\rm FR}_{\rm ask}, \qquad g^{\rm FR}_{ij}(b) = \frac{\delta_{ij}}{b_i}
 ```
+
+(Equation 1.5)
 
 This is a $(2d-2)$-dimensional Riemannian manifold. But just as the return
 manifold $M^r$ has intrinsic dimension $r \ll d$ (the number of systematic
@@ -170,8 +180,10 @@ In the language of MARKET_PROCESSES.md: the LOB process is a diffusion on
 $M^{r_{\rm LOB}}_{\rm LOB}$ with generator:
 
 ```math
-\mathcal{L}_{\rm LOB} = \frac{\varepsilon^2_{\rm LOB}}{2}\Delta_{g^{\rm LOB}} - \varepsilon^2_{\rm LOB}\,\vec{H}_{\rm LOB}\cdot\nabla_{g^{\rm LOB}} \tag{1.6}
+\mathcal{L}_{\rm LOB} = \frac{\varepsilon^2_{\rm LOB}}{2}\Delta_{g^{\rm LOB}} - \varepsilon^2_{\rm LOB}\,\vec{H}_{\rm LOB}\cdot\nabla_{g^{\rm LOB}}
 ```
+
+(Equation 1.6)
 
 where $\varepsilon^2_{\rm LOB} = 1/T_{\rm LOB}$ and $T_{\rm LOB}$ is the
 effective sample size at the microstructure timescale (the number of order
@@ -194,8 +206,10 @@ buyers and sellers.
 **Theorem 2.1** (Spread = Fisher-Rao distance). *The geometric bid-ask spread is:*
 
 ```math
-s_{\rm FR} = d_{g^{\rm FR}}\bigl(b^{\rm bid},\, b^{\rm ask}\bigr) = 2\arccos\!\left(\sum_{i=1}^{d} \sqrt{b_i^{\rm bid}\,b_i^{\rm ask}}\right) \tag{2.1}
+s_{\rm FR} = d_{g^{\rm FR}}\bigl(b^{\rm bid},\, b^{\rm ask}\bigr) = 2\arccos\!\left(\sum_{i=1}^{d} \sqrt{b_i^{\rm bid}\,b_i^{\rm ask}}\right)
 ```
+
+(Equation 2.1)
 
 *where $d_{g^{\rm FR}}$ is the geodesic distance on $(\Delta_{d-1}, g^{\rm FR})$.
 The Bhattacharyya coefficient $\rho_B = \sum_i \sqrt{b_i^{\rm bid}\,b_i^{\rm ask}}$
@@ -227,8 +241,10 @@ The dollar spread $s$ and the Fisher-Rao spread $s_{\rm FR}$ are related to
 leading order by:
 
 ```math
-s \approx s_{\rm FR} \cdot \sigma \cdot \sqrt{\Delta t} \tag{2.2}
+s \approx s_{\rm FR} \cdot \sigma \cdot \sqrt{\Delta t}
 ```
+
+(Equation 2.2)
 
 where $\sigma$ is the asset volatility and $\Delta t$ is the inter-trade
 duration. This follows from the standard microstructure identity
@@ -248,8 +264,10 @@ geometric framework provides a clean separation of these components.
 decomposes as:*
 
 ```math
-s_{\rm FR} = s_{\rm info} + s_{\rm inventory} + s_{\rm adverse} \tag{2.3}
+s_{\rm FR} = s_{\rm info} + s_{\rm inventory} + s_{\rm adverse}
 ```
+
+(Equation 2.3)
 
 *where:*
 
@@ -297,8 +315,10 @@ liquidity from the LOB, walking up (for a buy) or down (for a sell) the price
 levels. The resulting price change is the *market impact*:
 
 ```math
-\Delta P = f(Q) \tag{3.1}
+\Delta P = f(Q)
 ```
+
+(Equation 3.1)
 
 The functional form of $f$ is one of the central questions in market
 microstructure. Empirical evidence overwhelmingly supports the *square-root
@@ -312,8 +332,10 @@ Donier et al. 2015\].
 *The price impact of a trade of size $Q$ executed at price level $p$ is:*
 
 ```math
-\Delta P = \kappa_{\rm LOB}(p)\,Q + \frac{1}{2}\,R_{\rm LOB}(p)\,Q^2 + O(Q^3) \tag{3.2}
+\Delta P = \kappa_{\rm LOB}(p)\,Q + \frac{1}{2}\,R_{\rm LOB}(p)\,Q^2 + O(Q^3)
 ```
+
+(Equation 3.2)
 
 *where $\kappa_{\rm LOB}(p)$ is the geodesic curvature of the LOB manifold
 $M^{r_{\rm LOB}}_{\rm LOB}$ at the point corresponding to price level $p$,
@@ -407,8 +429,10 @@ is the informed trader's order and $\lambda$ is the *price impact coefficient*.
 Kyle's fundamental result: in the unique linear equilibrium,
 
 ```math
-\lambda = \frac{\sigma_v}{2\,\sigma_u} \tag{4.1}
+\lambda = \frac{\sigma_v}{2\,\sigma_u}
 ```
+
+(Equation 4.1)
 
 where $\sigma_v$ is the standard deviation of the asset's true value. The
 market maker adjusts prices in response to total order flow because the flow
@@ -419,8 +443,10 @@ market maker adjusts prices in response to total order flow because the flow
 **Theorem 4.1** (Kyle's lambda = Fisher information). *In the Kyle model,*
 
 ```math
-\lambda = \frac{1}{2}\,I_F(v;\, x) \tag{4.2}
+\lambda = \frac{1}{2}\,I_F(v;\, x)
 ```
+
+(Equation 4.2)
 
 *where $I_F(v;\, x) = \sigma_v^2/\sigma_u^2$ is the Fisher information that
 the total order flow $x = x_{\rm informed} + u$ carries about the true
@@ -462,8 +488,10 @@ the *direction* of the informed trade (the signal content per unit of flow)
 is precisely $\mathrm{SNR} = \sigma_v/\sigma_u$. Thus:
 
 ```math
-\lambda = \frac{1}{2}\,\mathrm{SNR} = \frac{1}{2}\cdot\frac{\sigma_v}{\sigma_u} \tag{4.3}
+\lambda = \frac{1}{2}\,\mathrm{SNR} = \frac{1}{2}\cdot\frac{\sigma_v}{\sigma_u}
 ```
+
+(Equation 4.3)
 
 and the signal-to-noise ratio IS the square root of the Fisher information
 ratio $I_F(v)/I_F(u) = \sigma_v^2/\sigma_u^2$. $\square$
@@ -489,8 +517,10 @@ traders, the total noise variance is $N\sigma_u^2$ (assuming i.i.d. noise
 traders), so:
 
 ```math
-\lambda = \frac{\sigma_v}{2\sqrt{N}\,\sigma_u} \sim \frac{1}{\sqrt{N}} \tag{4.4}
+\lambda = \frac{\sigma_v}{2\sqrt{N}\,\sigma_u} \sim \frac{1}{\sqrt{N}}
 ```
+
+(Equation 4.4)
 
 More traders dilute the information content per unit of flow. Index funds and
 retail flow contribute noise; each additional noise trader reduces $\lambda$
@@ -510,8 +540,10 @@ order flow.
 Both are Fisher information quantities. The connection is:
 
 ```math
-r = \mathrm{rank}\bigl(I_F^{\rm macro}\bigr), \qquad \lambda = \frac{1}{2}\,I_F^{\rm micro}(v;\,x) \tag{4.5}
+r = \mathrm{rank}\bigl(I_F^{\rm macro}\bigr), \qquad \lambda = \frac{1}{2}\,I_F^{\rm micro}(v;\,x)
 ```
+
+(Equation 4.5)
 
 The macro Fisher matrix has rank $r$ (the number of factors); the micro Fisher
 information is a scalar (one asset, one informed trader). The geometric unity:
@@ -528,8 +560,10 @@ $Q$ shares over the time interval $[0,T]$ to minimise the expected execution
 cost plus a risk penalty:
 
 ```math
-\min_{x(\cdot)} \mathbb{E}\!\left[\int_0^T\!\bigl(\underbrace{\eta\,\dot{x}(t)^2}_{\text{temporary impact}} + \underbrace{\gamma\,\kappa_{\rm LOB}\,\dot{x}(t)}_{\text{permanent impact}}\bigr)dt + \underbrace{\alpha\,\mathrm{Var}\!\left[\int_0^T \sigma^2 x(t)^2\,dt\right]}_{\text{timing risk}}\right] \tag{5.1}
+\min_{x(\cdot)} \mathbb{E}\!\left[\int_0^T\!\bigl(\underbrace{\eta\,\dot{x}(t)^2}_{\text{temporary impact}} + \underbrace{\gamma\,\kappa_{\rm LOB}\,\dot{x}(t)}_{\text{permanent impact}}\bigr)dt + \underbrace{\alpha\,\mathrm{Var}\!\left[\int_0^T \sigma^2 x(t)^2\,dt\right]}_{\text{timing risk}}\right]
 ```
+
+(Equation 5.1)
 
 subject to $x(0) = Q$, $x(T) = 0$, where $x(t)$ is the remaining inventory.
 
@@ -542,8 +576,10 @@ geodesic on $M^r$. In the LOB geometry, the result specialises as follows.
 rate is:*
 
 ```math
-\dot{x}(t) = -Q\,\frac{\sinh\!\bigl(\kappa(T-t)\bigr)}{\sinh(\kappa T)} \tag{5.2}
+\dot{x}(t) = -Q\,\frac{\sinh\!\bigl(\kappa(T-t)\bigr)}{\sinh(\kappa T)}
 ```
+
+(Equation 5.2)
 
 *where $\kappa = \sqrt{\lambda_{\rm risk}/\lambda_{\rm impact}}$ is the ratio
 of risk aversion to impact cost.*
@@ -552,8 +588,10 @@ of risk aversion to impact cost.*
 with boundary conditions $x(0) = Q$, $x(T) = 0$. The solution is:
 
 ```math
-x(t) = Q\,\frac{\sinh\!\bigl(\kappa(T-t)\bigr)}{\sinh(\kappa T)} \tag{5.3}
+x(t) = Q\,\frac{\sinh\!\bigl(\kappa(T-t)\bigr)}{\sinh(\kappa T)}
 ```
+
+(Equation 5.3)
 
 Differentiating gives (5.2). This is a geodesic on the LOB manifold with
 effective curvature $\kappa$: the trajectory curves through the LOB state
@@ -575,8 +613,10 @@ determines how aggressively the execution front-loads. $\square$
 The total execution cost is the energy of the geodesic on the LOB manifold:
 
 ```math
-\mathrm{Cost} = \int_0^T |\dot{x}(t)|^2\,\kappa_{\rm LOB}\bigl(x(t)\bigr)\,dt = Q^2\,\kappa\,\coth(\kappa T) \tag{5.4}
+\mathrm{Cost} = \int_0^T |\dot{x}(t)|^2\,\kappa_{\rm LOB}\bigl(x(t)\bigr)\,dt = Q^2\,\kappa\,\coth(\kappa T)
 ```
+
+(Equation 5.4)
 
 The cost is the product of $Q^2$ (the square of the order size), $\kappa$ (the
 curvature of the LOB), and $\coth(\kappa T)$ (a function of the
@@ -589,8 +629,10 @@ $M^{r_{\rm LOB}}_{\rm lit} \times M^{r_{\rm LOB}}_{\rm dark}$. The optimal
 split is determined by the relative curvatures:
 
 ```math
-\frac{Q_{\rm dark}}{Q_{\rm lit}} = \sqrt{\frac{\kappa_{\rm LOB}^{\rm lit}}{\kappa_{\rm LOB}^{\rm dark}}} \tag{5.5}
+\frac{Q_{\rm dark}}{Q_{\rm lit}} = \sqrt{\frac{\kappa_{\rm LOB}^{\rm lit}}{\kappa_{\rm LOB}^{\rm dark}}}
 ```
+
+(Equation 5.5)
 
 More volume goes to the venue with lower curvature (higher depth, lower impact).
 This is the geometric foundation for smart order routing.
@@ -629,14 +671,18 @@ than the macro MCF.
 making reduces the Willmore energy of the LOB manifold:*
 
 ```math
-\mathcal{W}_{\rm LOB}^{\rm with HFT} < \mathcal{W}_{\rm LOB}^{\rm without HFT} \tag{6.1}
+\mathcal{W}_{\rm LOB}^{\rm with HFT} < \mathcal{W}_{\rm LOB}^{\rm without HFT}
 ```
+
+(Equation 6.1)
 
 *The reduction is:*
 
 ```math
-\Delta\mathcal{W} = \mathcal{W}_{\rm without} - \mathcal{W}_{\rm with} = \int_{M^{r_{\rm LOB}}} |H_{\rm LOB}|^2\,\bigl(1 - e^{-2\lambda_1^{\rm HFT}\,\Delta t}\bigr)\,d\mathrm{vol} \tag{6.2}
+\Delta\mathcal{W} = \mathcal{W}_{\rm without} - \mathcal{W}_{\rm with} = \int_{M^{r_{\rm LOB}}} |H_{\rm LOB}|^2\,\bigl(1 - e^{-2\lambda_1^{\rm HFT}\,\Delta t}\bigr)\,d\mathrm{vol}
 ```
+
+(Equation 6.2)
 
 *where $\lambda_1^{\rm HFT}$ is the HFT's MCF spectral gap (determined by
 its latency and detection speed) and $\Delta t$ is the timescale over which
@@ -655,8 +701,10 @@ The HFT's profit is the Sharpe-curvature identity (R1 from MINIMAL_SURFACE.md)
 applied to the LOB manifold:
 
 ```math
-\mathrm{Sharpe}_{\rm HFT} = \|H_{\rm LOB}\|_{L^2(M^{r_{\rm LOB}})} \tag{6.3}
+\mathrm{Sharpe}_{\rm HFT} = \|H_{\rm LOB}\|_{L^2(M^{r_{\rm LOB}})}
 ```
+
+(Equation 6.3)
 
 The HFT *earns* the curvature it *removes*. Every penny of HFT profit corresponds
 to a penny of microstructure inefficiency that has been eliminated. This is not
@@ -724,8 +772,10 @@ prices recovered.
 when the LOB curvature exceeds the critical threshold:*
 
 ```math
-\kappa_{\rm LOB} > \kappa_{\rm crit} = \frac{1}{\mathrm{depth}_{\min}} \tag{7.1}
+\kappa_{\rm LOB} > \kappa_{\rm crit} = \frac{1}{\mathrm{depth}_{\min}}
 ```
+
+(Equation 7.1)
 
 *where $\mathrm{depth}_{\min}$ is the minimum order book depth (total resting
 quantity) across all price levels within a neighbourhood of the best price.*
@@ -743,8 +793,10 @@ singularity inevitable without intervention. $\square$
 implemented after the flash crash, imposes:
 
 ```math
-\kappa_{\rm LOB}(t) \leq \kappa_{\rm max} \quad \forall\,t \tag{7.2}
+\kappa_{\rm LOB}(t) \leq \kappa_{\rm max} \quad \forall\,t
 ```
+
+(Equation 7.2)
 
 by halting trading in any stock whose price moves outside a percentage band
 within a five-minute window. In geometric terms: LULD constrains the maximum
@@ -838,8 +890,10 @@ answer through the spectral hierarchy.
 across timescales satisfy:*
 
 ```math
-\lambda_1^{\rm LOB} \gg \lambda_1^{\rm intraday} \gg \lambda_1^{\rm daily} \gg \lambda_1^{\rm macro} \tag{9.1}
+\lambda_1^{\rm LOB} \gg \lambda_1^{\rm intraday} \gg \lambda_1^{\rm daily} \gg \lambda_1^{\rm macro}
 ```
+
+(Equation 9.1)
 
 *Typical magnitudes for a liquid US equity:*
 
@@ -893,8 +947,10 @@ $\mathrm{Sharpe}^{\ast} = \|H\|_{L^2}$ applies at every timescale. The total
 curvature (total alpha available) decomposes spectrally:
 
 ```math
-\|H\|_{L^2}^{2} = \sum_{k=1}^\infty |h_k|^2 \tag{9.2}
+\|H\|_{L^2}^{2} = \sum_{k=1}^\infty |h_k|^2
 ```
+
+(Equation 9.2)
 
 where $h_k$ is the $k$-th Fourier coefficient of the mean curvature in the
 eigenbasis of the Laplace-Beltrami operator. HFTs capture the terms with
@@ -909,8 +965,10 @@ must be cut to disconnect it (GEOSPATIAL_CONTAGION.md). At the microstructure
 level:
 
 ```math
-h_M^{\rm LOB} = \inf_S \frac{\mathrm{Area}(\partial S)}{\min\bigl(\mathrm{Vol}(S),\,\mathrm{Vol}(M\setminus S)\bigr)} \tag{9.3}
+h_M^{\rm LOB} = \inf_S \frac{\mathrm{Area}(\partial S)}{\min\bigl(\mathrm{Vol}(S),\,\mathrm{Vol}(M\setminus S)\bigr)}
 ```
+
+(Equation 9.3)
 
 A liquid LOB has a large Cheeger constant: it takes a massive order to
 disconnect the book (remove all orders at some price levels). The flash crash
@@ -920,8 +978,10 @@ disconnectable, and a moderate-sized order suffices to tear it.
 The Cheeger inequality $\lambda_1 \geq h_M^2/4$ then gives:
 
 ```math
-\lambda_1^{\rm LOB} \geq \frac{(h_M^{\rm LOB})^2}{4} \tag{9.4}
+\lambda_1^{\rm LOB} \geq \frac{(h_M^{\rm LOB})^2}{4}
 ```
+
+(Equation 9.4)
 
 High Cheeger constant (resilient LOB) implies high spectral gap (fast
 mean-reversion). Low Cheeger constant (fragile LOB) implies slow
@@ -941,8 +1001,10 @@ The geometric explanation is immediate. Retail order flow has *low Fisher
 information* — it is largely uninformed. In the language of Section 4:
 
 ```math
-I_F^{\rm retail}(v;\,x) \ll I_F^{\rm institutional}(v;\,x) \tag{10.1}
+I_F^{\rm retail}(v;\,x) \ll I_F^{\rm institutional}(v;\,x)
 ```
+
+(Equation 10.1)
 
 The market maker pays for the right to trade against low-information flow
 because low $I_F$ means low adverse selection. The market maker can quote
@@ -952,8 +1014,10 @@ and earns the spread with less risk of being on the wrong side.
 The PFOF payment equals the *Fisher information premium*:
 
 ```math
-\mathrm{PFOF} = s_{\rm FR}^{\rm NBBO}\cdot V - s_{\rm FR}^{\rm retail}\cdot V = \bigl(s_{\rm FR}^{\rm NBBO} - s_{\rm FR}^{\rm retail}\bigr)\cdot V \tag{10.2}
+\mathrm{PFOF} = s_{\rm FR}^{\rm NBBO}\cdot V - s_{\rm FR}^{\rm retail}\cdot V = \bigl(s_{\rm FR}^{\rm NBBO} - s_{\rm FR}^{\rm retail}\bigr)\cdot V
 ```
+
+(Equation 10.2)
 
 where $V$ is the volume, $s_{\rm FR}^{\rm NBBO}$ is the national best bid-offer
 spread (set by the full information mix including informed flow), and
@@ -970,8 +1034,10 @@ offer: $P_{\rm dark} = (p_1^{\rm bid} + p_1^{\rm ask})/2$.
 Geometrically, a dark pool is a *flat* LOB manifold:
 
 ```math
-\kappa_{\rm LOB}^{\rm dark} = 0 \tag{10.3}
+\kappa_{\rm LOB}^{\rm dark} = 0
 ```
+
+(Equation 10.3)
 
 Midpoint execution means zero spread ($s_{\rm FR}^{\rm dark} = 0$, because bid
 and ask collapse to the same point). Zero spread means zero curvature. The
@@ -990,16 +1056,20 @@ The expected cost of the split $(Q_{\rm lit},\, Q_{\rm dark})$ with
 $Q_{\rm lit} + p_{\rm fill}\,Q_{\rm dark} = Q$ is:
 
 ```math
-C(Q_{\rm lit},\, Q_{\rm dark}) = \kappa_{\rm LOB}^{\rm lit}\,Q_{\rm lit}^{2} + (1 - p_{\rm fill})\,\kappa_{\rm LOB}^{\rm lit}\,Q_{\rm dark}^{2} \tag{10.4}
+C(Q_{\rm lit},\, Q_{\rm dark}) = \kappa_{\rm LOB}^{\rm lit}\,Q_{\rm lit}^{2} + (1 - p_{\rm fill})\,\kappa_{\rm LOB}^{\rm lit}\,Q_{\rm dark}^{2}
 ```
+
+(Equation 10.4)
 
 The first term is the impact cost of the lit portion; the second is the cost
 of the unfilled dark pool quantity that must be re-routed to the lit market.
 Minimising over the split gives the optimal dark pool allocation:
 
 ```math
-Q_{\rm dark}^{\ast} = Q\,\frac{p_{\rm fill}}{p_{\rm fill} + \sqrt{(1-p_{\rm fill})\,\kappa_{\rm LOB}^{\rm lit}}} \tag{10.5}
+Q_{\rm dark}^{\ast} = Q\,\frac{p_{\rm fill}}{p_{\rm fill} + \sqrt{(1-p_{\rm fill})\,\kappa_{\rm LOB}^{\rm lit}}}
 ```
+
+(Equation 10.5)
 
 When $p_{\rm fill}$ is high and $\kappa_{\rm LOB}^{\rm lit}$ is large (thin
 lit market): route more to the dark pool. When $p_{\rm fill}$ is low or the

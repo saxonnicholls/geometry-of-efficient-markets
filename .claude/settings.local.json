@@ -5,7 +5,11 @@
       "Bash(python3 tools/fix_markdown.py --apply)",
       "Bash(python3 tools/fix_markdown.py --stats)",
       "Bash(python3 tools/fix_markdown.py --file papers/BLOODSTOCK_MARKETS.md --apply)",
-      "Bash(python3 tools/fix_markdown.py --file papers/FILTRATIONS.md --apply)"
+      "Bash(python3 tools/fix_markdown.py --file papers/FILTRATIONS.md --apply)",
+      "Bash(git -C /Users/Shared/Development/geometry-of-efficient-markets log -1 --format=%B)",
+      "Bash(git -C /Users/Shared/Development/geometry-of-efficient-markets status -sb)",
+      "Bash(git -C /Users/Shared/Development/geometry-of-efficient-markets log --oneline -1 origin/main)",
+      "Bash(git commit *)"
     ]
   }
 }

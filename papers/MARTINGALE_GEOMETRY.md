@@ -4,7 +4,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper II.8** — *The Geometry of Efficient Markets*
+**Paper V.3** — Financial Applications
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 
@@ -52,8 +52,10 @@ log-optimal portfolio $b^{\ast}(t)$ constrained to the market manifold $M$.
 From the Wright-Fisher diffusion on $\Delta_{d-1}$ restricted to $M^r$ (FK_SIMPLEX.md):
 
 ```math
-db^{\ast}(t) = -\varepsilon^2\vec{H}(b^{\ast}(t))\,dt + \varepsilon\,dW_M(t) \tag{1.1}
+db^{\ast}(t) = -\varepsilon^2\vec{H}(b^{\ast}(t))\,dt + \varepsilon\,dW_M(t)
 ```
+
+(Equation 1.1)
 
 where $dW_M(t)$ is the Brownian motion on $(M, g_M)$ and $\vec{H}(b^{\ast})$ is the
 mean curvature vector of $M$ at $b^{\ast}$.
@@ -83,8 +85,10 @@ mean curvature vector of $M$ at $b^{\ast}$.
 
 *(ii) The log-optimal portfolio process $b^{\ast}(t)$ is a $\mathbb{P}$-martingale on $M$:*
 ```math
-\mathbb{E}^\mathbb{P}[b^{\ast}(t+s) - b^{\ast}(t) \mid \mathcal{F}_{t}] = O(\varepsilon^4) \tag{1.2}
+\mathbb{E}^\mathbb{P}[b^{\ast}(t+s) - b^{\ast}(t) \mid \mathcal{F}_{t}] = O(\varepsilon^4)
 ```
+
+(Equation 1.2)
 
 *(iii) The physical measure $\mathbb{P}$ restricted to $M$ is an equivalent martingale
 measure (EMM): $\mathbb{P}|_M \in \mathcal{M}(M)$.*
@@ -107,8 +111,10 @@ remains free — corresponding to the normal bundle parameterisation of EMMs
 
 From HAMILTONIAN_TAILS_COMPLETENESS (Theorem 3.1):
 ```math
-\mathcal{M}(M) \cong N_{b^{\ast}}M \tag{2.1}
+\mathcal{M}(M) \cong N_{b^{\ast}}M
 ```
+
+(Equation 2.1)
 
 The space of equivalent martingale measures is isomorphic to the normal bundle of
 the market manifold. Each $\nu \in N_{b^{\ast}}M$ (a unit normal direction) determines
@@ -116,8 +122,10 @@ an EMM via the Girsanov change of measure:
 
 ```math
 \frac{d\mathbb{Q}_\nu}{d\mathbb{P}}\bigg|_{\mathcal{F}_{t}}
-= \mathcal{E}\!\left(-\int_0^t \frac{\vec{H}_\nu(b^{\ast}_{s})}{\varepsilon}\cdot dW_s\right) \tag{2.2}
+= \mathcal{E}\!\left(-\int_0^t \frac{\vec{H}_\nu(b^{\ast}_{s})}{\varepsilon}\cdot dW_s\right)
 ```
+
+(Equation 2.2)
 
 where $\vec{H}_\nu$ is the component of the mean curvature in direction $\nu$ and
 $\mathcal{E}(\cdot)$ is the Doléans-Dade stochastic exponential.
@@ -138,16 +146,20 @@ The **minimal martingale measure** $\hat{\mathbb{Q}}$ of Föllmer-Schweizer \[19
 is the EMM closest to $\mathbb{P}$ in relative entropy:
 
 ```math
-\hat{\mathbb{Q}} = \operatorname{argmin}_{\mathbb{Q} \in \mathcal{M}} H(\mathbb{Q}|\mathbb{P}) \tag{2.3}
+\hat{\mathbb{Q}} = \operatorname{argmin}_{\mathbb{Q} \in \mathcal{M}} H(\mathbb{Q}|\mathbb{P})
 ```
+
+(Equation 2.3)
 
 **Theorem 2.1** *(Minimal martingale measure = tangential projection)*.
 *The Föllmer-Schweizer minimal martingale measure corresponds to the Girsanov density:*
 
 ```math
 \frac{d\hat{\mathbb{Q}}}{d\mathbb{P}}\bigg|_{\mathcal{F}_{T}}
-= \mathcal{E}\!\left(-\int_0^T \Pi_{TM}\!\left(\frac{\vec{H}(b^{\ast}_{t})}{\varepsilon}\right)\cdot dW_t\right) \tag{2.4}
+= \mathcal{E}\!\left(-\int_0^T \Pi_{TM}\!\left(\frac{\vec{H}(b^{\ast}_{t})}{\varepsilon}\right)\cdot dW_t\right)
 ```
+
+(Equation 2.4)
 
 *where $\Pi_{TM}$ is the orthogonal projection onto the tangent bundle of $M$.
 The minimal measure corrects only for the tangential drift — it ignores the
@@ -176,15 +188,19 @@ The stochastic exponential (2.2) can be written explicitly:
 ```math
 \frac{d\mathbb{Q}}{d\mathbb{P}}\bigg|_{\mathcal{F}_{T}}
 = \exp\!\left(-\varepsilon^2\int_0^T H^2(b^{\ast}_{t})\,dt
-+ \int_0^T H(b^{\ast}_{t})\,dW_t^N\right) \tag{2.5}
++ \int_0^T H(b^{\ast}_{t})\,dW_t^N\right)
 ```
+
+(Equation 2.5)
 
 where $dW_t^N$ is the normal-bundle Brownian motion. The **exponential of the
 integrated squared curvature** appears — this is the Novikov condition:
 
 ```math
-\mathbb{E}\!\left[\exp\!\left(\frac{1}{2}\int_0^T H^2(b^{\ast}_{t})\,dt\right)\right] < \infty \tag{2.6}
+\mathbb{E}\!\left[\exp\!\left(\frac{1}{2}\int_0^T H^2(b^{\ast}_{t})\,dt\right)\right] < \infty
 ```
+
+(Equation 2.6)
 
 which holds whenever $\int_0^T H^2\,dt < \infty$ — i.e., the Willmore energy per
 unit time is finite. **The Novikov condition for the market is the condition that
@@ -206,15 +222,19 @@ probability space $(\Omega, \mathcal{F}, \mathbb{P})$ with a process $X_t$ and
 gain function $G$ asks:
 
 ```math
-V(x) = \sup_\tau \mathbb{E}^{x}[G(X_\tau)] \tag{3.1}
+V(x) = \sup_\tau \mathbb{E}^{x}[G(X_\tau)]
 ```
+
+(Equation 3.1)
 
 where the supremum is over all stopping times $\tau$. The solution satisfies the
 **variational inequality**:
 
 ```math
-\min\!\left\{-\mathcal{L}V, V - G\right\} = 0 \tag{3.2}
+\min\!\left\{-\mathcal{L}V, V - G\right\} = 0
 ```
+
+(Equation 3.2)
 
 where $\mathcal{L}$ is the infinitesimal generator of $X_t$.
 
@@ -236,8 +256,10 @@ separating the continuation region $\mathcal{C} = \{V > G\}$ from the stopping
 region $\mathcal{S} = \{V = G\}$ satisfies:*
 
 ```math
-\partial\mathcal{C} = \{b \in M : H(b) = 0\} \tag{3.3}
+\partial\mathcal{C} = \{b \in M : H(b) = 0\}
 ```
+
+(Equation 3.3)
 
 *In the efficient market ($H \equiv 0$ on $M$): $\partial\mathcal{C} = M$ — the
 entire manifold is the free boundary. There is no interior continuation region;
@@ -253,8 +275,10 @@ at the optimum) and $\nabla G(b^{\ast}) = 0$ (first-order condition for the log-
 The variational inequality (3.2) at a point $b$ with $H(b) \neq 0$ gives:
 
 ```math
--\mathcal{L}_{M} V = \varepsilon^2\vec{H}\cdot\nabla V - \frac{\varepsilon^2}{2}\Delta_M V \neq 0 \tag{3.4}
+-\mathcal{L}_{M} V = \varepsilon^2\vec{H}\cdot\nabla V - \frac{\varepsilon^2}{2}\Delta_M V \neq 0
 ```
+
+(Equation 3.4)
 
 so $b \in \mathcal{C}$ (continuation — don't stop yet, there is still drift to exploit).
 At a point with $H(b) = 0$: the drift vanishes and the smooth pasting condition
@@ -265,8 +289,10 @@ precisely at $H = 0$. $\square$
 condition $V = G$, $\partial_n V = \partial_n G$ at the free boundary translates to:
 
 ```math
-\text{Value function gradient} = \text{Gain function gradient} \iff \Pi_{TM}\nabla L_T = 0 \tag{3.5}
+\text{Value function gradient} = \text{Gain function gradient} \iff \Pi_{TM}\nabla L_T = 0
 ```
+
+(Equation 3.5)
 
 which is exactly the KKT condition for the log-optimal portfolio proved in
 CONVERGENCE.md (equation 1.5). **The smooth pasting condition IS the KKT condition
@@ -279,8 +305,10 @@ The **principle of smooth fit** \[Peskir-Shiryaev, Theorem 9.4\] requires the va
 function to be $C^1$ across the free boundary. In our geometric setting:
 
 ```math
-V \in C^1(M) \iff H|_{\partial\mathcal{C}} = 0 \text{ and } \nabla H|_{\partial\mathcal{C}} \neq 0 \tag{3.6}
+V \in C^1(M) \iff H|_{\partial\mathcal{C}} = 0 \text{ and } \nabla H|_{\partial\mathcal{C}} \neq 0
 ```
+
+(Equation 3.6)
 
 The second condition ($\nabla H \neq 0$ at the free boundary) is the **non-degeneracy
 condition**: the free boundary is not tangent to a level set of $H$. This corresponds
@@ -303,15 +331,19 @@ has $C^0$ but not $C^1$ crossings at the boundary of the efficient region in 5 d
 The value function of the optimal stopping problem (3.1) on the market manifold has the representation:
 
 ```math
-V(b,t) = \mathbb{E}^{b,t}\!\left[\int_t^\tau r(b^{\ast}_{s},s)\,ds + G(b^{\ast}_\tau)\right] \tag{3.7}
+V(b,t) = \mathbb{E}^{b,t}\!\left[\int_t^\tau r(b^{\ast}_{s},s)\,ds + G(b^{\ast}_\tau)\right]
 ```
+
+(Equation 3.7)
 
 where $r(b,t) = L_T(b)$ is the Kelly growth rate (the "running gain").
 This is exactly the Feynman-Kac formula from FK_SIMPLEX.md:
 
 ```math
-V(b,t) = u(b,t) = \mathbb{E}^{b,t}\!\left[\exp\!\left(\int_t^T r\,ds\right)\right] \tag{3.8}
+V(b,t) = u(b,t) = \mathbb{E}^{b,t}\!\left[\exp\!\left(\int_t^T r\,ds\right)\right]
 ```
+
+(Equation 3.8)
 
 **The FK value function IS the value function of the optimal stopping problem.**
 The two fundamental objects — the universal portfolio (FK path integral) and the
@@ -328,8 +360,10 @@ not visible from either theory alone.
 A BSDE on the market manifold $M$ is:
 
 ```math
-dY_t = -f(t, b^{\ast}_{t}, Y_t, Z_t)\,dt + Z_t\cdot dW_M(t), \qquad Y_T = \xi \tag{4.1}
+dY_t = -f(t, b^{\ast}_{t}, Y_t, Z_t)\,dt + Z_t\cdot dW_M(t), \qquad Y_T = \xi
 ```
+
+(Equation 4.1)
 
 where $f$ is the **driver** (running gain) and $Z_t$ is the **control** process
 (the adapted process in the volatility term).
@@ -341,8 +375,10 @@ geometric content.
 **The natural BSDE on the market manifold:**
 
 ```math
-dY_t = -L_T(b^{\ast}_{t})\,dt + Z_t\cdot dW_M(t), \qquad Y_T = 0 \tag{4.2}
+dY_t = -L_T(b^{\ast}_{t})\,dt + Z_t\cdot dW_M(t), \qquad Y_T = 0
 ```
+
+(Equation 4.2)
 
 where $L_T(b^{\ast}_{t}) = \log\langle b^{\ast}_{t}, x_t\rangle$ is the Kelly growth rate at
 each time step. The solution $Y_t$ represents the **accumulated future Kelly growth**
@@ -352,12 +388,16 @@ from time $t$ to $T$, and $Z_t$ is the **hedging strategy for this accumulated w
 to the BSDE (4.2) is:*
 
 ```math
-Y_t = \log S_T^{*,M} - \log S_t^{*,M} = \frac{1}{T-t}\log\int_{M^r} W_{t,T}(b)\,d\mathrm{vol}_{M} \tag{4.3}
+Y_t = \log S_T^{*,M} - \log S_t^{*,M} = \frac{1}{T-t}\log\int_{M^r} W_{t,T}(b)\,d\mathrm{vol}_{M}
 ```
 
+(Equation 4.3)
+
 ```math
-Z_t = \nabla_{b^{\ast}_{t}}\log\int_{M^r} W_{t,T}(b)\,d\mathrm{vol}_{M} \tag{4.4}
+Z_t = \nabla_{b^{\ast}_{t}}\log\int_{M^r} W_{t,T}(b)\,d\mathrm{vol}_{M}
 ```
+
+(Equation 4.4)
 
 *where $W_{t,T}(b) = \prod_{s=t}^{T}\langle b, x_s\rangle$ is the partial wealth process.*
 
@@ -372,8 +412,10 @@ is the sensitivity of the MUP to the current state.** This is the rigorous
 connection between the BSDE framework and the Manifold Universal Portfolio:
 
 ```math
-Z_t = \hat{b}_{T}^{M}(t) - b^{\ast}_{t} \tag{4.5}
+Z_t = \hat{b}_{T}^{M}(t) - b^{\ast}_{t}
 ```
+
+(Equation 4.5)
 
 — the $Z$-process IS the difference between the universal portfolio weight and the
 log-optimal weight, which is the $O(1/T)$ Laplace correction from LAPLACE.md.
@@ -386,8 +428,10 @@ second-order in $1/T$.**
 For an **inefficient** market ($H \neq 0$), the natural BSDE has a **quadratic driver**:
 
 ```math
-dY_t = -\!\left(L_T(b^{\ast}_{t}) + \varepsilon^2 H^2(b^{\ast}_{t})\right)dt + Z_t\cdot dW_M \tag{4.6}
+dY_t = -\!\left(L_T(b^{\ast}_{t}) + \varepsilon^2 H^2(b^{\ast}_{t})\right)dt + Z_t\cdot dW_M
 ```
+
+(Equation 4.6)
 
 The extra term $\varepsilon^2 H^2$ is the curvature correction to the Kelly growth rate —
 the Sharpe opportunity created by the mean curvature (MINIMAL_SURFACE Theorem 9.1).
@@ -397,15 +441,19 @@ market, the BSDE (4.6) has a unique bounded solution (by Zhang's quadratic BSDE
 theory), and the running gain satisfies:*
 
 ```math
-\int_0^T \varepsilon^2 H^2(b^{\ast}_{t})\,dt = \varepsilon^2\mathcal{W}_{\rm time}(M) \tag{4.7}
+\int_0^T \varepsilon^2 H^2(b^{\ast}_{t})\,dt = \varepsilon^2\mathcal{W}_{\rm time}(M)
 ```
+
+(Equation 4.7)
 
 *where $\mathcal{W}_{\rm time}(M) = \int_0^T H^2(b^{\ast}(t))\,dt$ is the time-integrated
 Willmore energy. The total excess return from the BSDE driver is bounded by:*
 
 ```math
-|Y_0 - Y_0^{\rm efficient}| \leq \varepsilon^2\sup_t H^2(b^{\ast}_{t})\cdot T = \mathcal{W}(M)\cdot T \tag{4.8}
+|Y_0 - Y_0^{\rm efficient}| \leq \varepsilon^2\sup_t H^2(b^{\ast}_{t})\cdot T = \mathcal{W}(M)\cdot T
 ```
+
+(Equation 4.8)
 
 *The Willmore energy is the excess BSDE gain from market inefficiency.*
 
@@ -421,8 +469,10 @@ of the quadratic BSDE over the linear BSDE (efficient market) equals the Willmor
 $H^1 \geq H^2$ (the first has higher mean curvature = more inefficiency). Then:
 
 ```math
-Y^1_t \geq Y^2_t \quad\text{for all } t \tag{4.9}
+Y^1_t \geq Y^2_t \quad\text{for all } t
 ```
+
+(Equation 4.9)
 
 — the inefficient market BSDE solution is uniformly above the efficient market solution.
 **This is the geometric comparison theorem: more inefficient markets have higher
@@ -437,8 +487,10 @@ confirming that the inefficient market BSDE has positive excess gain.
 The **linear BSDE** with driver $f(t,y,z) = -r y + h_t\cdot z$ has explicit solution:
 
 ```math
-Y_t = \mathbb{E}^{\hat{\mathbb{Q}}}\!\left[\xi\,\Gamma_{t,T}\mid\mathcal{F}_{t}\right] \tag{4.10}
+Y_t = \mathbb{E}^{\hat{\mathbb{Q}}}\!\left[\xi\,\Gamma_{t,T}\mid\mathcal{F}_{t}\right]
 ```
+
+(Equation 4.10)
 
 where $\hat{\mathbb{Q}}$ is the minimal martingale measure and
 $\Gamma_{t,T} = \mathcal{E}\!\left(\int_t^T h_s\,dW_s\right)$ is the Doléans-Dade
@@ -450,8 +502,10 @@ driver gives the **risk-neutral price of any payoff** on the market manifold, di
 by the Girsanov density from (2.2). The connection:
 
 ```math
-h_t = \frac{\vec{H}(b^{\ast}_{t})}{\varepsilon} = -\frac{\Pi_{NM}\nabla_{g^{\rm FR}}L_T(b^{\ast}_{t})}{T} \tag{4.11}
+h_t = \frac{\vec{H}(b^{\ast}_{t})}{\varepsilon} = -\frac{\Pi_{NM}\nabla_{g^{\rm FR}}L_T(b^{\ast}_{t})}{T}
 ```
+
+(Equation 4.11)
 
 (from CONVERGENCE.md equation 1.8). **The market price of risk in the BSDE is the
 projection of the log-growth gradient onto the normal bundle, divided by the
@@ -486,8 +540,10 @@ up to $k$ times during $[0,T]$. The value function is:
 
 ```math
 V^k(b,t) = \sup_{\tau_1 \leq \ldots \leq \tau_k \leq T}
-\mathbb{E}^{b,t}\!\left[\sum_{i=1}^{k} \varepsilon^2 H^2(b^{\ast}_{\tau_i})\Delta_i\right] \tag{5.1}
+\mathbb{E}^{b,t}\!\left[\sum_{i=1}^{k} \varepsilon^2 H^2(b^{\ast}_{\tau_i})\Delta_i\right]
 ```
+
+(Equation 5.1)
 
 where $\Delta_i$ is the duration of the $i$-th exercise.
 
@@ -495,8 +551,10 @@ where $\Delta_i$ is the duration of the $i$-th exercise.
 decomposes as:*
 
 ```math
-V^k(b,t) = V^1(b,t) + V^{k-1}(b^{\ast}_{\tau^{\ast}_{1}}, \tau^{\ast}_{1}) \tag{5.2}
+V^k(b,t) = V^1(b,t) + V^{k-1}(b^{\ast}_{\tau^{\ast}_{1}}, \tau^{\ast}_{1})
 ```
+
+(Equation 5.2)
 
 *where $\tau^{\ast}_{1}$ is the optimal first stopping time. This is the inductive structure
 of \[Wong 2008, Theorem 3.1\], applied to the curvature process $H^2(b^{\ast}(t))$ on $M$.*
@@ -514,16 +572,20 @@ The **randomised stopping** framework allows stopping at a random time $\tau$ wi
 distribution $\mu$ on $[0,T]$. The value function is:
 
 ```math
-V^{\rm rand}(b,t) = \sup_{\mu \in \mathcal{P}([t,T])} \mathbb{E}^{b,t}\!\left[\int_t^T\varepsilon^2 H^2(b^{\ast}_{s})\,\mu(ds)\right] \tag{5.3}
+V^{\rm rand}(b,t) = \sup_{\mu \in \mathcal{P}([t,T])} \mathbb{E}^{b,t}\!\left[\int_t^T\varepsilon^2 H^2(b^{\ast}_{s})\,\mu(ds)\right]
 ```
+
+(Equation 5.3)
 
 **Theorem 5.2** *(Randomised stopping = posterior distribution)*. *The optimal
 measure $\mu^{\ast}$ for the randomised stopping problem (5.3) is the posterior
 distribution $\pi_T(b^{\ast})$ of the Manifold Universal Portfolio:*
 
 ```math
-\mu^{\ast}(A) = \pi_T(A) = \frac{\int_A W_T(b)\,d\mathrm{vol}_{M}}{\int_M W_T(b)\,d\mathrm{vol}_{M}} \tag{5.4}
+\mu^{\ast}(A) = \pi_T(A) = \frac{\int_A W_T(b)\,d\mathrm{vol}_{M}}{\int_M W_T(b)\,d\mathrm{vol}_{M}}
 ```
+
+(Equation 5.4)
 
 *The MUP is the optimal randomised stopping measure for the curvature exploitation problem.*
 
@@ -543,8 +605,10 @@ The **Snell envelope** $S_t$ of an adapted process $\{G_t\}$ is the smallest
 supermartingale dominating $G$:
 
 ```math
-S_t = \text{ess}\sup_{\tau \geq t} \mathbb{E}[G_\tau \mid \mathcal{F}_{t}] \tag{6.1}
+S_t = \text{ess}\sup_{\tau \geq t} \mathbb{E}[G_\tau \mid \mathcal{F}_{t}]
 ```
+
+(Equation 6.1)
 
 The Snell envelope characterises the value function of the optimal stopping problem:
 $V(b,t) = S_t$ where $G_t = G(b^{\ast}(t))$.
@@ -555,8 +619,10 @@ $V(b,t) = S_t$ where $G_t = G(b^{\ast}(t))$.
 of the Kelly growth process $\{G_t = L_T(b^{\ast}(t))\}$ is the Feynman-Kac value function:*
 
 ```math
-S_t = u(b^{\ast}(t), t) = \mathbb{E}^{b^{\ast}(t)}\!\left[\int_t^T L_s\,ds\right] \tag{6.2}
+S_t = u(b^{\ast}(t), t) = \mathbb{E}^{b^{\ast}(t)}\!\left[\int_t^T L_s\,ds\right]
 ```
+
+(Equation 6.2)
 
 *where $u$ solves the FK PDE from FK_SIMPLEX.md.*
 
@@ -578,8 +644,10 @@ and equals the FK path integral. **The universal portfolio IS the Snell envelope
 The Doob-Meyer decomposition of the Snell envelope:
 
 ```math
-S_t = M_t - A_t \tag{6.3}
+S_t = M_t - A_t
 ```
+
+(Equation 6.3)
 
 has a geometric interpretation:
 - **Martingale part $M_t$:** The diffusion of the portfolio on the market manifold — pure noise, no predictable component. For the efficient market: $M_t$ is the entire Snell envelope.
@@ -588,8 +656,10 @@ has a geometric interpretation:
 **The Doob-Meyer compensator IS the Willmore energy accumulated over $[0,t]$:**
 
 ```math
-A_t = \varepsilon^2\int_0^t H^2(b^{\ast}(s))\,ds \tag{6.4}
+A_t = \varepsilon^2\int_0^t H^2(b^{\ast}(s))\,ds
 ```
+
+(Equation 6.4)
 
 This is the **time-integrated Willmore energy** — the total squared curvature
 accumulated along the market path. For the efficient market: $A_t = 0$ (zero
@@ -607,14 +677,18 @@ optimal control problem satisfies:
 
 ```math
 V(b,t) = \sup_{u \in \mathcal{U}} \mathbb{E}^{b,t}\!\left[
-\int_t^{t+h} r(b^{\ast}_{s}, u_s)\,ds + V(b^{\ast}_{t+h}, t+h)\right] \tag{7.1}
+\int_t^{t+h} r(b^{\ast}_{s}, u_s)\,ds + V(b^{\ast}_{t+h}, t+h)\right]
 ```
+
+(Equation 7.1)
 
 for all $h > 0$. The infinitesimal form is the **Hamilton-Jacobi-Bellman equation**:
 
 ```math
--\partial_t V + \sup_{u \in \mathcal{U}}\!\left\{\mathcal{L}^{u} V + r^u\right\} = 0 \tag{7.2}
+-\partial_t V + \sup_{u \in \mathcal{U}}\!\left\{\mathcal{L}^{u} V + r^u\right\} = 0
 ```
+
+(Equation 7.2)
 
 ### 7.2 The HJB on the market manifold
 
@@ -625,8 +699,10 @@ $u \in N_{b^{\ast}}M$ (moving off the manifold).
 **Efficient market HJB** (control restricted to $TM$):
 
 ```math
--\partial_t V + \frac{\varepsilon^2}{2}\Delta_M V + L_T(b^{\ast}) = 0 \tag{7.3}
+-\partial_t V + \frac{\varepsilon^2}{2}\Delta_M V + L_T(b^{\ast}) = 0
 ```
+
+(Equation 7.3)
 
 This is the FK PDE of FK_SIMPLEX.md restricted to $M$ with $H=0$. The Laplacian
 $\Delta_M$ is the **manifold Laplace-Beltrami operator** — the intrinsic diffusion
@@ -636,15 +712,19 @@ on the factor subspace.
 
 ```math
 -\partial_t V + \sup_{u}\!\left\{\frac{\varepsilon^2}{2}\Delta_M V
-- \varepsilon^2\vec{H}\cdot\nabla V + L_T(b^{\ast}) + \varepsilon^2 H^2\right\} = 0 \tag{7.4}
+- \varepsilon^2\vec{H}\cdot\nabla V + L_T(b^{\ast}) + \varepsilon^2 H^2\right\} = 0
 ```
+
+(Equation 7.4)
 
 The optimal control is $u^{\ast} = -\vec{H}(b^{\ast})$ (move in the negative mean curvature
 direction — the curvature exploitation strategy of MINIMAL_SURFACE). Substituting:
 
 ```math
--\partial_t V + \frac{\varepsilon^2}{2}\Delta_M V + L_T(b^{\ast}) + \varepsilon^2 H^2 = 0 \tag{7.5}
+-\partial_t V + \frac{\varepsilon^2}{2}\Delta_M V + L_T(b^{\ast}) + \varepsilon^2 H^2 = 0
 ```
+
+(Equation 7.5)
 
 This is the **FK PDE with the mean curvature correction** — the quadratic BSDE
 driver (4.6) in PDE form.
@@ -656,8 +736,10 @@ the HJB value functions for the efficient ($H=0$) and inefficient ($H>0$) market
 with the same payoff $G$ at $T$. Then:*
 
 ```math
-V^{\rm ineff}(b,t) \geq V^{\rm eff}(b,t) \quad\text{for all }(b,t) \in M\times[0,T] \tag{7.6}
+V^{\rm ineff}(b,t) \geq V^{\rm eff}(b,t) \quad\text{for all }(b,t) \in M\times[0,T]
 ```
+
+(Equation 7.6)
 
 *with equality iff $H \equiv 0$.*
 
@@ -677,15 +759,19 @@ Near the efficient market equilibrium $V^{\rm eff}$, the perturbation
 $\delta V = V^{\rm ineff} - V^{\rm eff}$ satisfies the **linearised HJB**:
 
 ```math
--\partial_t\delta V + \frac{\varepsilon^2}{2}\Delta_M\delta V + \varepsilon^2 H^2 = 0 \tag{7.7}
+-\partial_t\delta V + \frac{\varepsilon^2}{2}\Delta_M\delta V + \varepsilon^2 H^2 = 0
 ```
+
+(Equation 7.7)
 
 The solution decomposes in terms of the Jacobi eigenfunctions $\{\phi_k\}$ with
 eigenvalues $\{\lambda_k\}$ (from CLASSIFICATION.md):
 
 ```math
-\delta V(b,t) = \varepsilon^2\sum_k c_k e^{\lambda_k(T-t)}\phi_k(b) \tag{7.8}
+\delta V(b,t) = \varepsilon^2\sum_k c_k e^{\lambda_k(T-t)}\phi_k(b)
 ```
+
+(Equation 7.8)
 
 where $c_k = \langle H^2, \phi_k\rangle_{L^2(M)}$ are the projections of the
 squared mean curvature onto the Jacobi eigenmodes.
@@ -712,8 +798,10 @@ that the Clifford torus (index 5) has 5 growing HJB perturbation modes and the C
 The complete optimal control problem on the market manifold is:
 
 ```math
-\sup_{(u_t) \in \mathcal{U}} J(b, t; u) = \mathbb{E}^{b,t}\!\left[\int_t^T e^{-r(s-t)}\!\left(L_s(b^{\ast}_{s}) + \varepsilon^2 H^2(b^{\ast}_{s})\right)ds + G(b^{\ast}_{T})\right] \tag{8.1}
+\sup_{(u_t) \in \mathcal{U}} J(b, t; u) = \mathbb{E}^{b,t}\!\left[\int_t^T e^{-r(s-t)}\!\left(L_s(b^{\ast}_{s}) + \varepsilon^2 H^2(b^{\ast}_{s})\right)ds + G(b^{\ast}_{T})\right]
 ```
+
+(Equation 8.1)
 
 subject to $db^{\ast} = (-\varepsilon^2\vec{H} + u)\,dt + \varepsilon\,dW_M$.
 
@@ -773,8 +861,10 @@ has driver $f = L_T + \varepsilon^2 H^2 > L_T$. By the BSDE comparison theorem
 
 ```math
 Y_0^{\rm ineff} - Y_0^{\rm eff} = \varepsilon^2\mathbb{E}\!\left[\int_0^T H^2(b^{\ast}_{t})\,dt\right]
-= \varepsilon^2 T\|H\|^2_{L^2(M)} > 0 \tag{9.1}
+= \varepsilon^2 T\|H\|^2_{L^2(M)} > 0
 ```
+
+(Equation 9.1)
 
 is strictly positive. The process achieving $Y^{\rm ineff}$ is a strategy that
 earns strictly more than the log-optimal — the curvature-exploitation strategy
@@ -797,15 +887,19 @@ for the control problem (8.1) on the market manifold gives the necessary conditi
 for optimality via the Hamiltonian:
 
 ```math
-\mathcal{H}(b, p, q, u) = p\cdot f(b,u) + q\cdot\sigma(b) + L(b,u) \tag{9.2}
+\mathcal{H}(b, p, q, u) = p\cdot f(b,u) + q\cdot\sigma(b) + L(b,u)
 ```
+
+(Equation 9.2)
 
 where $p$ is the costate (adjoint process) and $q$ is the second costate (martingale
 part of the adjoint). The adjoint equations:
 
 ```math
-dp_t = -\nabla_b\mathcal{H}\,dt + q_t\,dW_M \tag{9.3}
+dp_t = -\nabla_b\mathcal{H}\,dt + q_t\,dW_M
 ```
+
+(Equation 9.3)
 
 **In the geometric framework:** The costate $p_t$ is the gradient of the value
 function: $p_t = \nabla_{b^{\ast}}V|_{b^{\ast}_{t}}$. The adjoint equation (9.3) is the

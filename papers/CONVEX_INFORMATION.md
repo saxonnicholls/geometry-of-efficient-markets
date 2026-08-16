@@ -3,7 +3,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper 0.1** — Foundation
+**Paper 0.1** — Foundations
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 
@@ -140,8 +140,10 @@ information processing system. We require three operations:
 **Axiom 1 (Closure under combination).**
 *For all $p, q \in \mathcal{S}$ and $\lambda \in [0,1]$:*
 ```math
-p \circ_\lambda q \in \mathcal{S} \tag{2.1}
+p \circ_\lambda q \in \mathcal{S}
 ```
+
+(Equation 2.1)
 
 *Moreover, $\circ$ satisfies the mixture axioms:*
 - *$p \circ_0 q = p$ and $p \circ_1 q = q$ (boundary)*
@@ -156,8 +158,10 @@ an invalid output. Information processing requires valid intermediate states.
 **Axiom 2 (Data processing inequality).**
 *For any channel $f \in \mathcal{C}$:*
 ```math
-D(f(p), f(q)) \leq D(p, q) \quad \forall\, p, q \in \mathcal{S} \tag{2.2}
+D(f(p), f(q)) \leq D(p, q) \quad \forall\, p, q \in \mathcal{S}
 ```
+
+(Equation 2.2)
 
 **Interpretation.** Processing cannot increase the distinguishability of two
 states. This is the fundamental law of information: you cannot create
@@ -173,11 +177,16 @@ This axiom encodes:
 **Axiom 3 (Continuity).**
 *The combination $\circ_\lambda$ and divergence $D$ are continuous:*
 ```math
-\lambda_n \to \lambda \implies p \circ_{\lambda_n} q \to p \circ_\lambda q \tag{2.3}
+\lambda_n \to \lambda \implies p \circ_{\lambda_n} q \to p \circ_\lambda q
 ```
+
+(Equation 2.3)
+
 ```math
-p_n \to p, q_n \to q \implies D(p_n, q_n) \to D(p, q) \tag{2.4}
+p_n \to p, q_n \to q \implies D(p_n, q_n) \to D(p, q)
 ```
+
+(Equation 2.4)
 
 **Interpretation.** Small changes in the mixture parameter produce small
 changes in the state. Small changes in the states produce small changes in
@@ -229,8 +238,11 @@ The key result that converts the axioms into geometry:
 
 *Then $g = c \cdot g^{\rm FR}$ for some constant $c > 0$, where*
 ```math
-g^{\rm FR}_{ij}(p) = \frac{\delta_{ij}}{p_i} \tag{3.1}
+g^{\rm FR}_{ij}(p) = \frac{\delta_{ij}}{p_i}
 ```
+
+(Equation 3.1)
+
 *is the Fisher-Rao metric.*
 
 *The Fisher-Rao metric is the unique (up to scale) Riemannian metric on the
@@ -311,8 +323,11 @@ $\Delta_{d-1}$ satisfies A1 and A2 but is not continuous.
 **Theorem 4.1** *(Bhattacharyya isometry)*.
 *The map $\phi: \Delta_{d-1} \to S^{d-1}(\frac{1}{2})$ defined by*
 ```math
-\phi(p) = \sqrt{p} = (\sqrt{p_1}, \ldots, \sqrt{p_d}) \tag{4.1}
+\phi(p) = \sqrt{p} = (\sqrt{p_1}, \ldots, \sqrt{p_d})
 ```
+
+(Equation 4.1)
+
 *is an isometric embedding of $(\Delta_{d-1}, \frac{1}{4}g^{\rm FR})$ into
 the sphere $S^{d-1}(\frac{1}{2})$ of radius $\frac{1}{2}$ with the
 round metric.*
@@ -337,8 +352,11 @@ in $S^{d-1}_{+}$.*
 
 *Proof.* The geodesic on $S^{d-1}$ from $u$ to $v$ is
 ```math
-\gamma(t) = \frac{\sin((1-t)\theta)}{\sin\theta}\,u + \frac{\sin(t\theta)}{\sin\theta}\,v \tag{4.2}
+\gamma(t) = \frac{\sin((1-t)\theta)}{\sin\theta}\,u + \frac{\sin(t\theta)}{\sin\theta}\,v
 ```
+
+(Equation 4.2)
+
 where $\theta = \arccos(u \cdot v)$. Since $u, v \in \mathbb{R}^{d}_+$ and
 $\theta \leq \pi/2$ (because $u \cdot v = \sum \sqrt{p_i q_i} \geq 0$),
 both coefficients $\sin((1-t)\theta)/\sin\theta$ and $\sin(t\theta)/\sin\theta$

@@ -4,7 +4,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper IV.6** — *The Geometry of Efficient Markets*
+**Paper IV.9** — New Domains
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 
@@ -84,8 +84,10 @@ senior secured debt ($b_1$), senior unsecured debt ($b_2$), subordinated debt
 $b_i = V_i / V$ is the fraction of enterprise value held by class $i$, so:
 
 ```math
-b = (b_1, \ldots, b_d) \in \Delta_{d-1} = \left\{b \in \mathbb{R}^{d}_+ : \sum_{i=1}^{d} b_i = 1\right\} \tag{1.1}
+b = (b_1, \ldots, b_d) \in \Delta_{d-1} = \left\{b \in \mathbb{R}^{d}_+ : \sum_{i=1}^{d} b_i = 1\right\}
 ```
+
+(Equation 1.1)
 
 The capital structure of a firm IS a point on the portfolio simplex. This is not
 an analogy — it is an identity. The simplex $\Delta_{d-1}$ is simultaneously the
@@ -103,16 +105,20 @@ location within the triangle encodes its entire capital structure.
 The Fisher-Rao metric on $\Delta_{d-1}$:
 
 ```math
-g^{\mathrm{FR}}_{ij}(b) = \frac{\delta_{ij}}{b_i} \tag{1.2}
+g^{\mathrm{FR}}_{ij}(b) = \frac{\delta_{ij}}{b_i}
 ```
+
+(Equation 1.2)
 
 This metric has a crucial property for credit risk: it **diverges** as any
 component $b_i \to 0$. The Fisher-Rao distance element in the equity direction
 is:
 
 ```math
-ds^2_{\mathrm{equity}} = \frac{db_d^2}{b_d} \tag{1.3}
+ds^2_{\mathrm{equity}} = \frac{db_d^2}{b_d}
 ```
+
+(Equation 1.3)
 
 When equity is 30% of enterprise value ($b_d = 0.3$), a 1% change in equity
 fraction costs $ds^2 = 0.01^2 / 0.3 = 3.3 \times 10^{-4}$. When equity is 3%
@@ -134,8 +140,10 @@ diffusion on $\Delta_{d-1}$ is the Wright-Fisher (WF) process, which is the
 canonical Brownian motion of the Fisher-Rao metric (MARKET_PROCESSES.md Section 1):
 
 ```math
-db_i = \varepsilon^2\left[\alpha_i - \left(\sum_j \alpha_j\right) b_i\right]dt + \varepsilon\sqrt{b_i(1-b_i)}\,dW_i^{\perp} \tag{1.4}
+db_i = \varepsilon^2\left[\alpha_i - \left(\sum_j \alpha_j\right) b_i\right]dt + \varepsilon\sqrt{b_i(1-b_i)}\,dW_i^{\perp}
 ```
+
+(Equation 1.4)
 
 where $\varepsilon^2 = 1/T$ is the diffusion scale parameter, $\alpha_i = T b^{\ast}_{i} - 1/2$
 are the drift parameters determined by the firm's "target" capital structure $b^{\ast}$,
@@ -161,8 +169,10 @@ the Feller boundary classification.
 Merton (1974) models the firm's total asset value $V(t)$ as geometric Brownian motion:
 
 ```math
-dV = \mu V\,dt + \sigma V\,dW \tag{1.5}
+dV = \mu V\,dt + \sigma V\,dW
 ```
+
+(Equation 1.5)
 
 Default occurs when $V(T) < D$ (asset value falls below debt) at maturity $T$.
 Equity is a call option on $V$ with strike $D$.
@@ -195,8 +205,10 @@ consists of $d$ faces, each corresponding to the extinction of one capital class
 The face of primary interest for credit risk is:
 
 ```math
-\mathcal{D} = \{b \in \Delta_{d-1} : b_d = 0\} \tag{2.1}
+\mathcal{D} = \{b \in \Delta_{d-1} : b_d = 0\}
 ```
+
+(Equation 2.1)
 
 the **default face**, where equity value is zero. When the firm's capital structure
 reaches $\mathcal{D}$, the firm is insolvent: all enterprise value belongs to debt
@@ -208,8 +220,10 @@ point — the geodesic distance from $b$ with $b_d > 0$ to the face $\{b_d = 0\}
 is:
 
 ```math
-d_{\mathrm{FR}}(b, \mathcal{D}) = 2\arcsin(\sqrt{b_d}) \tag{2.2}
+d_{\mathrm{FR}}(b, \mathcal{D}) = 2\arcsin(\sqrt{b_d})
 ```
+
+(Equation 2.2)
 
 which tends to zero as $b_d \to 0$ in the Bhattacharyya embedding, but the metric
 divergence means the process decelerates as it approaches. Whether the process
@@ -265,16 +279,20 @@ that equity hits zero before time $T$, starting from initial capital structure
 $b_d(0) = p$, is:*
 
 ```math
-\mathbb{P}(\tau_{\mathcal{D}} \leq T \mid b_d(0) = p) = 1 - \sum_{n=0}^{\infty} c_n\,e^{-\lambda_n T}\,P_n^{(\alpha_d, \beta_d)}(1 - 2p) \tag{2.3}
+\mathbb{P}(\tau_{\mathcal{D}} \leq T \mid b_d(0) = p) = 1 - \sum_{n=0}^{\infty} c_n\,e^{-\lambda_n T}\,P_n^{(\alpha_d, \beta_d)}(1 - 2p)
 ```
+
+(Equation 2.3)
 
 *where $P_n^{(\alpha,\beta)}$ are the Jacobi polynomials, $\lambda_n = \varepsilon^2 n(n + \alpha_d + \beta_d + 1)$
 are the Jacobi eigenvalues, $\beta_d = \sum_{i \neq d} \alpha_i$ is the aggregate
 debt drift, and the coefficients $c_n$ are determined by the initial condition:*
 
 ```math
-c_n = \frac{(2n + \alpha_d + \beta_d + 1)\,\Gamma(n + \alpha_d + 1)\,\Gamma(n + \beta_d + 1)}{n!\,\Gamma(n + \alpha_d + \beta_d + 1)} \int_0^1 P_n^{(\alpha_d,\beta_d)}(1-2x)\,x^{\alpha_d}(1-x)^{\beta_d}\,dx \tag{2.4}
+c_n = \frac{(2n + \alpha_d + \beta_d + 1)\,\Gamma(n + \alpha_d + 1)\,\Gamma(n + \beta_d + 1)}{n!\,\Gamma(n + \alpha_d + \beta_d + 1)} \int_0^1 P_n^{(\alpha_d,\beta_d)}(1-2x)\,x^{\alpha_d}(1-x)^{\beta_d}\,dx
 ```
+
+(Equation 2.4)
 
 *Proof.* The WF diffusion projected onto the equity coordinate $b_d$ is a Jacobi
 diffusion on $[0,1]$ with parameters $(\alpha_d, \beta_d)$. The transition density
@@ -312,8 +330,10 @@ default face.
 structure $b$ and equity volatility $\sigma$, the credit spread to leading order is:*
 
 ```math
-s \approx \frac{\sigma^2}{2\,d^2_{\mathrm{FR}}(b, \mathcal{D})} + O\!\left(\frac{1}{d^4_{\mathrm{FR}}}\right) \tag{3.1}
+s \approx \frac{\sigma^2}{2\,d^2_{\mathrm{FR}}(b, \mathcal{D})} + O\!\left(\frac{1}{d^4_{\mathrm{FR}}}\right)
 ```
+
+(Equation 3.1)
 
 *where $d_{\mathrm{FR}}(b, \mathcal{D}) = 2\arcsin(\sqrt{b_d})$ is the Fisher-Rao
 distance from the current capital structure to the default boundary.*
@@ -335,8 +355,10 @@ just the equity fraction $b_d$.
 The Fisher-Rao distance to the nearest boundary face (not just the equity face) is:
 
 ```math
-d_{\mathrm{FR}}(b, \partial\Delta) = \min_{i=1,\ldots,d} 2\arcsin(\sqrt{b_i}) \tag{3.2}
+d_{\mathrm{FR}}(b, \partial\Delta) = \min_{i=1,\ldots,d} 2\arcsin(\sqrt{b_i})
 ```
+
+(Equation 3.2)
 
 For a firm with capital structure $b = (0.60, 0.10, 0.30)$ (senior, junior, equity):
 - Distance to equity boundary: $2\arcsin(\sqrt{0.30}) \approx 1.16$
@@ -360,12 +382,16 @@ model underestimates investment-grade spreads because it uses the Euclidean
 distance to default. The Fisher-Rao distance satisfies:*
 
 ```math
-d_{\mathrm{FR}}(b, \mathcal{D}) > d_{\mathrm{Eucl}}(b, \mathcal{D}) \quad \text{for } b_d > 1/2 \tag{3.3}
+d_{\mathrm{FR}}(b, \mathcal{D}) > d_{\mathrm{Eucl}}(b, \mathcal{D}) \quad \text{for } b_d > 1/2
 ```
 
+(Equation 3.3)
+
 ```math
-d_{\mathrm{FR}}(b, \mathcal{D}) < d_{\mathrm{Eucl}}(b, \mathcal{D}) \quad \text{for } b_d < 1/2 \tag{3.4}
+d_{\mathrm{FR}}(b, \mathcal{D}) < d_{\mathrm{Eucl}}(b, \mathcal{D}) \quad \text{for } b_d < 1/2
 ```
+
+(Equation 3.4)
 
 *Proof.* The Fisher-Rao distance is $2\arcsin(\sqrt{b_d})$ and the Euclidean distance
 is $b_d$ (or $\sqrt{b_d}$ in the Bhattacharyya coordinates). For $b_d > 1/2$:
@@ -393,8 +419,10 @@ Near the default boundary, the mean curvature $H$ of the market manifold diverge
 Theorem 1.1):
 
 ```math
-\mathrm{Sharpe}^{\ast} = \|H\|_{L^2(M, g_M)} \tag{3.5}
+\mathrm{Sharpe}^{\ast} = \|H\|_{L^2(M, g_M)}
 ```
+
+(Equation 3.5)
 
 The Sharpe ratio of credit strategies is $\|H\|_{L^2}$ evaluated near the boundary
 — large, because the curvature is large. This is the geometric explanation for
@@ -436,8 +464,10 @@ point depends on the restructuring mechanism:
 recovery rate for debt class $i$ (where $i < d$) is:*
 
 ```math
-\mathbb{E}[R_i] = \int_{\mathcal{D}} b_i \cdot \rho_{\mathrm{hit}}(b^{\mathcal{D}})\,d\sigma(b^{\mathcal{D}}) \tag{4.1}
+\mathbb{E}[R_i] = \int_{\mathcal{D}} b_i \cdot \rho_{\mathrm{hit}}(b^{\mathcal{D}})\,d\sigma(b^{\mathcal{D}})
 ```
+
+(Equation 4.1)
 
 *where $\rho_{\mathrm{hit}}$ is the hitting measure — the probability density of
 the firm's capital structure at the moment of default — and $d\sigma$ is the
@@ -446,8 +476,10 @@ $(d-2)$-dimensional volume element on the face $\mathcal{D}$.*
 *The hitting measure is computable from the WF transition density:*
 
 ```math
-\rho_{\mathrm{hit}}(b^{\mathcal{D}}) = \lim_{b_d \to 0}\frac{\varepsilon^2}{2}\,b_d\,\frac{\partial}{\partial b_d}\,p(b_0, b; t)\bigg|_{b = b^{\mathcal{D}}} \tag{4.2}
+\rho_{\mathrm{hit}}(b^{\mathcal{D}}) = \lim_{b_d \to 0}\frac{\varepsilon^2}{2}\,b_d\,\frac{\partial}{\partial b_d}\,p(b_0, b; t)\bigg|_{b = b^{\mathcal{D}}}
 ```
+
+(Equation 4.2)
 
 *where $p(b_0, b; t)$ is the WF transition density from initial capital structure
 $b_0$ (MARKET_PROCESSES.md Theorem 2.1).*
@@ -488,8 +520,10 @@ default (where $R$ is the recovery rate). The fair CDS spread equates the expect
 premium leg to the expected protection leg:
 
 ```math
-s_{\mathrm{CDS}} = \frac{(1-R) \cdot \mathbb{E}\!\left[\mathbf{1}_{\{\tau_{\mathcal{D}} \leq T\}}\,e^{-r\tau_{\mathcal{D}}}\right]}{\mathbb{E}\!\left[\int_0^{\min(\tau_{\mathcal{D}},T)} e^{-rt}\,dt\right]} \tag{5.1}
+s_{\mathrm{CDS}} = \frac{(1-R) \cdot \mathbb{E}\!\left[\mathbf{1}_{\{\tau_{\mathcal{D}} \leq T\}}\,e^{-r\tau_{\mathcal{D}}}\right]}{\mathbb{E}\!\left[\int_0^{\min(\tau_{\mathcal{D}},T)} e^{-rt}\,dt\right]}
 ```
+
+(Equation 5.1)
 
 In the geometric framework, both the numerator (expected discounted default
 indicator) and the denominator (expected discounted duration) are functionals of
@@ -501,8 +535,10 @@ the first passage time $\tau_{\mathcal{D}}$ to the Feller boundary.
 protection on a firm with capital structure $b$, over horizon $T$, is:*
 
 ```math
-s_{\mathrm{CDS}}(T) = (1-R) \cdot \frac{\displaystyle\sum_{n=0}^{\infty} c_n \cdot \frac{1 - e^{-(\lambda_n + r)T}}{\lambda_n + r}}{\displaystyle\sum_{n=0}^{\infty} c_n \cdot \frac{1 - e^{-(\lambda_n + r)T}}{(\lambda_n + r)^2}\left[(\lambda_n + r)T - 1 + e^{-(\lambda_n + r)T}\right]} \tag{5.2}
+s_{\mathrm{CDS}}(T) = (1-R) \cdot \frac{\displaystyle\sum_{n=0}^{\infty} c_n \cdot \frac{1 - e^{-(\lambda_n + r)T}}{\lambda_n + r}}{\displaystyle\sum_{n=0}^{\infty} c_n \cdot \frac{1 - e^{-(\lambda_n + r)T}}{(\lambda_n + r)^2}\left[(\lambda_n + r)T - 1 + e^{-(\lambda_n + r)T}\right]}
 ```
+
+(Equation 5.2)
 
 *where $\lambda_n$ are the Jacobi eigenvalues, $c_n$ are the spectral coefficients
 from Theorem 2.2, $R$ is the expected recovery rate from Theorem 4.1, and $r$ is
@@ -559,8 +595,10 @@ The CDO structure maps naturally to a fiber bundle over the portfolio loss space
 **Definition 6.1** *(CDO fiber bundle).* *The CDO fiber bundle is:*
 
 ```math
-\pi: E \to B \tag{6.1}
+\pi: E \to B
 ```
+
+(Equation 6.1)
 
 *where:*
 - *Base space $B$:* the portfolio loss distribution — a point in the simplex of
@@ -577,8 +615,10 @@ The price of a CDO tranche is computed by integrating the tranche payoff functio
 (a section of the fiber) against the loss distribution (a measure on the base):
 
 ```math
-V_{\mathrm{tranche}} = \mathbb{E}\!\left[e^{-rT}\,f_{\mathrm{tranche}}(L_T)\right] = \int_B f_{\mathrm{tranche}}(l)\,d\mu_L(l) \tag{6.2}
+V_{\mathrm{tranche}} = \mathbb{E}\!\left[e^{-rT}\,f_{\mathrm{tranche}}(L_T)\right] = \int_B f_{\mathrm{tranche}}(l)\,d\mu_L(l)
 ```
+
+(Equation 6.2)
 
 where $L_T = \sum_{i=1}^{N} (1-R_i)\,\mathbf{1}_{\{\tau_i \leq T\}}$ is the portfolio
 loss and $f_{\mathrm{tranche}}$ is the tranche payoff function.
@@ -590,8 +630,10 @@ the CDO fiber bundle, measured by the O'Neill $A$-tensor (FIBER_BUNDLES.md
 Section 2), determines the sensitivity of tranche prices to correlation:*
 
 ```math
-\frac{\partial V_{\mathrm{tranche}}}{\partial \rho} = \langle A(X, Y), \nabla f_{\mathrm{tranche}}\rangle_{g} \tag{6.3}
+\frac{\partial V_{\mathrm{tranche}}}{\partial \rho} = \langle A(X, Y), \nabla f_{\mathrm{tranche}}\rangle_{g}
 ```
+
+(Equation 6.3)
 
 *where $X, Y$ are horizontal vector fields on the base (directions of changing
 market conditions), $A$ is the O'Neill integrability tensor, and $\rho$ is the
@@ -608,8 +650,10 @@ correlation across all attachment points and all market states. The flat bundle
 assumption implies:*
 
 ```math
-A \equiv 0, \quad F_A = 0 \tag{6.4}
+A \equiv 0, \quad F_A = 0
 ```
+
+(Equation 6.4)
 
 *where $F_A$ is the curvature 2-form of the connection. The failure of the Gaussian
 copula is the failure of flatness: the actual CDO bundle has large positive
@@ -693,8 +737,10 @@ where $\lambda_1$ is the spectral gap of the graph Laplacian. By the Cheeger
 inequality:
 
 ```math
-\frac{h_M^2}{2} \leq \lambda_1 \leq 2h_M \tag{7.1}
+\frac{h_M^2}{2} \leq \lambda_1 \leq 2h_M
 ```
+
+(Equation 7.1)
 
 When $h_M \to 0$, the spectral gap $\lambda_1 \to 0$, the mixing time
 $\tau_{\mathrm{mix}} \to \infty$ — but the CONTAGION time (first passage, not
@@ -765,16 +811,20 @@ immediate: the rating is a quantised Fisher-Rao distance from the default bounda
 distance to credit rating is approximately logarithmic:*
 
 ```math
-\text{Rating notch} \approx a + c\,\log\,d_{\mathrm{FR}}(b, \mathcal{D}) \tag{8.1}
+\text{Rating notch} \approx a + c\,\log\,d_{\mathrm{FR}}(b, \mathcal{D})
 ```
+
+(Equation 8.1)
 
 *for constants $a, c > 0$ calibrated to historical default rates. Equivalently,
 the annual default probability increases approximately exponentially with each
 rating notch:*
 
 ```math
-\mathbb{P}(\text{default within 1 year} \mid \text{rating } = k) \approx e^{-\gamma k} \tag{8.2}
+\mathbb{P}(\text{default within 1 year} \mid \text{rating } = k) \approx e^{-\gamma k}
 ```
+
+(Equation 8.2)
 
 *for a constant $\gamma > 0$, where $k$ is the numerical rating (AAA=21, AA+=20,
 ..., D=0).*
@@ -813,8 +863,10 @@ from rating $i$ (distance band $[d_i, d_{i+1}]$) to rating $j$ (distance band
 $[d_j, d_{j+1}]$) in time $\Delta t$ is:*
 
 ```math
-T_{ij}(\Delta t) = \int_{d_j}^{d_{j+1}} \int_{d_i}^{d_{i+1}} p(x, y; \Delta t)\,\mu_{\rm stat}(x)\,dx\,dy \bigg/ \int_{d_i}^{d_{i+1}} \mu_{\rm stat}(x)\,dx \tag{8.3}
+T_{ij}(\Delta t) = \int_{d_j}^{d_{j+1}} \int_{d_i}^{d_{i+1}} p(x, y; \Delta t)\,\mu_{\rm stat}(x)\,dx\,dy \bigg/ \int_{d_i}^{d_{i+1}} \mu_{\rm stat}(x)\,dx
 ```
+
+(Equation 8.3)
 
 *where $p(x, y; t)$ is the Jacobi transition density in the distance coordinate.*
 
@@ -839,8 +891,10 @@ geometric framework.
 is a monotone function of the Fisher-Rao distance from the default boundary:*
 
 ```math
-E = V \cdot b_d = V \cdot \sin^2\!\left(\frac{d_{\mathrm{FR}}}{2}\right) \tag{9.1}
+E = V \cdot b_d = V \cdot \sin^2\!\left(\frac{d_{\mathrm{FR}}}{2}\right)
 ```
+
+(Equation 9.1)
 
 *where $V$ is enterprise value and we have inverted equation (2.2). Equity value
 is zero at the boundary ($d_{\mathrm{FR}} = 0$), increases with distance, and
@@ -858,8 +912,10 @@ arises because the CDS market and the equity market observe different projection
 of the capital structure manifold:*
 
 ```math
-\text{Basis} = s_{\mathrm{CDS}} - s_{\mathrm{equity}} = \langle H, \nu_{\mathrm{CDS}} - \nu_{\mathrm{equity}}\rangle \tag{9.2}
+\text{Basis} = s_{\mathrm{CDS}} - s_{\mathrm{equity}} = \langle H, \nu_{\mathrm{CDS}} - \nu_{\mathrm{equity}}\rangle
 ```
+
+(Equation 9.2)
 
 *where $\nu_{\mathrm{CDS}}$ and $\nu_{\mathrm{equity}}$ are the unit normals to
 the credit and equity market submanifolds respectively, and $H$ is the mean

@@ -3,7 +3,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper I.4** — *The Geometry of Efficient Markets*
+**Paper I.4** — Core Theory
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 
@@ -66,8 +66,10 @@ Under the Bhattacharyya isometry $\phi: b \mapsto \sqrt{b}$, the simplex maps to
 positive hemisphere:
 
 ```math
-S^{d-1}_{+} = \{u \in \mathbb{R}^{d} : u_i \geq 0, \|u\| = 1\} \tag{1.1}
+S^{d-1}_{+} = \{u \in \mathbb{R}^{d} : u_i \geq 0, \|u\| = 1\}
 ```
+
+(Equation 1.1)
 
 which carries the round metric of constant sectional curvature $K = 1/4$. The market
 manifold maps to $\phi(\Sigma) \subset S^{d-1}_{+}$, and $\Sigma$ is minimal in
@@ -144,8 +146,10 @@ as subsets of $S^{d-1}_{+}$.*
 ```math
 \left\{\begin{array}{c}\text{strongly efficient market structures}\\ d \text{ assets}, r \text{ factors}\end{array}\right\}
  \xrightarrow{ \phi } 
-\left\{\begin{array}{c}\text{minimal } r\text{-submanifolds of } S^{d-1}_{+}\\ \text{(up to isometry of }S^{d-1}_{+}\text{)}\end{array}\right\} \tag{2.1}
+\left\{\begin{array}{c}\text{minimal } r\text{-submanifolds of } S^{d-1}_{+}\\ \text{(up to isometry of }S^{d-1}_{+}\text{)}\end{array}\right\}
 ```
+
+(Equation 2.1)
 
 *In particular: the set of strongly efficient market structures with $d$ assets and $r$
 factors is countable (finitely many for each topological type, by Choi–Schoen \[1985\]).*
@@ -191,14 +195,18 @@ variation $f \in C^\infty_c(\Sigma)$ (perturbing each point by $\varepsilon f\,\
 in the unit normal direction), the second variation of area is:
 
 ```math
-\delta^2\mathrm{Area}(\Sigma)[f,f] = \int_\Sigma f\,(-Lf)\,d\mathrm{vol} \tag{3.1}
+\delta^2\mathrm{Area}(\Sigma)[f,f] = \int_\Sigma f\,(-Lf)\,d\mathrm{vol}
 ```
+
+(Equation 3.1)
 
 where the **Jacobi operator** is:
 
 ```math
-Lf = \Delta_\Sigma f + \left(|II|^2 + \overline{\mathrm{Ric}}(\vec{\nu},\vec{\nu})\right)f \tag{3.2}
+Lf = \Delta_\Sigma f + \left(|II|^2 + \overline{\mathrm{Ric}}(\vec{\nu},\vec{\nu})\right)f
 ```
+
+(Equation 3.2)
 
 Here $\Delta_\Sigma$ is the Laplace–Beltrami operator of $(\Sigma, g_\Sigma)$, $|II|^2 = \sum_{a,b}|II(e_a,e_b)|^2$ is the squared norm of the second fundamental form (summed over
 an orthonormal frame $\{e_a\}$ of $\Sigma$), and $\overline{\mathrm{Ric}}(\vec{\nu},\vec{\nu})$
@@ -207,15 +215,19 @@ is the ambient Ricci curvature in the normal direction.
 For $S^{d-1}$ with sectional curvature $K = 1/4$ (Bhattacharyya normalisation):
 
 ```math
-\overline{\mathrm{Ric}}(\vec{\nu},\vec{\nu}) = \frac{d-2}{4} \tag{3.3}
+\overline{\mathrm{Ric}}(\vec{\nu},\vec{\nu}) = \frac{d-2}{4}
 ```
+
+(Equation 3.3)
 
 since $\overline{\mathrm{Ric}} = \frac{(d-2)K}{1} g = \frac{d-2}{4}g$ on $S^{d-1}$.
 So:
 
 ```math
-Lf = \Delta_\Sigma f + \left(|II|^2 + \frac{d-2}{4}\right)f \tag{3.4}
+Lf = \Delta_\Sigma f + \left(|II|^2 + \frac{d-2}{4}\right)f
 ```
+
+(Equation 3.4)
 
 The **stability index** is $\mathrm{ind}(\Sigma) = \\#\{\text{negative eigenvalues of }L\}$
 (counting multiplicity). The surface is **stable** iff $\mathrm{ind}(\Sigma) = 0$,
@@ -230,22 +242,28 @@ the mean curvature to first order is $H(\Sigma_\varepsilon) = -\varepsilon Lf + 
 MINIMAL_SURFACE):
 
 ```math
-\mathrm{Sharpe}^{\ast}(\Sigma_\varepsilon) = \varepsilon\,\|Lf\|_{L^2(\Sigma)} + O(\varepsilon^2) \tag{3.5}
+\mathrm{Sharpe}^{\ast}(\Sigma_\varepsilon) = \varepsilon\,\|Lf\|_{L^2(\Sigma)} + O(\varepsilon^2)
 ```
+
+(Equation 3.5)
 
 **Definition 3.1** (Stability Sharpe). *The **stability Sharpe ratio** of an efficient
 market structure $\Sigma$ is:*
 
 ```math
-\mathrm{Sh}_{\rm stab}(\Sigma) = \inf_{f \in C^\infty(\Sigma),\, \|f\|_{L^2}=1} \|Lf\|_{L^2(\Sigma)} \tag{3.6}
+\mathrm{Sh}_{\rm stab}(\Sigma) = \inf_{f \in C^\infty(\Sigma),\, \|f\|_{L^2}=1} \|Lf\|_{L^2(\Sigma)}
 ```
+
+(Equation 3.6)
 
 This is the minimum rate at which the Sharpe ratio grows per unit perturbation away from
 efficiency. By the spectral theorem for $L$:
 
 ```math
-\mathrm{Sh}_{\rm stab}(\Sigma) = |\lambda_1(L)| \tag{3.7}
+\mathrm{Sh}_{\rm stab}(\Sigma) = |\lambda_1(L)|
 ```
+
+(Equation 3.7)
 
 where $\lambda_1(L)$ is the eigenvalue of $L$ closest to zero (most negative if $\Sigma$ is
 unstable, most positive smallest if $\Sigma$ is stable).
@@ -284,8 +302,10 @@ creates a Sharpe opportunity. Under MCF, the market evolves back toward $\Sigma$
 The **recovery rate** is:
 
 ```math
-\gamma(\Sigma) = \lambda_1(L) \tag{3.8}
+\gamma(\Sigma) = \lambda_1(L)
 ```
+
+(Equation 3.8)
 
 Linearising the MCF $\partial_t\Sigma = -H\vec{\nu}$ around $\Sigma$:
 $\partial_t(\varepsilon f) = -(-\varepsilon Lf) = \varepsilon Lf$, so for the first
@@ -293,8 +313,10 @@ eigenmode: $\partial_t(\varepsilon f_1) = -\varepsilon\lambda_1 f_1$ — the per
 decays exponentially at rate $\lambda_1$. The half-life of an inefficiency is:
 
 ```math
-t_{1/2}(\Sigma) = \frac{\log 2}{\lambda_1(L)} \tag{3.9}
+t_{1/2}(\Sigma) = \frac{\log 2}{\lambda_1(L)}
 ```
+
+(Equation 3.9)
 
 This is the time for an arbitrage opportunity to halve in magnitude under the action of
 arbitrage capital. For the great $r$-sphere in $S^{d-1}$: $t_{1/2} = \frac{4\log 2}{d-2}$.
@@ -433,15 +455,19 @@ For the Clifford torus $\tau_{1,1} \subset S^3$ with $K=1/4$: $|II|^2 = 2$ and
 $\overline{\mathrm{Ric}} = \frac{d-2}{4} = \frac{1}{2}$ (using $d=4$). The Jacobi operator is:
 
 ```math
-Lf = \Delta_{T^2} f + \frac{5}{2}f \tag{5.1}
+Lf = \Delta_{T^2} f + \frac{5}{2}f
 ```
+
+(Equation 5.1)
 
 Eigenvalues of $\Delta_{T^2}$ on the Clifford torus (a flat square torus): $-2(m^2 + n^2)$
 for $(m,n) \in \mathbb{Z}^{2}$. The eigenvalues of $L$ are therefore:
 
 ```math
-\lambda_{mn}(L) = -2(m^2+n^2) + \frac{5}{2} \tag{5.2}
+\lambda_{mn}(L) = -2(m^2+n^2) + \frac{5}{2}
 ```
+
+(Equation 5.2)
 
 **Positive** eigenvalues of $L$ (the unstable directions) occur when $2(m^2+n^2) < 5/2$,
 i.e. $m^2+n^2 < 5/4$. Integer solutions: $(m,n) \in \{(0,0), (\pm 1,0), (0,\pm 1)\}$ —
@@ -479,8 +505,10 @@ The Veronese surface is the image of the map:
 ```math
 v: \mathbb{R}P^2 \to S^4, \qquad [x_1:x_2:x_3] \mapsto
 \frac{1}{\sqrt{3}}\!\left(x_1 x_2, x_2 x_3, x_3 x_1, 
-\frac{x_1^2-x_2^2}{2}, \frac{x_1^2+x_2^2-2x_3^2}{2\sqrt{3}}\right) \tag{5.5}
+\frac{x_1^2-x_2^2}{2}, \frac{x_1^2+x_2^2-2x_3^2}{2\sqrt{3}}\right)
 ```
+
+(Equation 5.5)
 
 (normalised to lie on $S^4$). It is a minimal immersion of $\mathbb{R}P^2$ into $S^4$,
 with $|II|^2 = 4/3$ constant, stable with all Jacobi eigenvalues positive.
@@ -575,15 +603,19 @@ We now compute $\lambda_1(L)$ — equivalently $\lambda_1(J)$ — explicitly for
 The Jacobi operator:
 
 ```math
-L_{S^r} f = \Delta_{S^r} f + \frac{d-2}{4}\,f \tag{6.1}
+L_{S^r} f = \Delta_{S^r} f + \frac{d-2}{4}\,f
 ```
+
+(Equation 6.1)
 
 Eigenvalues of $\Delta_{S^r}$ (with $K=1/4$ normalisation): $-\frac{k(k+r-1)}{4}$ for
 $k = 0, 1, 2, \ldots$ Hence the eigenvalues of $L$ are:
 
 ```math
-\lambda_k(L) = -\frac{k(k+r-1)}{4} + \frac{d-2}{4} = \frac{(d-2) - k(k+r-1)}{4} \tag{6.2}
+\lambda_k(L) = -\frac{k(k+r-1)}{4} + \frac{d-2}{4} = \frac{(d-2) - k(k+r-1)}{4}
 ```
+
+(Equation 6.2)
 
 Recall our convention: $\mathrm{ind}(\Sigma) = \\#\{\lambda_k(L) > 0\}$ (positive eigenvalues
 of $L$ correspond to area-decreasing perturbations, i.e. unstable directions).
@@ -609,14 +641,18 @@ shifted upward by a boundary correction of order $\pi^2/L^2$, where $L$ is the d
 of $S^r_+$. The effective stability condition becomes:
 
 ```math
-\lambda_1^{\rm eff}(L) = \frac{(d-2) - r}{4} - \frac{\pi^2}{L^2} \tag{6.3}
+\lambda_1^{\rm eff}(L) = \frac{(d-2) - r}{4} - \frac{\pi^2}{L^2}
 ```
+
+(Equation 6.3)
 
 Stability requires $\lambda_1^{\rm eff}(L) \leq 0$, i.e.:
 
 ```math
-\frac{\pi^2}{L^2} \geq \frac{d-2-r}{4} \tag{6.4}
+\frac{\pi^2}{L^2} \geq \frac{d-2-r}{4}
 ```
+
+(Equation 6.4)
 
 **For $d \leq 6$:** The diameter $L$ is small enough (order 1 in Bhattacharyya units) that
 the boundary correction dominates, and the great hemispheres are stable. Explicitly:
@@ -624,8 +660,10 @@ the boundary correction dominates, and the great hemispheres are stable. Explici
 ```math
 \mathrm{Sh}_{\rm stab}(S^1_+ \subset S^2_+) = \frac{1}{4}, \quad
 \mathrm{Sh}_{\rm stab}(S^2_+ \subset S^3_+) = \frac{1}{2}, \quad
-\mathrm{Sh}_{\rm stab}(S^r_+ \subset S^4_+) = \frac{3}{4} \tag{6.5}
+\mathrm{Sh}_{\rm stab}(S^r_+ \subset S^4_+) = \frac{3}{4}
 ```
+
+(Equation 6.5)
 
 **For large $d$ with $r$ fixed (e.g. $d = 50$, $r = 4$):** The bulk term
 $\frac{d-2-r}{4} = \frac{44}{4} = 11$ overwhelms the boundary correction $\pi^2/L^2$
@@ -654,8 +692,10 @@ $|II|^2 = 2$, $\overline{\mathrm{Ric}} = \frac{2}{4} = \frac{1}{2}$ (using $d=4$
 The Jacobi operator is:
 
 ```math
-Lf = \Delta_{T^2}f + \frac{5}{2}f \tag{6.6}
+Lf = \Delta_{T^2}f + \frac{5}{2}f
 ```
+
+(Equation 6.6)
 
 Eigenvalues of $\Delta_{T^2}$ on the flat torus: $-2(m^2+n^2)$ for $(m,n) \in \mathbb{Z}^{2}$.
 The $L$-eigenvalues are therefore $\lambda_{mn}(L) = -2(m^2+n^2) + 5/2$.
@@ -701,8 +741,10 @@ $\lambda_1 = 5/3$ from the standard-normalisation computation, scaled by $1/4$ f
 Bhattacharyya normalisation:
 
 ```math
-\mathrm{Sh}_{\rm stab}(V) = \frac{5}{12} \tag{6.7}
+\mathrm{Sh}_{\rm stab}(V) = \frac{5}{12}
 ```
+
+(Equation 6.7)
 
 Compared to the great 2-sphere in $S^4$: $\mathrm{Sh}_{\rm stab}(S^2_+) = 3/4$.
 The Veronese has *lower* stability Sharpe than the great sphere — it is stable but less
@@ -714,8 +756,10 @@ for the CAPM great sphere.
 For $\tau_{m,n}$ with genus $g = mn$, the Jacobi eigenvalues are bounded above by:
 
 ```math
-\lambda_k(J_{\tau_{m,n}}) \leq -C\cdot mn \quad \text{for } k \leq g \tag{6.10}
+\lambda_k(J_{\tau_{m,n}}) \leq -C\cdot mn \quad \text{for } k \leq g
 ```
+
+(Equation 6.10)
 
 for some constant $C > 0$ (this follows from the Choi–Schoen index estimates \[1985\]).
 The stability index $\mathrm{ind}(\tau_{m,n}) \geq mn$, growing with genus.
@@ -723,8 +767,10 @@ The stability index $\mathrm{ind}(\tau_{m,n}) \geq mn$, growing with genus.
 **Stability Sharpe for Lawson surfaces:**
 
 ```math
-\mathrm{Sh}_{\rm stab}(\tau_{m,n}) = |\lambda_1(J_{\tau_{m,n}})| \geq C\cdot\frac{mn}{4} \tag{6.11}
+\mathrm{Sh}_{\rm stab}(\tau_{m,n}) = |\lambda_1(J_{\tau_{m,n}})| \geq C\cdot\frac{mn}{4}
 ```
+
+(Equation 6.11)
 
 (in Bhattacharyya normalisation). Higher-genus Lawson surfaces have *larger* stability
 Sharpe — they are more sensitive to perturbations, with larger Sharpe opportunities arising
@@ -782,8 +828,10 @@ gives a real-time early warning signal.
 $r$, the realised cross-sectional Sharpe ratio of factor-neutral strategies satisfies:*
 
 ```math
-\mathrm{Sharpe}^{\rm observed} \approx \frac{k}{d^2}\cdot C(r,d) \tag{7.1}
+\mathrm{Sharpe}^{\rm observed} \approx \frac{k}{d^2}\cdot C(r,d)
 ```
+
+(Equation 7.1)
 
 *where $C(r,d)$ is a dimension-dependent constant. That is: the observed Sharpe of factor
 strategies grows linearly with the stability index.*
@@ -861,8 +909,10 @@ The Clifford torus is $C = S^1(1/\sqrt{2}) \times S^1(1/\sqrt{2}) \subset S^3 \s
 In standard normalisation (unit sphere, $K=1$), $|II|^2 = 2$ and the Jacobi operator is:
 
 ```math
-Jf = -\Delta_{T^2}f - 2f \tag{B.1}
+Jf = -\Delta_{T^2}f - 2f
 ```
+
+(Equation B.1)
 
 on the flat torus $T^2 = \mathbb{R}^{2}/(2\pi\mathbb{Z})^2$ scaled so that $C$ has area $4\pi^2$.
 Eigenfunctions of $-\Delta_{T^2}$: $e^{i(m\theta + n\varphi)}$ with eigenvalue $m^2 + n^2$.
@@ -981,16 +1031,20 @@ of a market manifold:
 **The market Reynolds number** (from FOKKER_PLANCK_CFD.md):
 ```math
 \mathrm{Re}_{M} = \frac{\|H\|\cdot T\cdot\mathrm{diam}(M)}{\varepsilon^2}
-= \|H\|\cdot T^2\cdot\mathrm{diam}(M) \tag{C.1}
+= \|H\|\cdot T^2\cdot\mathrm{diam}(M)
 ```
+
+(Equation C.1)
 
 This is dimensionless. $\mathrm{Re}_{M} < 1$: laminar (efficient).
 $\mathrm{Re}_{M} > 10$: turbulent (inefficient, alpha available).
 
 **The concentration number:**
 ```math
-\mathcal{C} = \frac{\lambda_1}{\sum_k\lambda_k} \tag{C.2}
+\mathcal{C} = \frac{\lambda_1}{\sum_k\lambda_k}
 ```
+
+(Equation C.2)
 
 Dimensionless. $\mathcal{C} \to 1$: one-factor market (CAPM).
 $\mathcal{C} \to 1/d$: maximally diversified (all factors equal).
@@ -998,8 +1052,10 @@ Empirically: $\mathcal{C} \approx 0.84$ for US equities.
 
 **The entropy number:**
 ```math
-\mathcal{E} = \frac{H(\lambda)}{\log d} = -\frac{\sum p_k\log p_k}{\log d} \tag{C.3}
+\mathcal{E} = \frac{H(\lambda)}{\log d} = -\frac{\sum p_k\log p_k}{\log d}
 ```
+
+(Equation C.3)
 
 Dimensionless. $\mathcal{E} \to 0$: one dominant factor (perfectly concentrated).
 $\mathcal{E} \to 1$: uniform spectrum (maximally complex).
@@ -1007,8 +1063,10 @@ Empirically: $\mathcal{E} \approx 0.26$ for US equities.
 
 **The Cheeger number:**
 ```math
-\mathcal{H} = h_M \cdot \mathrm{diam}(M) \tag{C.4}
+\mathcal{H} = h_M \cdot \mathrm{diam}(M)
 ```
+
+(Equation C.4)
 
 Dimensionless. Measures the connectivity relative to the size of the manifold.
 $\mathcal{H} \to 0$: approaching disconnection (crisis).
@@ -1016,8 +1074,10 @@ $\mathcal{H} \gg 1$: well-connected (healthy market).
 
 **The mixing number:**
 ```math
-\mathcal{M} = \frac{t_{\rm mix}}{T} = \frac{-1/\log\lambda_2(P)}{T} \tag{C.5}
+\mathcal{M} = \frac{t_{\rm mix}}{T} = \frac{-1/\log\lambda_2(P)}{T}
 ```
+
+(Equation C.5)
 
 Dimensionless. Ratio of mixing time to observation window.
 $\mathcal{M} \ll 1$: the market has mixed many times (ergodic, reliable estimates).
@@ -1026,8 +1086,10 @@ $\mathcal{M} \gg 1$: not mixed yet (non-ergodic, estimates are meaningless).
 
 **The Sharpe-curvature number:**
 ```math
-\mathcal{S} = \frac{\mathrm{Sharpe}^{\ast}}{\|H\|_{L^2}} \tag{C.6}
+\mathcal{S} = \frac{\mathrm{Sharpe}^{\ast}}{\|H\|_{L^2}}
 ```
+
+(Equation C.6)
 
 Dimensionless. The central theorem says $\mathcal{S} = 1$ to leading order.
 Empirically: $\mathcal{S} \approx 1.007 \pm 0.18$ (Test N9).

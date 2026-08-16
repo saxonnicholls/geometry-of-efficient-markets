@@ -3,7 +3,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper VIII.4** — Empirical (Results Document)
+**Paper VIII.4** — Empirical
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 

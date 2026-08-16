@@ -4,7 +4,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper III.3** — *The Geometry of Efficient Markets*
+**Paper III.3** — Topology & Computation
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 
@@ -83,14 +83,18 @@ Consider $d$ assets with prices $S_t = (S_{t,1},\ldots,S_{t,d}) \in \mathbb{R}^{
 The configuration space of distinct asset prices is:
 
 ```math
-\mathrm{Conf}_{d}(\mathbb{R}_{+}) = \{(S_1,\ldots,S_d) \in \mathbb{R}^{d}_+ : S_i \neq S_j \text{ for } i \neq j\} \tag{1.1}
+\mathrm{Conf}_{d}(\mathbb{R}_{+}) = \{(S_1,\ldots,S_d) \in \mathbb{R}^{d}_+ : S_i \neq S_j \text{ for } i \neq j\}
 ```
+
+(Equation 1.1)
 
 The **fundamental group** of this space:
 
 ```math
-\pi_1(\mathrm{Conf}_{d}(\mathbb{R}_{+})) = B_d \tag{1.2}
+\pi_1(\mathrm{Conf}_{d}(\mathbb{R}_{+})) = B_d
 ```
+
+(Equation 1.2)
 
 is the **braid group on $d$ strands** — the group of all ways to move $d$ distinct
 points around each other, tracking their paths as braids.
@@ -115,8 +119,10 @@ prices follow a path in $\mathrm{Conf}_{d}(\mathbb{R}_{+})$, accumulating a brai
 
 ```math
 \beta_\text{strategy} = \sigma_{i_1}^{\epsilon_1}\sigma_{i_2}^{\epsilon_2}\cdots\sigma_{i_n}^{\epsilon_n}
-\in B_d, \qquad \epsilon_k \in \{\pm 1\} \tag{1.3}
+\in B_d, \qquad \epsilon_k \in \{\pm 1\}
 ```
+
+(Equation 1.3)
 
 **The strategy braid $\beta$ encodes:**
 - Which assets outperform which and when ($i_k$ = which crossing, $\epsilon_k$ = direction)
@@ -132,8 +138,10 @@ path $\Gamma = \{b^{\ast}(t)\}$ over one business cycle is exactly the closure o
 strategy braid traced by the market.
 
 ```math
-\Gamma = \widehat{\beta_{\text{market}}} \in S^3_+ \tag{1.4}
+\Gamma = \widehat{\beta_{\text{market}}} \in S^3_+
 ```
+
+(Equation 1.4)
 
 **This is Alexander's theorem applied to markets:** every market path (every knot
 in $S^3_+$) arises as the closure of some market braid, and the market is the
@@ -220,8 +228,10 @@ believed to be computationally intractable even for quantum computers.
 **The efficient market computes the Jones polynomial.** The universal portfolio:
 
 ```math
-\hat{b}_{T}^{M} = \frac{\int_{M^r} b\,W_T(b)\,d\mathrm{vol}_{M}}{\int_{M^r} W_T(b)\,d\mathrm{vol}_{M}} \tag{3.1}
+\hat{b}_{T}^{M} = \frac{\int_{M^r} b\,W_T(b)\,d\mathrm{vol}_{M}}{\int_{M^r} W_T(b)\,d\mathrm{vol}_{M}}
 ```
+
+(Equation 3.1)
 
 is a path integral over all portfolio trajectories on the market manifold, weighted
 by the wealth function $W_T(b) = \prod_{t=1}^{T} \langle b, x_t\rangle$. By the
@@ -362,8 +372,10 @@ factors. For a market with $r$ factors and $g$ factor interaction loops (genus $
 market manifold), the minimum stretch factor satisfies:
 
 ```math
-\lambda_{\rm pA}(g) \geq \frac{1}{4g-2}\log(2g-1) \tag{4.1}
+\lambda_{\rm pA}(g) \geq \frac{1}{4g-2}\log(2g-1)
 ```
+
+(Equation 4.1)
 
 (Penner's theorem, 1988). For $g=1$ (Clifford torus): $\lambda_{\rm pA} \geq \frac{\log 1}{2} = 0$
 — the torus admits periodic maps (the market can be non-chaotic). For $g=2$
@@ -380,23 +392,29 @@ market manifold), the minimum stretch factor satisfies:
 the set of return states:*
 
 ```math
-\mathcal{A} = \{x \in \mathbb{R}^{d}_+ : x = \text{one-period return vector}\} \tag{5.1}
+\mathcal{A} = \{x \in \mathbb{R}^{d}_+ : x = \text{one-period return vector}\}
 ```
+
+(Equation 5.1)
 
 *Discretised at resolution $\delta$: $\mathcal{A}_\delta = \{a_1,\ldots,a_N\}$,
 a finite set of return "symbols." The **market language** $\mathcal{L}_{M}$ is the
 set of all finite admissible return sequences:*
 
 ```math
-\mathcal{L}_{M} = \{(a_{i_1},\ldots,a_{i_T}) : \text{this sequence can occur in the market}\} \tag{5.2}
+\mathcal{L}_{M} = \{(a_{i_1},\ldots,a_{i_T}) : \text{this sequence can occur in the market}\}
 ```
+
+(Equation 5.2)
 
 *The **market shift space** is:*
 
 ```math
 X_M = \{(a_{i_t})_{t \in \mathbb{Z}} : (a_{i_1},\ldots,a_{i_T}) \in \mathcal{L}_{M} \forall T\}
-\subset \mathcal{A}^\mathbb{Z} \tag{5.3}
+\subset \mathcal{A}^\mathbb{Z}
 ```
+
+(Equation 5.3)
 
 *with the shift map $\sigma: X_M \to X_M$, $(\sigma x)_t = x_{t+1}$.*
 
@@ -426,14 +444,18 @@ The inefficiency manifests as **unbounded complexity of the market language**.
 space equals the Kelly growth rate:*
 
 ```math
-h_{\rm top}(X_M, \sigma) = h_{\rm Kelly}(b^{\ast}) = \mathbb{E}[\log\langle b^{\ast}, x\rangle] \tag{5.4}
+h_{\rm top}(X_M, \sigma) = h_{\rm Kelly}(b^{\ast}) = \mathbb{E}[\log\langle b^{\ast}, x\rangle]
 ```
+
+(Equation 5.4)
 
 *Proof.* The topological entropy of $(X_M, \sigma)$ is:
 
 ```math
-h_{\rm top} = \lim_{T\to\infty} \frac{1}{T}\log|\mathcal{L}_{M}(T)| \tag{5.5}
+h_{\rm top} = \lim_{T\to\infty} \frac{1}{T}\log|\mathcal{L}_{M}(T)|
 ```
+
+(Equation 5.5)
 
 where $|\mathcal{L}_{M}(T)|$ is the number of admissible $T$-length return sequences.
 By the SMB theorem (INFORMATION_THEORY Theorem C): the empirical log-probability
@@ -459,8 +481,10 @@ $\{v_0, v_1, \ldots, v_r\}$ (the $r+1$ pure factor portfolios) define a natural
 Markov partition of $M$:*
 
 ```math
-R_k = \{b \in M : b \text{ is closer to } v_k \text{ than any other vertex}\} \tag{5.6}
+R_k = \{b \in M : b \text{ is closer to } v_k \text{ than any other vertex}\}
 ```
+
+(Equation 5.6)
 
 *(the Voronoi cells of the factor vertices in $g^{\mathrm{FR}}$). The transition
 matrix $A_{kl} = 1$ if the market can move from $R_k$ to $R_l$ in one step.*
@@ -468,8 +492,10 @@ matrix $A_{kl} = 1$ if the market can move from $R_k$ to $R_l$ in one step.*
 *The topological entropy of the market:*
 
 ```math
-h_{\rm top} = \log\rho(A) \tag{5.7}
+h_{\rm top} = \log\rho(A)
 ```
+
+(Equation 5.7)
 
 *where $\rho(A)$ is the spectral radius of the transition matrix $A$.*
 
@@ -530,8 +556,10 @@ $b^{\ast}(T)$ is the halting certificate for the market Turing machine: for any 
 strategy $\beta$:*
 
 ```math
-\limsup_{T\to\infty} \frac{1}{T}\log\frac{W_T(\beta)}{W_T(b^{\ast})} \leq 0 \quad \text{a.s.} \tag{6.1}
+\limsup_{T\to\infty} \frac{1}{T}\log\frac{W_T(\beta)}{W_T(b^{\ast})} \leq 0 \quad \text{a.s.}
 ```
+
+(Equation 6.1)
 
 *The log-optimal portfolio "halts" on every input — it always converges to
 the maximum achievable wealth rate. No strategy halts on a superset of inputs.*
@@ -587,8 +615,10 @@ The **braid index** $b(K)$ of a knot $K$ is the minimum number of strands needed
 to represent $K$ as a closed braid. By the Morton-Williams-Franks inequality:
 
 ```math
-b(K) \geq \frac{1}{2}(\text{span}_{a} J_K(a,z) + 2) \tag{7.1}
+b(K) \geq \frac{1}{2}(\text{span}_{a} J_K(a,z) + 2)
 ```
+
+(Equation 7.1)
 
 where $\text{span}_{a}$ is the span of the HOMFLY polynomial in the $a$-variable.
 
@@ -625,8 +655,10 @@ marginal distribution $(p_1,\ldots,p_N)$ is the Gibbs distribution for the Kelly
 
 The efficient Bernoulli market has:
 ```math
-p_i^{\ast} = \frac{e^{T b^{*T}\log x_i}}{\sum_j e^{T b^{*T}\log x_j}} \tag{8.1}
+p_i^{\ast} = \frac{e^{T b^{*T}\log x_i}}{\sum_j e^{T b^{*T}\log x_j}}
 ```
+
+(Equation 8.1)
 
 (the Gibbs distribution with Kelly potential — the **market Gibbs state**). This is
 the unique probability distribution on return symbols consistent with both
@@ -704,8 +736,11 @@ rich enough to be universal, operating at the critical point between order and c
 **Prediction 1** *(Braid word length = strategy complexity)*. The performance of a
 trading strategy is bounded by its braid word length $\ell(\beta)$:
 ```math
-\mathrm{Sharpe}(\beta) \leq \frac{\ell(\beta)}{T}\cdot\|H\|_{L^2} \tag{10.1}
+\mathrm{Sharpe}(\beta) \leq \frac{\ell(\beta)}{T}\cdot\|H\|_{L^2}
 ```
+
+(Equation 10.1)
+
 Strategies with shorter braid words earn less alpha per unit of Willmore energy.
 **Testing:** regress annual Sharpe ratios of systematic strategies against their
 estimated braid complexity (operationalised as the number of distinct crossings

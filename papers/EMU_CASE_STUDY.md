@@ -3,7 +3,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper VII.2** — *The Geometry of Efficient Markets*
+**Paper VII.2** — Political Economy
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 

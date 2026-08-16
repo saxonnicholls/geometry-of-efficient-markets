@@ -4,7 +4,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper VI.7** — Accessible
+**Paper VI.7** — Accessible Markets
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 
@@ -116,8 +116,10 @@ holder $i$ owns quota $Q_i$ tonnes, with $\sum_{i=1}^{d} Q_i = H$. The
 normalised quota vector:
 
 ```math
-q = \left(\frac{Q_1}{H}, \ldots, \frac{Q_d}{H}\right) \in \Delta_{d-1} \tag{1.1}
+q = \left(\frac{Q_1}{H}, \ldots, \frac{Q_d}{H}\right) \in \Delta_{d-1}
 ```
+
+(Equation 1.1)
 
 is a point on the quota simplex. This IS a portfolio: $q_i$ is the fraction
 of the total resource allocated to holder $i$.
@@ -125,8 +127,10 @@ of the total resource allocated to holder $i$.
 The Fisher-Rao metric on the quota simplex:
 
 ```math
-g^{\rm FR}_{ij}(q) = \frac{\delta_{ij}}{q_i} \tag{1.2}
+g^{\rm FR}_{ij}(q) = \frac{\delta_{ij}}{q_i}
 ```
+
+(Equation 1.2)
 
 A holder with a large share ($q_i$ large) is insensitive to small changes in
 quota allocation — they have a secure position. A holder with a tiny share
@@ -141,8 +145,10 @@ The fish stock consists of $s$ species (or age classes within a single
 species) with abundances $(N_1, \ldots, N_s)$. The normalised abundance:
 
 ```math
-p = \left(\frac{N_1}{N_{\rm total}}, \ldots, \frac{N_s}{N_{\rm total}}\right) \in \Delta_{s-1} \tag{1.3}
+p = \left(\frac{N_1}{N_{\rm total}}, \ldots, \frac{N_s}{N_{\rm total}}\right) \in \Delta_{s-1}
 ```
+
+(Equation 1.3)
 
 is a point on the population simplex. For a single-species fishery managed
 by age class (juveniles, sub-adults, adults, spawners), $s$ is the number
@@ -151,8 +157,10 @@ of age classes. For a multi-species fishery, $s$ is the number of species.
 The population simplex also carries the Fisher-Rao metric:
 
 ```math
-g^{\rm FR}_{jk}(p) = \frac{\delta_{jk}}{p_j} \tag{1.4}
+g^{\rm FR}_{jk}(p) = \frac{\delta_{jk}}{p_j}
 ```
+
+(Equation 1.4)
 
 Species (or age classes) at low abundance have high metric sensitivity —
 small changes in their numbers are disproportionately important. This is
@@ -168,8 +176,10 @@ the quota allocation $q$ and current population $p$, the harvest map
 determines the post-harvest population:
 
 ```math
-p' = \mathcal{H}(q, p) = \frac{p - h(q, p)}{1 - \|h(q, p)\|_1} \tag{1.5}
+p' = \mathcal{H}(q, p) = \frac{p - h(q, p)}{1 - \|h(q, p)\|_1}
 ```
+
+(Equation 1.5)
 
 where $h(q, p)$ is the harvest vector (how much of each species/age class
 is removed). The harvest depends on the quota (what you're allowed to catch)
@@ -179,8 +189,10 @@ AND the population (what's available to catch).
 assessment estimates the population state and recommends a TAC:
 
 ```math
-H_{\rm TAC} = \mathcal{S}(p) \tag{1.6}
+H_{\rm TAC} = \mathcal{S}(p)
 ```
+
+(Equation 1.6)
 
 A lower population triggers a lower TAC, which reduces quota values. A higher
 population triggers a higher TAC, which increases quota values. The TAC IS
@@ -198,8 +210,10 @@ growth, and stochastic environmental variation. For a single-species fishery
 with $s$ age classes, the population dynamics on $\Delta_{s-1}$ are:
 
 ```math
-dp_j = p_j\left(r_j(p) - \bar{r}(p) - h_j\right)dt + \sqrt{\frac{p_j(1-p_j)}{2N_e}}\,dW_j \tag{2.1}
+dp_j = p_j\left(r_j(p) - \bar{r}(p) - h_j\right)dt + \sqrt{\frac{p_j(1-p_j)}{2N_e}}\,dW_j
 ```
+
+(Equation 2.1)
 
 where:
 - $r_j(p)$ = per-capita growth rate of age class $j$ (depends on total
@@ -229,15 +243,19 @@ The Maximum Sustainable Yield (MSY) is the largest harvest that can be
 sustained indefinitely:
 
 ```math
-H_{\rm MSY} = \max_{h} \sum_j h_j p_j \quad \text{subject to} \quad \bar{r}(p) - \bar{h} \geq 0 \tag{2.2}
+H_{\rm MSY} = \max_{h} \sum_j h_j p_j \quad \text{subject to} \quad \bar{r}(p) - \bar{h} \geq 0
 ```
+
+(Equation 2.2)
 
 **Theorem 2.1** (MSY = Kelly rate). *The MSY of a fishery is the Kelly
 growth rate of the population simplex:*
 
 ```math
-H_{\rm MSY} = h_{\rm Kelly}(\Delta^P) \tag{2.3}
+H_{\rm MSY} = h_{\rm Kelly}(\Delta^P)
 ```
+
+(Equation 2.3)
 
 *The MSY-achieving harvest policy is the Kelly-optimal strategy: it maximises
 the long-run sustainable extraction rate, analogous to the Kelly criterion
@@ -301,8 +319,10 @@ $\Delta_{s-1}$ has a reflecting boundary condition at a positive distance
 from the Feller boundary:*
 
 ```math
-p_j \geq p_{\rm min}(H_{\rm TAC}) > 0 \quad \text{for all } j \tag{3.1}
+p_j \geq p_{\rm min}(H_{\rm TAC}) > 0 \quad \text{for all } j
 ```
+
+(Equation 3.1)
 
 *The minimum population fraction $p_{\rm min}$ is determined by the TAC: a
 lower TAC gives a larger $p_{\rm min}$ (more conservative, further from
@@ -316,8 +336,10 @@ $P_i$ reflects the present value of the right to catch $q_i$ fraction of
 the TAC in perpetuity:
 
 ```math
-P_i = \sum_{t=0}^{\infty} \frac{\mathbb{E}[q_i \cdot H_{\rm TAC}(t) \cdot \text{price}_{\rm fish}(t)]}{(1+\delta)^t} \tag{3.2}
+P_i = \sum_{t=0}^{\infty} \frac{\mathbb{E}[q_i \cdot H_{\rm TAC}(t) \cdot \text{price}_{\rm fish}(t)]}{(1+\delta)^t}
 ```
+
+(Equation 3.2)
 
 where $\delta$ is the discount rate.
 
@@ -555,8 +577,10 @@ has edges that no purely economic model would predict.
 The fishery feedback loop is a map between the two simplices:
 
 ```math
-\Phi: \Delta^Q \times \Delta^P \to \Delta^Q \times \Delta^P \tag{6.1}
+\Phi: \Delta^Q \times \Delta^P \to \Delta^Q \times \Delta^P
 ```
+
+(Equation 6.1)
 
 ```math
 (q, p) \mapsto (q', p')
@@ -573,11 +597,16 @@ where:
 fixed point $(q^{\ast}, p^{\ast})$ where:*
 
 ```math
-\mathcal{H}(q^{\ast}, p^{\ast}) = \text{MSY harvest at } p^{\ast} \tag{6.2}
+\mathcal{H}(q^{\ast}, p^{\ast}) = \text{MSY harvest at } p^{\ast}
 ```
+
+(Equation 6.2)
+
 ```math
-\mathcal{S}(p^{\ast}) = H_{\rm MSY} \tag{6.3}
+\mathcal{S}(p^{\ast}) = H_{\rm MSY}
 ```
+
+(Equation 6.3)
 
 *At the fixed point: the harvest equals the MSY, the TAC equals the MSY, the
 population is at the MSY equilibrium, and the quota market is in palindromic

@@ -88,8 +88,10 @@ dynamical system on an $r$-dimensional manifold $M$, the **delay
 embedding** at lag $\tau$ and dimension $m$:
 
 ```math
-\vec{\sigma}_{t} = (\sigma_t, \sigma_{t-\tau}, \sigma_{t-2\tau}, \ldots, \sigma_{t-(m-1)\tau}) \in \mathbb{R}^{m} \tag{1.1}
+\vec{\sigma}_{t} = (\sigma_t, \sigma_{t-\tau}, \sigma_{t-2\tau}, \ldots, \sigma_{t-(m-1)\tau}) \in \mathbb{R}^{m}
 ```
+
+(Equation 1.1)
 
 reconstructs the attractor of the underlying dynamical system.
 
@@ -112,8 +114,10 @@ involution** $T: \mathbb{R}^{m} \to \mathbb{R}^{m}$ in delay coordinates is
 the reflection:*
 
 ```math
-T(\sigma_t, \sigma_{t-\tau}, \ldots, \sigma_{t-(m-1)\tau}) = (\sigma_t, \sigma_{t+\tau}, \ldots, \sigma_{t+(m-1)\tau}) \tag{1.2}
+T(\sigma_t, \sigma_{t-\tau}, \ldots, \sigma_{t-(m-1)\tau}) = (\sigma_t, \sigma_{t+\tau}, \ldots, \sigma_{t+(m-1)\tau})
 ```
+
+(Equation 1.2)
 
 *— replacing each past delay with its corresponding future delay.*
 
@@ -122,8 +126,10 @@ palindromic process, the Takens attractor is invariant under the
 time-reversal involution:*
 
 ```math
-T(\vec{\sigma}(M)) = \vec{\sigma}(M) \tag{1.3}
+T(\vec{\sigma}(M)) = \vec{\sigma}(M)
 ```
+
+(Equation 1.3)
 
 *The attractor inherits a $\mathbb{Z}_{2}$ action.*
 
@@ -168,8 +174,10 @@ $2\pi\alpha$ with irrational $\alpha$. Partition $S^1$ into
 $I_0 = [0, 1-\alpha)$ and $I_1 = [1-\alpha, 1)$. The symbolic sequence:
 
 ```math
-\sigma_t = \begin{cases} 0 \& \text{if } R_\alpha^t(x) \in I_0 \\ 1 \& \text{if } R_\alpha^t(x) \in I_1 \end{cases} \tag{2.1}
+\sigma_t = \begin{cases} 0 \& \text{if } R_\alpha^t(x) \in I_0 \\ 1 \& \text{if } R_\alpha^t(x) \in I_1 \end{cases}
 ```
+
+(Equation 2.1)
 
 is a Sturmian sequence with slope $\alpha$.
 
@@ -219,8 +227,10 @@ $\mathbb{R}^{r-1}$ (one dimension less than the symbolic alphabet size)
 with Hausdorff dimension:*
 
 ```math
-\dim_H(\mathcal{R}) = \frac{\log \beta}{\log|\beta^{-}|} \tag{2.2}
+\dim_H(\mathcal{R}) = \frac{\log \beta}{\log|\beta^{-}|}
 ```
+
+(Equation 2.2)
 
 *where $\beta$ is the Pisot dominant eigenvalue and $\beta^{-}$ is the
 second-largest eigenvalue in absolute value.*
@@ -260,8 +270,10 @@ For a Bernoulli (i.i.d.) sequence, the Takens attractor fills the entire
 embedding space:
 
 ```math
-\vec{\sigma}(M) = [0, 1]^m \quad \text{(for bounded alphabet)} \tag{2.3}
+\vec{\sigma}(M) = [0, 1]^m \quad \text{(for bounded alphabet)}
 ```
+
+(Equation 2.3)
 
 Hausdorff dimension = $m$ = embedding dimension. No finite-dimensional
 attractor structure. This is the RANDOM fixed point — no palindromic
@@ -296,8 +308,10 @@ on a palindromic Takens attractor must be invariant under the time-reversal
 involution $T$:*
 
 ```math
-T^{\ast} g = g \tag{3.1}
+T^{\ast} g = g
 ```
+
+(Equation 3.1)
 
 *Equivalently, in reflection-adapted coordinates $(x_1, \ldots, x_r)$
 where $T: (x_1, \ldots, x_r) \to (-x_1, x_2, \ldots, x_r)$:*
@@ -320,8 +334,10 @@ invariance condition (3.1) for ANY palindromic reflection $\tau$ that
 permutes coordinate indices:*
 
 ```math
-g^{\rm FR}(R_\tau(b)) = R_\tau^{\ast} g^{\rm FR}(b) \tag{3.2}
+g^{\rm FR}(R_\tau(b)) = R_\tau^{\ast} g^{\rm FR}(b)
 ```
+
+(Equation 3.2)
 
 *This is immediate: since Fisher-Rao is diagonal and the reflection
 permutes diagonal entries, the metric is preserved.*
@@ -351,8 +367,10 @@ compatible with the fractal structure must be CONFORMALLY SELF-SIMILAR
 under the substitution action:*
 
 ```math
-S^{\ast} g = \beta^{2} g \tag{3.3}
+S^{\ast} g = \beta^{2} g
 ```
+
+(Equation 3.3)
 
 *where $S$ is the self-similarity map (contraction by $\beta^{-1}$).*
 
@@ -400,8 +418,10 @@ dimension of a Takens attractor arising from a Gaussian process with
 Hurst exponent $H$ is:*
 
 ```math
-\dim_H(\mathcal{A}) = m - (H - 1) \quad \text{for embedding dimension } m \tag{4.1}
+\dim_H(\mathcal{A}) = m - (H - 1) \quad \text{for embedding dimension } m
 ```
+
+(Equation 4.1)
 
 *where $m$ is the Whitney embedding dimension.*
 
@@ -413,8 +433,10 @@ motion trajectory in $\mathbb{R}$ is $\dim_H = 2 - H$. The trajectory
 embedded in $\mathbb{R}^{m}$ has:*
 
 ```math
-\dim_H(\mathcal{A}_{\rm fBM}) = \min(m, 1/H) \tag{4.2}
+\dim_H(\mathcal{A}_{\rm fBM}) = \min(m, 1/H)
 ```
+
+(Equation 4.2)
 
 For $H = 0.35$ (anti-persistent market): $\dim_H = 1/0.35 \approx 2.86$.
 So the Takens attractor of an FPS market with $H \approx 0.35$ has
@@ -473,8 +495,10 @@ with $k$ independent palindromic axes, the effective dimension is
 $r_{\rm eff} = r - k$, and the minimum embedding dimension is:*
 
 ```math
-m^{\ast} = 2r_{\rm eff} + 1 = 2(r - k) + 1 \tag{5.1}
+m^{\ast} = 2r_{\rm eff} + 1 = 2(r - k) + 1
 ```
+
+(Equation 5.1)
 
 *The palindromic structure REDUCES the embedding requirement by $2k$.*
 
@@ -501,8 +525,10 @@ For a palindromic market in universality class P4 (Pisot), the effective
 dimension $r_{\rm eff}$ satisfies:
 
 ```math
-r_{\rm eff} / r = 1/\phi \approx 0.618 \tag{5.2}
+r_{\rm eff} / r = 1/\phi \approx 0.618
 ```
+
+(Equation 5.2)
 
 — the golden ratio reciprocal. This is a specific RG fixed-point relation
 for Pisot attractors.

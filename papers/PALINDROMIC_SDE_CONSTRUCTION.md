@@ -3,7 +3,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper II.9** — Physics and Processes
+**Paper II.9** — Physics & Processes
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 
@@ -92,8 +92,10 @@ A palindrome of length $2k+1$ with center $c$ and surrounding symbols
 $s_1, \ldots, s_k$ has the form:
 
 ```math
-p = s_k\, s_{k-1} \cdots s_1\, c\, s_1 \cdots s_{k-1}\, s_k \tag{1.1}
+p = s_k\, s_{k-1} \cdots s_1\, c\, s_1 \cdots s_{k-1}\, s_k
 ```
+
+(Equation 1.1)
 
 (odd-length case; even-length palindromes of length $2k$ are analogous
 with no central symbol).
@@ -103,8 +105,10 @@ CONTAINS the palindrome of length $2k-1$ obtained by trimming the outer
 symbols $s_k$ from both ends. The trimmed palindrome is:*
 
 ```math
-p' = s_{k-1} \cdots s_1\, c\, s_1 \cdots s_{k-1} \tag{1.2}
+p' = s_{k-1} \cdots s_1\, c\, s_1 \cdots s_{k-1}
 ```
+
+(Equation 1.2)
 
 This nesting defines a parent-child relationship between palindromes:
 $p$ is the child of $p'$ (obtained by adding the symbol $s_k$ to both
@@ -152,8 +156,10 @@ $A$ of size $N$:*
 independently. The palindrome at step $k$ is:*
 
 ```math
-P_k = \sigma_k\, \sigma_{k-1} \cdots \sigma_1\, \sigma_0\, \sigma_1 \cdots \sigma_{k-1}\, \sigma_k \tag{2.1}
+P_k = \sigma_k\, \sigma_{k-1} \cdots \sigma_1\, \sigma_0\, \sigma_1 \cdots \sigma_{k-1}\, \sigma_k
 ```
+
+(Equation 2.1)
 
 *of length $2k + 1$. By construction, $P_k$ is a palindrome.*
 
@@ -170,8 +176,10 @@ PALINDROMIC_SEQUENCES.md).
 palindromes of length $2k+1$ with probability distribution:*
 
 ```math
-\mathbb{P}(P_k = w) = N^{-(k+1)} \tag{2.2}
+\mathbb{P}(P_k = w) = N^{-(k+1)}
 ```
+
+(Equation 2.2)
 
 *uniformly over all palindromes of length $2k+1$. The number of distinct
 palindromes at step $k$ is $N^{k+1}$, and each occurs with equal
@@ -198,8 +206,10 @@ Parameterize by $s = k \Delta t$ (radial distance from center). In the
 limit, the "value at distance $s$ from center" is:
 
 ```math
-X(s) = \int_0^{|s|} \sigma \,dW_r = \sigma W_{|s|} \tag{2.3}
+X(s) = \int_0^{|s|} \sigma \,dW_r = \sigma W_{|s|}
 ```
+
+(Equation 2.3)
 
 where $W$ is standard Brownian motion. This gives $X(s) = X(-s)$ by
 construction — a palindromic stochastic process on $\mathbb{R}$ (the real
@@ -227,8 +237,10 @@ distribution is invariant under all permutations of the indices. Since
 reversal is a permutation, exchangeable sequences are PALINDROMIC IN LAW:
 
 ```math
-\mathbb{P}(X_1, \ldots, X_n) = \mathbb{P}(X_n, X_{n-1}, \ldots, X_1) \tag{3.1}
+\mathbb{P}(X_1, \ldots, X_n) = \mathbb{P}(X_n, X_{n-1}, \ldots, X_1)
 ```
+
+(Equation 3.1)
 
 **Proposition 3.1** (Exchangeable = statistically palindromic).
 *An exchangeable process is statistically palindromic in the sense that
@@ -244,8 +256,10 @@ random variables is a mixture of i.i.d. Bernoulli sequences. More
 precisely, for an exchangeable binary sequence $(X_1, X_2, \ldots)$:
 
 ```math
-\mathbb{P}(X_1, \ldots, X_n) = \int_0^1 \theta^{\sum X_i} (1 - \theta)^{n - \sum X_i}\, d\mu(\theta) \tag{3.2}
+\mathbb{P}(X_1, \ldots, X_n) = \int_0^1 \theta^{\sum X_i} (1 - \theta)^{n - \sum X_i}\, d\mu(\theta)
 ```
+
+(Equation 3.2)
 
 for some probability measure $\mu$ on $[0, 1]$.
 
@@ -304,14 +318,18 @@ A discrete-time Markov chain on state space $S$ with transition matrix $P$
 is **reversible** with respect to a stationary distribution $\pi$ if:
 
 ```math
-\pi_i P_{ij} = \pi_j P_{ji} \quad \text{for all } i, j \in S \tag{4.1}
+\pi_i P_{ij} = \pi_j P_{ji} \quad \text{for all } i, j \in S
 ```
+
+(Equation 4.1)
 
 Reversible chains have the property: path distributions are palindromic.
 
 ```math
-\mathbb{P}(X_0 = x_0, X_1 = x_1, \ldots, X_n = x_n) = \mathbb{P}(X_0 = x_n, X_1 = x_{n-1}, \ldots, X_n = x_0) \tag{4.2}
+\mathbb{P}(X_0 = x_0, X_1 = x_1, \ldots, X_n = x_n) = \mathbb{P}(X_0 = x_n, X_1 = x_{n-1}, \ldots, X_n = x_0)
 ```
+
+(Equation 4.2)
 
 (when the initial condition is drawn from $\pi$).
 
@@ -342,8 +360,10 @@ on $\mathbb{R}$. Define $\epsilon_{2N+1-i} = -\epsilon_i$ for $i = 1, \ldots, N$
 (anti-palindromic extension). The walk:*
 
 ```math
-S_t = \sum_{i=1}^{t} \epsilon_i, \quad t = 0, 1, \ldots, 2N \tag{4.3}
+S_t = \sum_{i=1}^{t} \epsilon_i, \quad t = 0, 1, \ldots, 2N
 ```
+
+(Equation 4.3)
 
 *satisfies $S_0 = 0$, $S_{2N} = 0$, and $S_t = S_{2N-t}$ for all $t$.*
 
@@ -369,8 +389,10 @@ on a symmetric path.*
 *Explicitly: let $W$ be standard BM on $[0, 1/2]$. Then:*
 
 ```math
-X(t) = \begin{cases} W(t) - 2t\, W(1/2) \& t \in [0, 1/2] \\ X(1 - t) \& t \in [1/2, 1] \end{cases} \tag{4.4}
+X(t) = \begin{cases} W(t) - 2t\, W(1/2) \& t \in [0, 1/2] \\ X(1 - t) \& t \in [1/2, 1] \end{cases}
 ```
+
+(Equation 4.4)
 
 (bridge conditioning on the first half, mirror on the second half).
 
@@ -394,8 +416,10 @@ rescaled urn process $B^{(N)}$ converges in distribution to the Jacobi
 diffusion on $\Delta_{d-1}$:*
 
 ```math
-db_i = \kappa[\pi_i - b_i]\,dt + \sigma\sqrt{b_i(1-b_i)/T}\,dW_i \tag{5.1}
+db_i = \kappa[\pi_i - b_i]\,dt + \sigma\sqrt{b_i(1-b_i)/T}\,dW_i
 ```
+
+(Equation 5.1)
 
 *with stationary distribution $\text{Dir}(\pi_1, \ldots, \pi_d)$.*
 
@@ -411,8 +435,10 @@ palindromic excess at rate $e^{\lambda_1 k}$ where $\lambda_1$ is the
 spectral gap. In the continuous limit of Pólya:
 
 ```math
-\lambda_1 = \frac{1}{T} \cdot \frac{1}{\sum_i \pi_i (1 - \pi_i)} \tag{5.2}
+\lambda_1 = \frac{1}{T} \cdot \frac{1}{\sum_i \pi_i (1 - \pi_i)}
 ```
+
+(Equation 5.2)
 
 For a balanced initial urn $(\pi_i = 1/d)$ and $d = 6$: $\lambda_1 = 1/T \cdot 6/5 = 1.2/T$.
 
@@ -469,8 +495,10 @@ $\tau_k = \tau^k$ (for some $\tau > 1$) in the limit $K \to \infty$ is a
 fractional Brownian motion with Hurst parameter:*
 
 ```math
-H = \frac{1}{2} - \frac{1}{2 \log \tau} \tag{6.1}
+H = \frac{1}{2} - \frac{1}{2 \log \tau}
 ```
+
+(Equation 6.1)
 
 *For $\tau > e$ (Naperian number): $H < 1/2$, giving anti-persistent fBM.*
 
@@ -493,8 +521,10 @@ Combining Stages 1-3:
    SDE:
 
 ```math
-dX_t = \kappa[\theta_t - X_t]\,dt + \sigma\, dB^H_t \tag{6.2}
+dX_t = \kappa[\theta_t - X_t]\,dt + \sigma\, dB^H_t
 ```
+
+(Equation 6.2)
 
 with $\kappa$ from the Jacobi spectral gap, $H$ from the nesting ratio,
 and $\theta_t$ from the slowly-moving center (Saxon's "floating

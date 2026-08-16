@@ -4,7 +4,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper III.7** — Topology and Computation
+**Paper III.7** — Topology & Computation
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 
@@ -90,15 +90,19 @@ Bayesian inference updates a prior $\pi(\theta)$ with data $x$ via Bayes'
 theorem:
 
 ```math
-\pi(\theta | x) = \frac{L(x | \theta) \pi(\theta)}{\int L(x | \theta') \pi(\theta')\,d\theta'} \tag{1.1}
+\pi(\theta | x) = \frac{L(x | \theta) \pi(\theta)}{\int L(x | \theta') \pi(\theta')\,d\theta'}
 ```
+
+(Equation 1.1)
 
 For sequential data $x_1, x_2, \ldots, x_T$, the posterior after $T$
 observations:
 
 ```math
-\pi_T(\theta) \propto \pi(\theta) \prod_{t=1}^{T} L(x_t | \theta) \tag{1.2}
+\pi_T(\theta) \propto \pi(\theta) \prod_{t=1}^{T} L(x_t | \theta)
 ```
+
+(Equation 1.2)
 
 The posterior CONCENTRATES around the MLE as $T \to \infty$, with
 Fisher-information-controlled rate.
@@ -109,22 +113,28 @@ For a portfolio $b \in \Delta_{d-1}$ facing return sequence
 $x_1, \ldots, x_T$ with $x_t \in \mathbb{R}^{d}_+$, the log-wealth is:
 
 ```math
-\log W_T(b) = \sum_{t=1}^{T} \log \langle b, x_t \rangle \tag{1.3}
+\log W_T(b) = \sum_{t=1}^{T} \log \langle b, x_t \rangle
 ```
+
+(Equation 1.3)
 
 Viewing $\log W_T(b)$ as a LOG-LIKELIHOOD for $b$ (an unnormalised Bayes
 factor for "portfolio $b$ is optimal"), the Bayesian posterior over
 portfolios is:
 
 ```math
-\pi_T(b) \propto \pi(b) \cdot W_T(b) \tag{1.4}
+\pi_T(b) \propto \pi(b) \cdot W_T(b)
 ```
+
+(Equation 1.4)
 
 The BAYESIAN MEAN portfolio is:
 
 ```math
-b_{\rm Bayes}(T) = \int b \cdot \pi_T(b) \,db = \frac{\int b \cdot W_T(b) \pi(b)\,db}{\int W_T(b) \pi(b)\,db} \tag{1.5}
+b_{\rm Bayes}(T) = \int b \cdot \pi_T(b) \,db = \frac{\int b \cdot W_T(b) \pi(b)\,db}{\int W_T(b) \pi(b)\,db}
 ```
+
+(Equation 1.5)
 
 ### 1.3 The classical results
 
@@ -148,8 +158,10 @@ choices. Choosing a "better" prior reduces regret.
 portfolio simplex is:*
 
 ```math
-\pi_{\rm pal}(b) \propto \mathbb{1}[b \in \mathcal{E}] \tag{2.1}
+\pi_{\rm pal}(b) \propto \mathbb{1}[b \in \mathcal{E}]
 ```
+
+(Equation 2.1)
 
 *where $\mathcal{E}$ is the palindromic sub-graph of the de Bruijn graph
 (eertree embedding) — the set of portfolio configurations corresponding
@@ -164,16 +176,20 @@ dynamics under market transitions are time-reversal symmetric.
 and the log-wealth likelihood $W_T(b)$, the posterior is:*
 
 ```math
-\pi_T^{\rm pal}(b) \propto W_T(b) \mathbb{1}[b \in \mathcal{E}] \tag{2.2}
+\pi_T^{\rm pal}(b) \propto W_T(b) \mathbb{1}[b \in \mathcal{E}]
 ```
+
+(Equation 2.2)
 
 *— uniform restriction of Cover's posterior to the palindromic sub-manifold.*
 
 *The Bayesian posterior mean IS the Palindromic Universal Portfolio:*
 
 ```math
-b_{\rm PUP}(T) = b_{\rm Bayes}^{\rm pal}(T) \tag{2.3}
+b_{\rm PUP}(T) = b_{\rm Bayes}^{\rm pal}(T)
 ```
+
+(Equation 2.3)
 
 This is the central identification: **PUP is Bayes with palindromic prior.**
 
@@ -185,8 +201,10 @@ $\pi_T^{\rm pal}(b)$ concentrates around the true optimal palindromic
 portfolio $b^{\ast}_{\rm pal}$ at rate:*
 
 ```math
-\mathrm{Var}(\pi_T^{\rm pal}) \sim \frac{r - k}{T \cdot \lambda_1} \tag{2.4}
+\mathrm{Var}(\pi_T^{\rm pal}) \sim \frac{r - k}{T \cdot \lambda_1}
 ```
+
+(Equation 2.4)
 
 *where $r - k$ is the palindromic dimension and $\lambda_1$ is the
 Jacobi spectral gap.*
@@ -204,8 +222,10 @@ bounded by the palindromic deficit.*
 The Jeffreys prior on the portfolio simplex is:
 
 ```math
-\pi_J(b) \propto \sqrt{\det g^{\rm FR}(b)} = \prod_{i=1}^{d} b_i^{-1/2} \tag{3.1}
+\pi_J(b) \propto \sqrt{\det g^{\rm FR}(b)} = \prod_{i=1}^{d} b_i^{-1/2}
 ```
+
+(Equation 3.1)
 
 This is the symmetric Dirichlet($1/2, \ldots, 1/2$) distribution.
 
@@ -218,8 +238,10 @@ simplex — including palindromic reflections.*
 *In particular, for any involution $\tau$ on $\{1, \ldots, d\}$:*
 
 ```math
-\pi_J(R_\tau(b)) = \pi_J(b) \tag{3.2}
+\pi_J(R_\tau(b)) = \pi_J(b)
 ```
+
+(Equation 3.2)
 
 *Jeffreys is the UNIQUE prior (up to scale) that is both Čencov-invariant
 (reparameterisation) AND palindromic-invariant (reflection).*
@@ -264,8 +286,10 @@ The "palindromic efficiency" of Jeffreys was implicit all along.
 Shtarkov's normalised maximum likelihood (NML) achieves the minimax regret:
 
 ```math
-P_{\rm NML}(x^T) = \frac{\max_\theta L(x^T | \theta)}{\int \max_\theta L(y^T | \theta)\,dy^T} \tag{4.1}
+P_{\rm NML}(x^T) = \frac{\max_\theta L(x^T | \theta)}{\int \max_\theta L(y^T | \theta)\,dy^T}
 ```
+
+(Equation 4.1)
 
 The denominator is the normalising constant (the "Shtarkov sum").
 
@@ -274,8 +298,10 @@ The denominator is the normalising constant (the "Shtarkov sum").
 **Definition 4.1** (Palindromic NML). *The palindromic NML distribution is:*
 
 ```math
-P_{\rm NML}^{\rm pal}(x^T) = \frac{\max_{\theta \in \Theta_{\rm pal}} L(x^T | \theta)}{\int \max_{\theta \in \Theta_{\rm pal}} L(y^T | \theta)\,dy^T} \tag{4.2}
+P_{\rm NML}^{\rm pal}(x^T) = \frac{\max_{\theta \in \Theta_{\rm pal}} L(x^T | \theta)}{\int \max_{\theta \in \Theta_{\rm pal}} L(y^T | \theta)\,dy^T}
 ```
+
+(Equation 4.2)
 
 *where $\Theta_{\rm pal}$ is the palindromic sub-manifold of the parameter
 space.*
@@ -286,8 +312,10 @@ space.*
 minimax regret:*
 
 ```math
-R_{\rm NML}^{\rm pal}(T) = \frac{(r - k) \log T}{2} + \log C_{\rm pal} + O(1) \tag{4.3}
+R_{\rm NML}^{\rm pal}(T) = \frac{(r - k) \log T}{2} + \log C_{\rm pal} + O(1)
 ```
+
+(Equation 4.3)
 
 *where $C_{\rm pal}$ is a constant depending on the palindromic sub-manifold
 (analogous to Shtarkov's constant).*
@@ -302,8 +330,10 @@ palindromic prior (up to a factor). So the PUP formulation gives a
 computable form of palindromic NML:
 
 ```math
-P_{\rm NML}^{\rm pal}(x^T) \propto \int \pi_{\rm pal}(b) \cdot W_T(b)\,db \tag{4.4}
+P_{\rm NML}^{\rm pal}(x^T) \propto \int \pi_{\rm pal}(b) \cdot W_T(b)\,db
 ```
+
+(Equation 4.4)
 
 This is the SAME integral that defines the PUP posterior — completing
 the Bayes-NML-PUP triangle.
@@ -317,14 +347,18 @@ the Bayes-NML-PUP triangle.
 The Laplace approximation approximates an integral:
 
 ```math
-I = \int f(\theta) e^{T h(\theta)}\,d\theta \tag{5.1}
+I = \int f(\theta) e^{T h(\theta)}\,d\theta
 ```
+
+(Equation 5.1)
 
 by the saddle point:
 
 ```math
-I \approx f(\hat\theta) e^{T h(\hat\theta)} \cdot \sqrt{\frac{(2\pi)^r}{T^r \det(-\nabla^2 h(\hat\theta))}} \tag{5.2}
+I \approx f(\hat\theta) e^{T h(\hat\theta)} \cdot \sqrt{\frac{(2\pi)^r}{T^r \det(-\nabla^2 h(\hat\theta))}}
 ```
+
+(Equation 5.2)
 
 where $\hat\theta$ is the maximum of $h$. Accuracy: $O(1/T)$.
 
@@ -365,8 +399,10 @@ Given data $x^T$, compute the marginal likelihood under each palindromic
 universality class:
 
 ```math
-m_k(x^T) = \int_{\Theta_k} L(x^T | \theta) \pi_k(\theta)\,d\theta \tag{6.1}
+m_k(x^T) = \int_{\Theta_k} L(x^T | \theta) \pi_k(\theta)\,d\theta
 ```
+
+(Equation 6.1)
 
 where $\Theta_k$ is the parameter space of class $k$ (P1-P6) and $\pi_k$
 is the class-specific prior.
@@ -374,14 +410,18 @@ is the class-specific prior.
 The Bayes factor between classes $i$ and $j$:
 
 ```math
-\mathrm{BF}_{ij}(x^T) = \frac{m_i(x^T)}{m_j(x^T)} \tag{6.2}
+\mathrm{BF}_{ij}(x^T) = \frac{m_i(x^T)}{m_j(x^T)}
 ```
+
+(Equation 6.2)
 
 Posterior probability of class $k$ (with uniform class prior):
 
 ```math
-P(k | x^T) = \frac{m_k(x^T)}{\sum_{j=1}^{6} m_j(x^T)} \tag{6.3}
+P(k | x^T) = \frac{m_k(x^T)}{\sum_{j=1}^{6} m_j(x^T)}
 ```
+
+(Equation 6.3)
 
 ### 6.2 Computation via Laplace
 
@@ -389,8 +429,10 @@ Each $m_k$ is computable via Laplace approximation on the class-specific
 parameter space:
 
 ```math
-m_k(x^T) \approx \frac{L(x^T | \hat\theta_k) \pi_k(\hat\theta_k) (2\pi)^{d_k/2}}{T^{d_k/2} \sqrt{\det I_k(\hat\theta_k)}} \tag{6.4}
+m_k(x^T) \approx \frac{L(x^T | \hat\theta_k) \pi_k(\hat\theta_k) (2\pi)^{d_k/2}}{T^{d_k/2} \sqrt{\det I_k(\hat\theta_k)}}
 ```
+
+(Equation 6.4)
 
 where $d_k$ is the parameter dimension of class $k$ and $I_k$ is its
 Fisher information.
@@ -420,8 +462,10 @@ excess.
 Use the class posterior probabilities to AVERAGE forecasts:
 
 ```math
-\hat{x}_{t+1} = \sum_{k=1}^{6} P(k | x^T) \cdot \hat{x}_{t+1}^{(k)} \tag{6.5}
+\hat{x}_{t+1} = \sum_{k=1}^{6} P(k | x^T) \cdot \hat{x}_{t+1}^{(k)}
 ```
+
+(Equation 6.5)
 
 where $\hat{x}_{t+1}^{(k)}$ is the forecast under class $k$.
 
@@ -438,8 +482,10 @@ The FPS (PALINDROMIC_SDE.md) has parameters $(\kappa, \theta, \sigma, H)$.
 Under empirical Bayes, we put a hyperprior over these:
 
 ```math
-\pi(\kappa, \theta, \sigma, H) \tag{7.1}
+\pi(\kappa, \theta, \sigma, H)
 ```
+
+(Equation 7.1)
 
 and estimate the hyperparameters from data.
 
@@ -460,8 +506,10 @@ Combining: a product hyperprior that respects palindromic structure.
 Given data, compute:
 
 ```math
-\hat\eta = \arg\max_\eta \int L(x^T | \theta) \pi(\theta | \eta)\,d\theta \tag{7.2}
+\hat\eta = \arg\max_\eta \int L(x^T | \theta) \pi(\theta | \eta)\,d\theta
 ```
+
+(Equation 7.2)
 
 where $\eta = (\alpha_\kappa, \beta_\kappa, \ldots)$ are the hyperparameters.
 

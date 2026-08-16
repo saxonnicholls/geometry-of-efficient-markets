@@ -99,8 +99,10 @@ spectral gap, palindromic structure — applies verbatim to consumer demand.
 At a share vector $s$, the Fisher-Rao metric is:
 
 ```math
-g^{\rm FR}_{ij}(s) = \frac{\delta_{ij}}{s_i} \tag{1.1}
+g^{\rm FR}_{ij}(s) = \frac{\delta_{ij}}{s_i}
 ```
+
+(Equation 1.1)
 
 A consumer who spends most of their income on one commodity (large $s_i$)
 is INSENSITIVE to small changes in that commodity (low $g_{ii}$). A consumer
@@ -128,16 +130,20 @@ on the consumption bundle $q$. The demand for commodity $i$ at price
 vector $p$ and income $I$ is:
 
 ```math
-q_i^{\ast}(p, I) = \arg\max_{q} \{ U(q) : p \cdot q = I \} \tag{2.1}
+q_i^{\ast}(p, I) = \arg\max_{q} \{ U(q) : p \cdot q = I \}
 ```
+
+(Equation 2.1)
 
 The inverse demand function $P_D(q_i)$ gives the price at which the
 consumer demands exactly $q_i$ units. By the first-order conditions of the
 constrained maximisation:
 
 ```math
-P_D(q_i) = \lambda \cdot \frac{\partial U}{\partial q_i} \tag{2.2}
+P_D(q_i) = \lambda \cdot \frac{\partial U}{\partial q_i}
 ```
+
+(Equation 2.2)
 
 where $\lambda$ is the Lagrange multiplier (the marginal utility of income).
 
@@ -145,8 +151,10 @@ where $\lambda$ is the Lagrange multiplier (the marginal utility of income).
 $\nabla U$. The area under the demand curve from $0$ to $q^{\ast}$ is:
 
 ```math
-\int_0^{q^{\ast}} P_D(q)\, dq = \int_0^{q^{\ast}} \frac{\partial U}{\partial q}\, dq = U(q^{\ast}) - U(0) \tag{2.3}
+\int_0^{q^{\ast}} P_D(q)\, dq = \int_0^{q^{\ast}} \frac{\partial U}{\partial q}\, dq = U(q^{\ast}) - U(0)
 ```
+
+(Equation 2.3)
 
 — the total utility gained by moving from $0$ to $q^{\ast}$. This is the
 fundamental theorem of calculus applied to the gradient. It is also the
@@ -157,14 +165,18 @@ line integral of the utility 1-form along the consumption path.
 Symmetrically, the producer has a cost function $C(q)$ and supplies:
 
 ```math
-q_i^{\ast}(p) = \arg\max_q \{ p \cdot q - C(q) \} \tag{2.4}
+q_i^{\ast}(p) = \arg\max_q \{ p \cdot q - C(q) \}
 ```
+
+(Equation 2.4)
 
 The inverse supply function $P_S(q_i)$ is:
 
 ```math
-P_S(q_i) = \frac{\partial C}{\partial q_i} \tag{2.5}
+P_S(q_i) = \frac{\partial C}{\partial q_i}
 ```
+
+(Equation 2.5)
 
 — the marginal cost of producing the $q_i$-th unit. The supply curve IS
 the gradient of cost.
@@ -175,8 +187,10 @@ Market equilibrium satisfies $P_D(q^{\ast}) = P_S(q^{\ast}) = p^{\ast}$.
 Define the Lagrangian:
 
 ```math
-\mathcal{L}(q, p) = U(q) - C(q) + p \cdot (q^{\text{traded}} - q) \tag{2.6}
+\mathcal{L}(q, p) = U(q) - C(q) + p \cdot (q^{\text{traded}} - q)
 ```
+
+(Equation 2.6)
 
 At equilibrium, $\partial \mathcal{L}/\partial q = 0$, giving
 $\nabla U = \nabla C + p$. The equilibrium price is the common gradient
@@ -198,8 +212,10 @@ Consumer surplus at equilibrium is the area between the demand curve and the
 price, from $0$ to $q^{\ast}$:
 
 ```math
-CS = \int_0^{q^{\ast}} [P_D(q) - p^{\ast}]\, dq = U(q^{\ast}) - p^{\ast} q^{\ast} + U(0) \tag{3.1}
+CS = \int_0^{q^{\ast}} [P_D(q) - p^{\ast}]\, dq = U(q^{\ast}) - p^{\ast} q^{\ast} + U(0)
 ```
+
+(Equation 3.1)
 
 This is a line integral of the 1-form $(\nabla U - p^{\ast} \cdot dq)$ along
 the $q$-axis from $0$ to $q^{\ast}$.
@@ -209,16 +225,20 @@ the $q$-axis from $0$ to $q^{\ast}$.
 Symmetrically:
 
 ```math
-PS = \int_0^{q^{\ast}} [p^{\ast} - P_S(q)]\, dq = p^{\ast} q^{\ast} - C(q^{\ast}) + C(0) \tag{3.2}
+PS = \int_0^{q^{\ast}} [p^{\ast} - P_S(q)]\, dq = p^{\ast} q^{\ast} - C(q^{\ast}) + C(0)
 ```
+
+(Equation 3.2)
 
 A line integral of $(p^{\ast} \cdot dq - \nabla C)$ along the same path.
 
 ### 3.3 Total surplus
 
 ```math
-TS = CS + PS = U(q^{\ast}) - C(q^{\ast}) + [U(0) - C(0) + 0] \tag{3.3}
+TS = CS + PS = U(q^{\ast}) - C(q^{\ast}) + [U(0) - C(0) + 0]
 ```
+
+(Equation 3.3)
 
 Total surplus is the UTILITY-COST DIFFERENCE at the equilibrium quantity.
 The "base" terms ($U(0), C(0)$) cancel in practice. Total surplus is the
@@ -239,8 +259,10 @@ the commodity simplex.
 $\omega$ to consumption bundle $q^{\ast}$ along path $\gamma \subset \Delta_{d-1}$:*
 
 ```math
-CS_{\gamma} = \oint_\gamma (\omega_D - \omega_p) \tag{3.4}
+CS_{\gamma} = \oint_\gamma (\omega_D - \omega_p)
 ```
+
+(Equation 3.4)
 
 *The total consumer surplus along path $\gamma$ is the line integral of the
 utility 1-form minus the price 1-form. For conservative 1-forms (no
@@ -257,16 +279,20 @@ A tax, tariff, price ceiling, or quota drives a wedge between the price
 paid by consumers ($p_D$) and the price received by producers ($p_S$):
 
 ```math
-p_D - p_S = t \tag{4.1}
+p_D - p_S = t
 ```
+
+(Equation 4.1)
 
 where $t$ is the tax/distortion. The equilibrium quantity falls from
 $q^{\ast}$ to $q_t < q^{\ast}$. The deadweight loss (DWL) is the area of
 the triangle between demand and supply curves for $q \in [q_t, q^{\ast}]$:
 
 ```math
-DWL = \int_{q_t}^{q^{\ast}} [P_D(q) - P_S(q)]\, dq \approx \frac{1}{2} t \cdot \Delta q \tag{4.2}
+DWL = \int_{q_t}^{q^{\ast}} [P_D(q) - P_S(q)]\, dq \approx \frac{1}{2} t \cdot \Delta q
 ```
+
+(Equation 4.2)
 
 (The approximation is exact for linear curves; for nonlinear curves, it's
 the leading-order Taylor expansion.)
@@ -288,16 +314,20 @@ from a tax/tariff/quota distortion of magnitude $t$ on the commodity
 simplex $\Delta_{d-1}$ is:*
 
 ```math
-DWL = \int_{\Delta_{d-1}} \|H_{\rm distortion}\|^2\, d\mathrm{vol} = \mathcal{W}(M^r_{\rm distorted}) - \mathcal{W}(M^r_{\rm competitive}) \tag{4.3}
+DWL = \int_{\Delta_{d-1}} \|H_{\rm distortion}\|^2\, d\mathrm{vol} = \mathcal{W}(M^r_{\rm distorted}) - \mathcal{W}(M^r_{\rm competitive})
 ```
+
+(Equation 4.3)
 
 *where $H_{\rm distortion}$ is the mean curvature vector induced by the
 distortion and $\mathcal{W}$ is the Willmore functional. To leading order
 in $t$:*
 
 ```math
-DWL \approx \frac{1}{2} \|\nabla t\|^2_{g^{\rm FR}} \cdot \mathrm{vol}(\Delta_{d-1}) \tag{4.4}
+DWL \approx \frac{1}{2} \|\nabla t\|^2_{g^{\rm FR}} \cdot \mathrm{vol}(\Delta_{d-1})
 ```
+
+(Equation 4.4)
 
 *— quadratic in the distortion, as in the classical Harberger formula.*
 
@@ -320,8 +350,10 @@ minimum deadweight loss — is the tax assignment that minimises the Willmore
 functional subject to the revenue constraint:*
 
 ```math
-\min_{\{t_i\}} \mathcal{W}(M^r_t) \quad \text{subject to} \quad \sum_i t_i q_i = R \tag{4.5}
+\min_{\{t_i\}} \mathcal{W}(M^r_t) \quad \text{subject to} \quad \sum_i t_i q_i = R
 ```
+
+(Equation 4.5)
 
 *The solution is Ramsey's rule: tax elastic goods less, tax inelastic goods
 more. In geometric terms: tax commodities in directions where the Fisher-Rao
@@ -354,8 +386,10 @@ the bargaining process. In geometric terms: the final state is
 Path-independence of a 1-form $\omega$ on a manifold is equivalent to:
 
 ```math
-\oint_\gamma \omega = 0 \quad \text{for every closed loop } \gamma \tag{5.1}
+\oint_\gamma \omega = 0 \quad \text{for every closed loop } \gamma
 ```
+
+(Equation 5.1)
 
 This is the Kolmogorov criterion for detailed balance. This is zero Berry
 phase. This is palindromic symmetry. This is detailed balance of the
@@ -401,8 +435,10 @@ the total cost is $n \cdot s_{\min}$, and this cost breaks palindromic
 symmetry:*
 
 ```math
-\delta_{\rm Coase}(\gamma) = n \cdot s_{\min} > 0 \tag{5.2}
+\delta_{\rm Coase}(\gamma) = n \cdot s_{\min} > 0
 ```
+
+(Equation 5.2)
 
 *When $\delta > 0$, the palindromic structure is broken. The final allocation
 DEPENDS on the path — hence on the initial assignment of property rights.
@@ -510,8 +546,10 @@ The Arrow-Debreu mapping is a self-referential channel: prices determine
 demands, demands determine prices.
 
 ```math
-p_{t+1} = \Phi(p_t), \qquad \Phi: \text{prices} \to \text{excess demand} \to \text{price update} \tag{7.1}
+p_{t+1} = \Phi(p_t), \qquad \Phi: \text{prices} \to \text{excess demand} \to \text{price update}
 ```
+
+(Equation 7.1)
 
 This is Definition 7.1 of MANIFOLD_IS_THE_CHANNEL.md. The equilibrium is
 the fixed point of $\Phi$ — the same Gödelian fixed point that generates
@@ -558,8 +596,10 @@ the commodity simplex. The slope of an indifference curve is the marginal
 rate of substitution (MRS):
 
 ```math
-MRS_{ij} = \frac{\partial U / \partial q_i}{\partial U / \partial q_j} = \frac{p_i}{p_j} \tag{8.1}
+MRS_{ij} = \frac{\partial U / \partial q_i}{\partial U / \partial q_j} = \frac{p_i}{p_j}
 ```
+
+(Equation 8.1)
 
 At the consumer's optimum, the MRS equals the price ratio — a geometric
 condition that the utility gradient is parallel to the price vector.
@@ -615,8 +655,10 @@ Cost minimisation — choosing the input bundle that produces a target output
 at minimum cost — is a minimal-path problem on the input simplex:
 
 ```math
-\min_x \{ w \cdot x : F(x) = y \} \tag{9.1}
+\min_x \{ w \cdot x : F(x) = y \}
 ```
+
+(Equation 9.1)
 
 where $x$ is inputs, $w$ is input prices, and $F(x) = y$ is the production
 constraint.
@@ -655,8 +697,10 @@ channel.*
 The replicator dynamics of evolutionary game theory:
 
 ```math
-\dot{x}_{i} = x_i (f_i(x) - \bar{f}(x)) \tag{10.2}
+\dot{x}_{i} = x_i (f_i(x) - \bar{f}(x))
 ```
+
+(Equation 10.2)
 
 where $x_i$ is the share of the population playing strategy $i$ and $f_i$
 is the strategy's fitness. This is EXACTLY the Wright-Fisher / Jacobi

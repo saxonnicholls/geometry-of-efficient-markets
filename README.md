@@ -764,7 +764,7 @@ We are explicit about falsification:
 
 | Metric | Count |
 |:-------|:-----:|
-| Papers | 62 |
+| Papers | 74 (see [navigation/PAPER_INDEX.md](navigation/PAPER_INDEX.md)) |
 | Total words | ~400,000 |
 | Proved results (Tier 1-2) | 50+ |
 | Conjectures (graded A/B/C) | 30 |

@@ -4,7 +4,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper II.10** — Physics and Processes
+**Paper II.10** — Physics & Processes
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 
@@ -95,16 +95,20 @@ A function $f: \mathbb{R} \to \mathbb{R}$ is palindromic (even) if
 $f(s) = f(-s)$ for all $s$. Its Fourier transform:
 
 ```math
-\hat{f}(\omega) = \int_{-\infty}^\infty f(s) e^{-i\omega s}\,ds \tag{1.1}
+\hat{f}(\omega) = \int_{-\infty}^\infty f(s) e^{-i\omega s}\,ds
 ```
+
+(Equation 1.1)
 
 **Theorem 1.1** (Palindromic Fourier transform is real even). *If
 $f(s) = f(-s)$, then $\hat{f}(\omega) = \hat{f}(-\omega)$ is real-valued
 and even. Specifically:*
 
 ```math
-\hat{f}(\omega) = 2 \int_0^\infty f(s) \cos(\omega s)\,ds \tag{1.2}
+\hat{f}(\omega) = 2 \int_0^\infty f(s) \cos(\omega s)\,ds
 ```
+
+(Equation 1.2)
 
 *— the cosine Fourier transform. Palindromic structure is the natural
 domain of the cosine basis.*
@@ -127,8 +131,10 @@ palindromic covariance $K(s, t) = K(-s, -t)$ admits a Karhunen-Loève
 expansion:*
 
 ```math
-X_t = \sum_{n=1}^\infty \sqrt{\lambda_n}\, \xi_n\, \phi_n(t) \tag{1.3}
+X_t = \sum_{n=1}^\infty \sqrt{\lambda_n}\, \xi_n\, \phi_n(t)
 ```
+
+(Equation 1.3)
 
 *where $\phi_n$ are real-valued eigenfunctions of $K$, with palindromic
 symmetry: $\phi_n(-t) = \pm \phi_n(t)$ (each eigenfunction is either even
@@ -147,16 +153,20 @@ The FPS $dX_t = \kappa[\theta - X_t]dt + \sigma dB^H_t$ in stationary
 steady state has covariance:
 
 ```math
-\mathbb{E}[X_s X_t] = \frac{\sigma^2}{2\Gamma(2H+1)\sin(\pi H)} \cdot (|s-t|^{2H-1} - |s+t|^{2H-1}) \cdot e^{-\kappa|s-t|} \tag{1.4}
+\mathbb{E}[X_s X_t] = \frac{\sigma^2}{2\Gamma(2H+1)\sin(\pi H)} \cdot (|s-t|^{2H-1} - |s+t|^{2H-1}) \cdot e^{-\kappa|s-t|}
 ```
+
+(Equation 1.4)
 
 (approximate, leading order for $\kappa(s-t) \ll 1$).
 
 The POWER SPECTRUM (Fourier transform of the covariance):
 
 ```math
-S(\omega) = \frac{\sigma^2}{\omega^{2H-1}} \cdot \frac{1}{\omega^2 + \kappa^2} \tag{1.5}
+S(\omega) = \frac{\sigma^2}{\omega^{2H-1}} \cdot \frac{1}{\omega^2 + \kappa^2}
 ```
+
+(Equation 1.5)
 
 **This is a HYBRID SPECTRUM:**
 - At low frequencies ($\omega \ll \kappa$): $S(\omega) \approx \sigma^2/\kappa^2 \cdot 1/\omega^{2H-1}$ — power-law with exponent $1 - 2H$.
@@ -178,15 +188,19 @@ For mathematical analysis, it's convenient to work with the FPS in
 stationary form. Writing $Y_t = X_t - \theta$ (centered log-price):
 
 ```math
-dY_t = -\kappa Y_t\,dt + \sigma\,dB^H_t \tag{2.1}
+dY_t = -\kappa Y_t\,dt + \sigma\,dB^H_t
 ```
+
+(Equation 2.1)
 
 This is the **fractional Ornstein-Uhlenbeck process** (Cheridito, Kawaguchi,
 Maejima [2003]). Its explicit solution:
 
 ```math
-Y_t = e^{-\kappa t} Y_0 + \sigma \int_0^t e^{-\kappa(t-s)}\,dB^H_s \tag{2.2}
+Y_t = e^{-\kappa t} Y_0 + \sigma \int_0^t e^{-\kappa(t-s)}\,dB^H_s
 ```
+
+(Equation 2.2)
 
 The stochastic integral is a fractional Wiener integral (well-defined for
 $H > 0$).
@@ -198,20 +212,26 @@ increments), it is completely characterised by its first two moments.
 
 **Mean:**
 ```math
-\mathbb{E}[Y_t] = e^{-\kappa t} Y_0 \to 0 \quad \text{as } t \to \infty \tag{2.3}
+\mathbb{E}[Y_t] = e^{-\kappa t} Y_0 \to 0 \quad \text{as } t \to \infty
 ```
+
+(Equation 2.3)
 
 **Variance (stationary):**
 ```math
-\text{Var}_\infty(Y) = \sigma^2 H(2H-1) \Gamma(2H-1) / (2\kappa)^{2H} \tag{2.4}
+\text{Var}_\infty(Y) = \sigma^2 H(2H-1) \Gamma(2H-1) / (2\kappa)^{2H}
 ```
+
+(Equation 2.4)
 
 (for $H > 1/2$; for $H \leq 1/2$ this formula is modified by regularisation).
 
 **Covariance (stationary):**
 ```math
-\mathbb{E}[Y_s Y_t] = \text{Var}_\infty(Y) \cdot e^{-\kappa|s-t|} \cdot (1 + O(|s-t|^{2H-2})) \tag{2.5}
+\mathbb{E}[Y_s Y_t] = \text{Var}_\infty(Y) \cdot e^{-\kappa|s-t|} \cdot (1 + O(|s-t|^{2H-2}))
 ```
+
+(Equation 2.5)
 
 ### 2.3 The characteristic function of FPS log-price
 
@@ -221,26 +241,34 @@ Actually $X_t = Y_t + \theta$ where $Y_t$ is fractional OU. The
 characteristic function of the log-price:
 
 ```math
-\phi_X(u; t) = \mathbb{E}[e^{iu X_t}] = e^{iu \theta + iu \mathbb{E}[Y_t - Y_0] - u^2 \text{Var}(Y_t - Y_0)/2} \tag{2.6}
+\phi_X(u; t) = \mathbb{E}[e^{iu X_t}] = e^{iu \theta + iu \mathbb{E}[Y_t - Y_0] - u^2 \text{Var}(Y_t - Y_0)/2}
 ```
+
+(Equation 2.6)
 
 Plugging in:
 
 ```math
-\phi_X(u; T) = \exp\left(iu \theta(1 - e^{-\kappa T}) + iu X_0 e^{-\kappa T} - \frac{u^2}{2}\,\mathcal{V}(T, \kappa, H)\right) \tag{2.7}
+\phi_X(u; T) = \exp\left(iu \theta(1 - e^{-\kappa T}) + iu X_0 e^{-\kappa T} - \frac{u^2}{2}\,\mathcal{V}(T, \kappa, H)\right)
 ```
+
+(Equation 2.7)
 
 where:
 
 ```math
-\mathcal{V}(T, \kappa, H) = \sigma^2 \int_0^T \int_0^T e^{-\kappa(T-s)} e^{-\kappa(T-u)} K_H(s, u)\,ds\,du \tag{2.8}
+\mathcal{V}(T, \kappa, H) = \sigma^2 \int_0^T \int_0^T e^{-\kappa(T-s)} e^{-\kappa(T-u)} K_H(s, u)\,ds\,du
 ```
+
+(Equation 2.8)
 
 and $K_H(s, u)$ is the fBM covariance kernel:
 
 ```math
-K_H(s, u) = H(2H - 1) |s - u|^{2H - 2} \quad \text{for } H > 1/2 \tag{2.9}
+K_H(s, u) = H(2H - 1) |s - u|^{2H - 2} \quad \text{for } H > 1/2
 ```
+
+(Equation 2.9)
 
 (with modifications for $H \leq 1/2$ involving the Malliavin calculus).
 
@@ -256,8 +284,10 @@ For computation, $\mathcal{V}(T, \kappa, H)$ can be evaluated explicitly.
 For $H < 1/2$ (the regime of interest for markets):
 
 ```math
-\mathcal{V}(T, \kappa, H) = \sigma^2 T^{2H} \cdot f_H(\kappa T) \tag{2.10}
+\mathcal{V}(T, \kappa, H) = \sigma^2 T^{2H} \cdot f_H(\kappa T)
 ```
+
+(Equation 2.10)
 
 where $f_H$ is a dimensionless function satisfying:
 
@@ -268,8 +298,10 @@ where $f_H$ is a dimensionless function satisfying:
 Explicitly, for $H \in (0, 1/2)$:
 
 ```math
-f_H(x) = \frac{\Gamma(1+2H)\Gamma(1-2H)}{1} \cdot [1 - e^{-x} E_{1,2H+1}(x)] \tag{2.11}
+f_H(x) = \frac{\Gamma(1+2H)\Gamma(1-2H)}{1} \cdot [1 - e^{-x} E_{1,2H+1}(x)]
 ```
+
+(Equation 2.11)
 
 where $E_{1,2H+1}$ is a Mittag-Leffler function.
 
@@ -286,8 +318,10 @@ Carr and Madan (1999) showed that European option prices can be computed
 via Fourier inversion of the characteristic function. Their formula:
 
 ```math
-C(K, T) = \frac{e^{-\alpha \log K}}{\pi} \int_0^\infty \text{Re}\left[\frac{e^{-iu\log K}\, \psi_T(u)}{\alpha^2 + \alpha - u^2 + i(2\alpha+1)u}\right] du \tag{3.1}
+C(K, T) = \frac{e^{-\alpha \log K}}{\pi} \int_0^\infty \text{Re}\left[\frac{e^{-iu\log K}\, \psi_T(u)}{\alpha^2 + \alpha - u^2 + i(2\alpha+1)u}\right] du
 ```
+
+(Equation 3.1)
 
 where:
 - $K$ is the strike
@@ -307,8 +341,10 @@ Plugging the FPS characteristic function (equation 2.7) into Carr-Madan:
 rate $r$, the European call option price with strike $K$ and maturity $T$ is:*
 
 ```math
-C_{\rm FPS}(K, T; \kappa, \theta, \sigma, H) = \frac{e^{-\alpha k} e^{-rT}}{\pi} \int_0^\infty \text{Re}\left[\frac{e^{-iuk} \phi_Y(u - i(\alpha+1); T)}{\alpha^2 + \alpha - u^2 + i(2\alpha+1)u}\right]\,du \tag{3.2}
+C_{\rm FPS}(K, T; \kappa, \theta, \sigma, H) = \frac{e^{-\alpha k} e^{-rT}}{\pi} \int_0^\infty \text{Re}\left[\frac{e^{-iuk} \phi_Y(u - i(\alpha+1); T)}{\alpha^2 + \alpha - u^2 + i(2\alpha+1)u}\right]\,du
 ```
+
+(Equation 3.2)
 
 *where $k = \log K$, $\phi_Y(u; T)$ is the characteristic function of the
 risk-neutral log-price under FPS, and the damping parameter $\alpha$ is
@@ -327,8 +363,10 @@ the log-price at maturity is Gaussian with:
 call price is:*
 
 ```math
-C_{\rm FPS}(S_0, K, T) = S_0 \Phi(d_1^H) - K e^{-rT} \Phi(d_2^H) \tag{3.3}
+C_{\rm FPS}(S_0, K, T) = S_0 \Phi(d_1^H) - K e^{-rT} \Phi(d_2^H)
 ```
+
+(Equation 3.3)
 
 *where:*
 
@@ -382,8 +420,10 @@ $\sigma_{\rm imp}(K, T)$ is the Black-Scholes sigma that reproduces the
 market price:
 
 ```math
-C_{\rm BS}(S_0, K, T, r, \sigma_{\rm imp}) = C_{\rm market}(K, T) \tag{4.1}
+C_{\rm BS}(S_0, K, T, r, \sigma_{\rm imp}) = C_{\rm market}(K, T)
 ```
+
+(Equation 4.1)
 
 ### 4.2 FPS implied volatility formula
 
@@ -391,20 +431,26 @@ C_{\rm BS}(S_0, K, T, r, \sigma_{\rm imp}) = C_{\rm market}(K, T) \tag{4.1}
 $(\kappa, H)$, the Black-Scholes implied volatility is:*
 
 ```math
-\sigma_{\rm imp}^{\rm FPS}(K, T) \approx \sigma \sqrt{\frac{T^{2H-1} f_H(\kappa T)}{1}} \cdot [1 + \text{smile terms}(k, H, \kappa T)] \tag{4.2}
+\sigma_{\rm imp}^{\rm FPS}(K, T) \approx \sigma \sqrt{\frac{T^{2H-1} f_H(\kappa T)}{1}} \cdot [1 + \text{smile terms}(k, H, \kappa T)]
 ```
+
+(Equation 4.2)
 
 *The at-the-money ($K = F$) implied vol:*
 
 ```math
-\sigma_{\rm ATM}^{\rm FPS}(T) = \sigma \sqrt{T^{2H-1} f_H(\kappa T)} \tag{4.3}
+\sigma_{\rm ATM}^{\rm FPS}(T) = \sigma \sqrt{T^{2H-1} f_H(\kappa T)}
 ```
+
+(Equation 4.3)
 
 *The smile around ATM (leading-order Taylor expansion in log-moneyness $k = \log(K/F)$):*
 
 ```math
-\sigma_{\rm imp}^{\rm FPS}(K, T) \approx \sigma_{\rm ATM}^{\rm FPS}(T) \cdot \left[1 + a_H(T) \cdot k + b_H(T) \cdot k^2 + \ldots\right] \tag{4.4}
+\sigma_{\rm imp}^{\rm FPS}(K, T) \approx \sigma_{\rm ATM}^{\rm FPS}(T) \cdot \left[1 + a_H(T) \cdot k + b_H(T) \cdot k^2 + \ldots\right]
 ```
+
+(Equation 4.4)
 
 *where $a_H(T), b_H(T)$ are smile/skew coefficients determined by $H$ and
 $\kappa T$.*
@@ -462,16 +508,20 @@ model that produces the surface from $(\kappa, \sigma, H)$.
 ### 5.1 Delta
 
 ```math
-\Delta_{\rm FPS} = \frac{\partial C}{\partial S_0} = \Phi(d_1^H) \tag{5.1}
+\Delta_{\rm FPS} = \frac{\partial C}{\partial S_0} = \Phi(d_1^H)
 ```
+
+(Equation 5.1)
 
 Same form as Black-Scholes, but with $d_1^H$ from Theorem 3.2.
 
 ### 5.2 Gamma
 
 ```math
-\Gamma_{\rm FPS} = \frac{\partial^2 C}{\partial S_0^2} = \frac{\phi(d_1^H)}{S_0 \sigma \sqrt{T^{2H} f_H(\kappa T)}} \tag{5.2}
+\Gamma_{\rm FPS} = \frac{\partial^2 C}{\partial S_0^2} = \frac{\phi(d_1^H)}{S_0 \sigma \sqrt{T^{2H} f_H(\kappa T)}}
 ```
+
+(Equation 5.2)
 
 Gamma is AMPLIFIED for $H < 1/2$ at short maturities (because the effective
 variance $T^{2H-1}$ is larger than $1/T$ for small $T$).
@@ -479,8 +529,10 @@ variance $T^{2H-1}$ is larger than $1/T$ for small $T$).
 ### 5.3 Vega
 
 ```math
-\mathcal{V}_{\rm FPS} = \frac{\partial C}{\partial \sigma} = S_0 \phi(d_1^H) \sqrt{T^{2H} f_H(\kappa T)} \tag{5.3}
+\mathcal{V}_{\rm FPS} = \frac{\partial C}{\partial \sigma} = S_0 \phi(d_1^H) \sqrt{T^{2H} f_H(\kappa T)}
 ```
+
+(Equation 5.3)
 
 Vega has a DIFFERENT time scaling than Black-Scholes: $T^H$ instead of
 $\sqrt{T}$. For $H < 1/2$, vega is smaller at long maturities (consistent
@@ -489,8 +541,10 @@ with the empirical term structure of vega).
 ### 5.4 Theta
 
 ```math
-\Theta_{\rm FPS} = -\frac{\partial C}{\partial T} \tag{5.4}
+\Theta_{\rm FPS} = -\frac{\partial C}{\partial T}
 ```
+
+(Equation 5.4)
 
 More complex than Black-Scholes due to the time-dependence of $\mathcal{V}(T)$.
 Not typically closed-form but computable numerically from Carr-Madan.
@@ -500,8 +554,10 @@ Not typically closed-form but computable numerically from Carr-Madan.
 A NEW Greek unique to FPS — sensitivity to the palindromic structure:
 
 ```math
-\mathcal{H}_{\rm FPS} = \frac{\partial C}{\partial H} \tag{5.5}
+\mathcal{H}_{\rm FPS} = \frac{\partial C}{\partial H}
 ```
+
+(Equation 5.5)
 
 Measures how option prices change with the Hurst exponent. Since $H$ controls
 the palindromic excess rate, Hurst Vega measures sensitivity to the
@@ -516,8 +572,10 @@ positive Hurst Vega.
 Similarly, sensitivity to mean-reversion rate:
 
 ```math
-\mathcal{K}_{\rm FPS} = \frac{\partial C}{\partial \kappa} \tag{5.6}
+\mathcal{K}_{\rm FPS} = \frac{\partial C}{\partial \kappa}
 ```
+
+(Equation 5.6)
 
 For long-dated options: $\mathcal{K}_{\rm FPS} < 0$ (tighter mean-reversion
 reduces long-run variance, reduces option value). For short-dated options:
@@ -541,8 +599,10 @@ MISPRICING — an arbitrage opportunity.
 $(\sigma, \kappa, H)$, the implied volatility surface is:*
 
 ```math
-\sigma_{\rm imp}(K, T) = G(k, T; \sigma, \kappa, H) \tag{6.1}
+\sigma_{\rm imp}(K, T) = G(k, T; \sigma, \kappa, H)
 ```
+
+(Equation 6.1)
 
 *where $G$ is the function implicit in equations (4.3)-(4.4) and
 $k = \log(K/F)$ is log-moneyness.*

@@ -4,7 +4,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper V.3** — *The Geometry of Efficient Markets*
+**Paper V.5** — Financial Applications
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 
@@ -32,8 +32,10 @@ backtest artefact. It is a theorem.**
 The Kelly growth shortfall of the cap-weighted portfolio relative to the log-optimal
 is computable from the Fisher-Rao distance between $b^{\rm cap}$ and $b^{\ast}$:
 ```math
-\Delta h = \frac{1}{2}d_{g^{\rm FR}}(b^{\rm cap}, b^{\ast})^2 + O(d^3_{g^{\rm FR}}) \tag{0.1}
+\Delta h = \frac{1}{2}d_{g^{\rm FR}}(b^{\rm cap}, b^{\ast})^2 + O(d^3_{g^{\rm FR}})
 ```
+
+(Equation 0.1)
 
 **(ii) The MIF is the MUP — the wealth-weighted integral over the market manifold.**
 The geometrically correct passive index integrates over all log-optimal portfolios
@@ -74,8 +76,10 @@ The market-cap weighted portfolio holds each stock $i$ in proportion to its
 market capitalisation $M_i = P_i \cdot N_i$ (price times shares outstanding):
 
 ```math
-b^{\rm cap}_{i} = \frac{M_i}{\sum_j M_j} = \frac{P_i N_i}{\sum_j P_j N_j} \tag{1.1}
+b^{\rm cap}_{i} = \frac{M_i}{\sum_j M_j} = \frac{P_i N_i}{\sum_j P_j N_j}
 ```
+
+(Equation 1.1)
 
 This is the standard S&P 500, MSCI World, and virtually every passive fund.
 CAPM theory says this is optimal — in equilibrium, the market portfolio is
@@ -85,14 +89,18 @@ mean-variance efficient. In our geometric framework: is it optimal?
 
 **The log-optimal portfolio** $b^{\ast}$ maximises the Kelly growth rate:
 ```math
-b^{\ast} = \arg\max_{b\in\Delta_{d-1}} \frac{1}{T}\sum_{t=1}^{T}\log\langle b, x_t\rangle \tag{1.2}
+b^{\ast} = \arg\max_{b\in\Delta_{d-1}} \frac{1}{T}\sum_{t=1}^{T}\log\langle b, x_t\rangle
 ```
+
+(Equation 1.2)
 
 **The cap-weight portfolio** $b^{\rm cap}$ maximises nothing. It is driven by prices:
 
 ```math
-b^{\rm cap}_{i} \propto P_i \cdot N_i \tag{1.3}
+b^{\rm cap}_{i} \propto P_i \cdot N_i
 ```
+
+(Equation 1.3)
 
 When stock $i$'s price rises (relative to others), its cap-weight rises. But a rising
 price is not a rising log-optimal weight — it is a rising price. The cap-weight
@@ -102,8 +110,10 @@ stocks that have recently gone down.
 **Theorem 1.1** *(Cap-weighting overweights momentum and underweights value)*.
 *The cap-weight portfolio satisfies:*
 ```math
-b^{\rm cap}_{i} = b^{\ast}_{i} \cdot \exp\!\left(\int_0^T (r_{i,t} - \bar r_t)\,dt + \text{flow terms}\right) \tag{1.4}
+b^{\rm cap}_{i} = b^{\ast}_{i} \cdot \exp\!\left(\int_0^T (r_{i,t} - \bar r_t)\,dt + \text{flow terms}\right)
 ```
+
+(Equation 1.4)
 
 *where $r_{i,t} - \bar r_t$ is the excess return of stock $i$ over the market.
 Cap-weighting compounds the momentum factor: stocks that have outperformed get
@@ -122,23 +132,29 @@ the log-optimal portfolio is:*
 
 ```math
 \mathbb{E}[h_{\rm Kelly}(b^{\ast}) - h_{\rm Kelly}(b^{\rm cap})]
-= \frac{1}{2}\mathbb{E}\!\left[d_{g^{\rm FR}}(b^{\rm cap}, b^{\ast})^2\right] + O(\varepsilon^4) \tag{1.5}
+= \frac{1}{2}\mathbb{E}\!\left[d_{g^{\rm FR}}(b^{\rm cap}, b^{\ast})^2\right] + O(\varepsilon^4)
 ```
+
+(Equation 1.5)
 
 *For the US equity market with cross-sectional return volatility $\sigma_{\rm cs}$
 and $d$ stocks:*
 
 ```math
 \mathbb{E}[h_{\rm Kelly}(b^{\ast}) - h_{\rm Kelly}(b^{\rm cap})]
-\approx \frac{\sigma^2_{\rm cs}}{2d} \cdot T_{\rm no\text{-}rebal} \tag{1.6}
+\approx \frac{\sigma^2_{\rm cs}}{2d} \cdot T_{\rm no\text{-}rebal}
 ```
+
+(Equation 1.6)
 
 *where $T_{\rm no\text{-}rebal}$ is the time since last rebalancing.*
 
 *For the S&P 500: $d=500$, $\sigma_{\rm cs}\approx 30\%$/year, $T_{\rm no\text{-}rebal}=1$:*
 ```math
-\Delta h_{\rm Kelly} \approx \frac{0.09}{1000} \approx 9 \text{ bps/year} \tag{1.7}
+\Delta h_{\rm Kelly} \approx \frac{0.09}{1000} \approx 9 \text{ bps/year}
 ```
+
+(Equation 1.7)
 
 *This is the pure rebalancing premium — the gain from rebalancing annually to
 equal weight from cap weight. In addition, the systematic distance of $b^{\rm cap}$
@@ -155,8 +171,10 @@ The **Manifold Index Fund** is the Manifold Universal Portfolio restricted to th
 investment universe of the index:
 
 ```math
-b^{\rm MIF}_{T} = \frac{\int_{M^r}b\,W_T(b)\,d\mathrm{vol}_{M}(b)}{\int_{M^r}W_T(b)\,d\mathrm{vol}_{M}(b)} \tag{2.1}
+b^{\rm MIF}_{T} = \frac{\int_{M^r}b\,W_T(b)\,d\mathrm{vol}_{M}(b)}{\int_{M^r}W_T(b)\,d\mathrm{vol}_{M}(b)}
 ```
+
+(Equation 2.1)
 
 — the wealth-weighted average over all log-optimal portfolios on the market manifold.
 
@@ -262,8 +280,10 @@ investors, the MIF is provably superior at any realistic horizon.
 (approximately equal for large diversified universes). Then:*
 
 ```math
-\mathbb{E}[d_{g^{\rm FR}}(b^{\rm ew}, b^{\ast})] \leq \mathbb{E}[d_{g^{\rm FR}}(b^{\rm cap}, b^{\ast})] \tag{3.1}
+\mathbb{E}[d_{g^{\rm FR}}(b^{\rm ew}, b^{\ast})] \leq \mathbb{E}[d_{g^{\rm FR}}(b^{\rm cap}, b^{\ast})]
 ```
+
+(Equation 3.1)
 
 *where the expectation is over the joint distribution of market capitalisations
 and returns. Equal weighting is closer to the log-optimal portfolio than
@@ -289,8 +309,10 @@ rebalancing brings you back toward $b^{\ast}$. The **rebalancing premium** is:
 
 ```math
 \mathrm{RP} = h_{\rm Kelly}(b^{\rm ew}) - h_{\rm Kelly}(b^{\rm cap})
-\approx \frac{\sigma^2_{\rm cs}}{2d} \approx 9 \text{ bps/year for S\&P 500} \tag{3.2}
+\approx \frac{\sigma^2_{\rm cs}}{2d} \approx 9 \text{ bps/year for S\&P 500}
 ```
+
+(Equation 3.2)
 
 This is the Fernholz-Karatzas rebalancing premium (from stochastic portfolio theory)
 now derived geometrically — it is the Fisher-Rao mean reversion toward $b^{\ast}$ generated
@@ -325,15 +347,19 @@ w^{\rm fund}_{i} = \tfrac{1}{4}\left(w^{\rm sales}_{i} + w^{\rm CF}_{i} + w^{\rm
 
 ```math
 b^{\ast}_{i} \approx b^{\rm ew}_{i} + \nabla_{b}L_T\big|_{b^{\rm ew}} \cdot \varepsilon
-= \frac{1}{d} + \frac{1}{d}\cdot(\mu_i - \bar\mu)\cdot\varepsilon + O(\varepsilon^2) \tag{4.1}
+= \frac{1}{d} + \frac{1}{d}\cdot(\mu_i - \bar\mu)\cdot\varepsilon + O(\varepsilon^2)
 ```
+
+(Equation 4.1)
 
 *where $\mu_i - \bar\mu$ is the excess expected return of stock $i$.
 Under the accounting identity $\mu_i \approx E_i/P_i$ (earnings yield $\approx$ expected return):*
 
 ```math
-b^{\ast}_{i} \approx \frac{1}{d} + \frac{1}{d}\cdot\frac{E_i/P_i - \bar{E/P}}{\bar{E/P}}\cdot\varepsilon \tag{4.2}
+b^{\ast}_{i} \approx \frac{1}{d} + \frac{1}{d}\cdot\frac{E_i/P_i - \bar{E/P}}{\bar{E/P}}\cdot\varepsilon
 ```
+
+(Equation 4.2)
 
 *Fundamental indexing weights by $E_i$ (or $B_i$, $S_i$, $C_i$) — which is proportional
 to $E_i/P_i \cdot P_i$. This is approximately the first-order correction in (4.2)
@@ -353,8 +379,10 @@ is meaningless. The geometric framework predicts exactly these failure modes.
 
 The cost of rebalancing at frequency $f$ (times per year):
 ```math
-C_{\rm rebal}(f) = f\cdot\lambda_{\rm tc}\cdot\mathbb{E}[\|b^{\rm current}-b^{\rm target}\|_1] \tag{5.1}
+C_{\rm rebal}(f) = f\cdot\lambda_{\rm tc}\cdot\mathbb{E}[\|b^{\rm current}-b^{\rm target}\|_1]
 ```
+
+(Equation 5.1)
 
 where $\lambda_{\rm tc}$ is the round-trip transaction cost per unit of turnover.
 
@@ -362,14 +390,18 @@ The benefit of rebalancing at frequency $f$ (Kelly growth gained per year).
 The expected Kelly loss from portfolio drift over a rebalancing interval $\Delta t = 1/f$ is:
 ```math
 L(\Delta t) = \frac{1}{2}\mathbb{E}[d^2_{g^{\rm FR}}(b^{\rm current}, b^{\ast})]
-= \frac{\sigma^2_{\rm cs}}{2d}\cdot\Delta t + c_2\frac{\sigma^4_{\rm cs}}{d^2}\cdot(\Delta t)^2 + O((\Delta t)^3) \tag{5.2}
+= \frac{\sigma^2_{\rm cs}}{2d}\cdot\Delta t + c_2\frac{\sigma^4_{\rm cs}}{d^2}\cdot(\Delta t)^2 + O((\Delta t)^3)
 ```
+
+(Equation 5.2)
 
 where $c_2 > 0$ is the second-order drift coefficient from the nonlinear curvature
 of the Fisher-Rao metric. Rebalancing $f$ times per year:
 ```math
-B_{\rm rebal}(f) = f\cdot L(1/f) = \frac{\sigma^2_{\rm cs}}{2d} + \frac{c_2\sigma^4_{\rm cs}}{d^2 f} + O(1/f^2) \tag{5.3}
+B_{\rm rebal}(f) = f\cdot L(1/f) = \frac{\sigma^2_{\rm cs}}{2d} + \frac{c_2\sigma^4_{\rm cs}}{d^2 f} + O(1/f^2)
 ```
+
+(Equation 5.3)
 
 **The leading-order benefit is independent of $f$** — the annual rebalancing premium
 $\sigma^2_{\rm cs}/(2d)$ is earned regardless of frequency. But the **second-order
@@ -379,8 +411,10 @@ because longer drift intervals allow the nonlinear curvature to compound.
 The marginal *loss* from reducing frequency (i.e., the benefit of increasing $f$)
 is the magnitude of the derivative of the second-order term:
 ```math
--\frac{dB}{df} = \frac{c_2\sigma^4_{\rm cs}}{d^2 f^2} \tag{5.4}
+-\frac{dB}{df} = \frac{c_2\sigma^4_{\rm cs}}{d^2 f^2}
 ```
+
+(Equation 5.4)
 
 (Note: $dB/df = -c_2\sigma^4/(d^2 f^2) < 0$ since benefit *decreases* as $f$ increases
 — more frequent rebalancing captures less of the nonlinear correction per interval.
@@ -388,14 +422,18 @@ The optimum balances this diminishing marginal benefit against the rising margin
 
 The marginal cost of increasing frequency is:
 ```math
-\frac{dC}{df} = \lambda_{\rm tc}\cdot\sigma_{\rm cs}/\sqrt{f} \tag{5.5}
+\frac{dC}{df} = \lambda_{\rm tc}\cdot\sigma_{\rm cs}/\sqrt{f}
 ```
+
+(Equation 5.5)
 
 Setting marginal benefit magnitude = marginal cost:
 ```math
 f^{\ast} = \left(\frac{c_2\sigma^3_{\rm cs}}{d^2\lambda_{\rm tc}}\right)^{2/3}
-\approx \lambda_1^{\rm CS} \tag{5.6}
+\approx \lambda_1^{\rm CS}
 ```
+
+(Equation 5.6)
 
 — which equals the **cross-sectional Jacobi spectral gap** $\lambda_1^{\rm CS}$ —
 the rate at which individual stocks mean-revert to their log-optimal weight.

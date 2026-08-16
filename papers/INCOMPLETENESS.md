@@ -1,4 +1,7 @@
 # Measurability, Computability, and Provability on the Market Manifold:
+
+**Paper 0.4** — Foundations
+
 ## Three Limits of Market Knowledge
 
 **Saxon Nicholls** — me@saxonnicholls.com

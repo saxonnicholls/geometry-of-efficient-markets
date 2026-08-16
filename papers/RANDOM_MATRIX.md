@@ -3,7 +3,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper IV.3** — *The Geometry of Efficient Markets*
+**Paper IV.2** — New Domains
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 
@@ -97,8 +97,10 @@ Vandermonde factor of the joint eigenvalue distribution:
 
 ```math
 P(\lambda_1,\ldots,\lambda_n) \propto \prod_{i<j}|\lambda_i-\lambda_j|^\beta
-\cdot\exp\!\left(-\frac{\beta n}{2}\sum_i V(\lambda_i)\right) \tag{1.1}
+\cdot\exp\!\left(-\frac{\beta n}{2}\sum_i V(\lambda_i)\right)
 ```
+
+(Equation 1.1)
 
 ### 1.2 The market symmetry classes
 
@@ -159,8 +161,10 @@ test of the market manifold symmetry class.*
 
 The Vandermonde determinant:
 ```math
-\mathrm{Van}(\lambda) = \prod_{i<j}(\lambda_i - \lambda_j) = \det(\lambda_i^{j-1}) \tag{2.1}
+\mathrm{Van}(\lambda) = \prod_{i<j}(\lambda_i - \lambda_j) = \det(\lambda_i^{j-1})
 ```
+
+(Equation 2.1)
 
 appears in the joint eigenvalue distribution (1.1) as $|\mathrm{Van}(\lambda)|^\beta$.
 In the random matrix context, this repulsion prevents eigenvalue clustering:
@@ -177,8 +181,10 @@ eigenvalue configurations:*
 
 ```math
 \mu_{\rm factor}(d\lambda) \propto |\mathrm{Van}(\lambda)|^\beta
-\prod_i \lambda_i^{\alpha_i-1}(1-\lambda_i)^{\beta_i-1}\,d\lambda_i \tag{2.2}
+\prod_i \lambda_i^{\alpha_i-1}(1-\lambda_i)^{\beta_i-1}\,d\lambda_i
 ```
+
+(Equation 2.2)
 
 *is the $\beta$-Jacobi ensemble, which is the factor eigenvalue distribution under
 the Jeffreys prior on the market manifold.*
@@ -210,15 +216,19 @@ The Selberg integral \[Selberg 1944\]:
 ```math
 S_n(a,b,\gamma) = \int_0^1\cdots\int_0^1
 \prod_{i=1}^{n} t_i^{a-1}(1-t_i)^{b-1}
-\prod_{1\leq i<j\leq n}|t_i-t_j|^{2\gamma}\,dt_1\cdots dt_n \tag{3.1}
+\prod_{1\leq i<j\leq n}|t_i-t_j|^{2\gamma}\,dt_1\cdots dt_n
 ```
+
+(Equation 3.1)
 
 has the exact closed form:
 
 ```math
 S_n(a,b,\gamma) = \prod_{k=0}^{n-1}\frac{\Gamma(a+k\gamma)\Gamma(b+k\gamma)\Gamma(1+(k+1)\gamma)}
-{\Gamma(a+b+(n-1+k)\gamma)\Gamma(1+\gamma)} \tag{3.2}
+{\Gamma(a+b+(n-1+k)\gamma)\Gamma(1+\gamma)}
 ```
+
+(Equation 3.2)
 
 This is one of the most important integrals in mathematical physics — appearing in
 conformal field theory, the quantum Hall effect, and random matrix theory.
@@ -231,8 +241,10 @@ market manifold is a Selberg integral:*
 
 ```math
 \mathcal{Z}_{T}^{M} = \int_{M^r} W_T(b)\,d\mathrm{vol}_{M}(b)
-= S_r(Tb^{\ast}_{1} - 1/2, Tb^{\ast}_{2} - 1/2, \beta/2) \tag{3.3}
+= S_r(Tb^{\ast}_{1} - 1/2, Tb^{\ast}_{2} - 1/2, \beta/2)
 ```
+
+(Equation 3.3)
 
 *where $\beta$ is the Dyson index of the market manifold (1, 2, or 4), and
 $b^{\ast}_{1}, b^{\ast}_{2},\ldots$ are the log-optimal portfolio weights at the factor vertices.*
@@ -251,16 +263,20 @@ normalisation exactly. $\square$
 ```math
 \mathcal{Z}_{T}^{\rm CAPM} = S_r(Tb^{\ast}/r - 1/2, Tb^{\ast}/r - 1/2, 1/2)
 = \prod_{k=0}^{r-1}\frac{\Gamma^2(Tb^{\ast}/r - 1/2 + k/2)\Gamma(1+(k+1)/2)}
-{\Gamma(2Tb^{\ast}/r - 1 + (r-1+k)/2)\Gamma(3/2)} \tag{3.4}
+{\Gamma(2Tb^{\ast}/r - 1 + (r-1+k)/2)\Gamma(3/2)}
 ```
+
+(Equation 3.4)
 
 *For a GUE market ($\beta=2$, Clifford torus):*
 
 ```math
 \mathcal{Z}_{T}^{\rm GUE} = S_r(Tb^{\ast}/r - 1/2, Tb^{\ast}/r - 1/2, 1)
 = \prod_{k=0}^{r-1}\frac{\Gamma^2(Tb^{\ast}/r-1/2+k)\Gamma(k+2)}
-{\Gamma(2Tb^{\ast}/r-1+(r-1+k))\Gamma(2)} \tag{3.5}
+{\Gamma(2Tb^{\ast}/r-1+(r-1+k))\Gamma(2)}
 ```
+
+(Equation 3.5)
 
 *The ratio $\mathcal{Z}_{T}^{\rm GUE}/\mathcal{Z}_{T}^{\rm CAPM}$ is an explicit function
 of $r$ and $T$ that measures the excess diversification provided by the GUE Clifford
@@ -283,8 +299,10 @@ converges to the $\beta$-Marchenko-Pastur law:*
 ```math
 \rho_{\rm MP}^\beta(\lambda) = \frac{1}{2\pi c\lambda}
 \sqrt{(\lambda_+ - \lambda)(\lambda-\lambda_-)}\cdot\mathbf{1}_{[\lambda_-,\lambda_+]}(\lambda)
-\tag{4.1}
+
 ```
+
+(Equation 4.1)
 
 *where $\lambda_\pm = (1\pm\sqrt{c})^2$ and $c = d/T$ is the aspect ratio.*
 
@@ -305,8 +323,10 @@ minimises the $\beta$-ensemble free energy functional:
 
 ```math
 F_\beta[\mu] = \int V(\lambda)\,\mu(d\lambda)
-- \frac{1}{\beta}\int\!\!\int\log|\lambda-\mu|\,\mu(d\lambda)\mu(d\mu) \tag{4.2}
+- \frac{1}{\beta}\int\!\!\int\log|\lambda-\mu|\,\mu(d\lambda)\mu(d\mu)
 ```
+
+(Equation 4.2)
 
 **In the market context:** The potential $V(\lambda) = -L_T(b)$ is the negative Kelly
 growth rate. The logarithmic energy term is the Fisher-Rao diversification pressure.
@@ -318,8 +338,10 @@ pressure.
 $V(\lambda) = -L_T(b)$ is the log-optimal portfolio distribution on $M^r$:*
 
 ```math
-\mu^{\ast}_\beta = \pi_T(db) = \frac{W_T(b)\,d\mathrm{vol}_{M}(b)}{\int_{M^r}W_T(b')\,d\mathrm{vol}_{M}(b')} \tag{4.3}
+\mu^{\ast}_\beta = \pi_T(db) = \frac{W_T(b)\,d\mathrm{vol}_{M}(b)}{\int_{M^r}W_T(b')\,d\mathrm{vol}_{M}(b')}
 ```
+
+(Equation 4.3)
 
 — the MUP posterior distribution. The variational problem for the RMT equilibrium
 measure IS the MUP optimisation problem.
@@ -327,8 +349,10 @@ measure IS the MUP optimisation problem.
 The Euler-Lagrange equation for (4.2):
 
 ```math
-V'(\lambda) - \frac{2}{\beta}\mathrm{P.V.}\int\frac{\mu^{\ast}(d\mu)}{\lambda-\mu} = C \tag{4.4}
+V'(\lambda) - \frac{2}{\beta}\mathrm{P.V.}\int\frac{\mu^{\ast}(d\mu)}{\lambda-\mu} = C
 ```
+
+(Equation 4.4)
 
 (where P.V. is the principal value) is the Fredholm integral equation whose solution
 is the MUP portfolio. The kernel $1/(\lambda-\mu)$ is the Cauchy transform — the
@@ -346,8 +370,10 @@ the support:
 
 ```math
 \mathbb{P}\!\left(\lambda_{\rm max} \leq \lambda_+ + \frac{s}{\lambda_+ n^{2/3}}\right)
-\to F_\beta(s) \quad\text{as } n\to\infty \tag{5.1}
+\to F_\beta(s) \quad\text{as } n\to\infty
 ```
+
+(Equation 5.1)
 
 **The three distributions are connected through Fredholm determinant representations.**
 The Tracy-Widom distributions $F_1$, $F_2$, $F_4$ are related via Fredholm determinants
@@ -426,8 +452,10 @@ $\lambda_1(L_M)$:*
 \begin{cases}
 \beta\text{-ensemble} \& k \ll \lambda_1(L_M)^{-1} \\
 \text{Poisson} \& k \gg \lambda_1(L_M)^{-1}
-\end{cases} \tag{6.1}
+\end{cases}
 ```
+
+(Equation 6.1)
 
 *The Jacobi spectral gap $\lambda_1$ controls the mesoscopic crossover scale:
 a large spectral gap means a sharp factor-to-idiosyncratic boundary; a small gap
@@ -452,8 +480,10 @@ is visible.
 
 For a GOE market ($\beta=1$), the sample Fisher information matrix:
 ```math
-\hat F = \frac{1}{T}X^TX, \qquad X\in\mathbb{R}^{T\times d} \tag{7.1}
+\hat F = \frac{1}{T}X^TX, \qquad X\in\mathbb{R}^{T\times d}
 ```
+
+(Equation 7.1)
 
 is a **real Wishart matrix** (also called the Laguerre orthogonal ensemble). Its joint
 eigenvalue density:
@@ -461,8 +491,10 @@ eigenvalue density:
 ```math
 P_{\rm Wishart}^\beta(\lambda) \propto
 \prod_{i<j}|\lambda_i-\lambda_j|^\beta
-\cdot\prod_i\lambda_i^{\beta(T-d-1)/2}\cdot e^{-\beta T\lambda_i/2} \tag{7.2}
+\cdot\prod_i\lambda_i^{\beta(T-d-1)/2}\cdot e^{-\beta T\lambda_i/2}
 ```
+
+(Equation 7.2)
 
 is a $\beta$-Laguerre ensemble with parameter $a = \beta(T-d-1)/2$.
 
@@ -547,8 +579,10 @@ Dyson \[1962\] showed that the eigenvalue dynamics of a matrix undergoing standa
 Brownian motion form a particle system with logarithmic repulsion:
 
 ```math
-d\lambda_i = dW_i + \frac{\beta}{2}\sum_{j\neq i}\frac{dt}{\lambda_i-\lambda_j} \tag{9.1}
+d\lambda_i = dW_i + \frac{\beta}{2}\sum_{j\neq i}\frac{dt}{\lambda_i-\lambda_j}
 ```
+
+(Equation 9.1)
 
 This is the **Dyson Brownian motion** — eigenvalues diffuse while repelling each other
 with strength $\beta/2$.
@@ -564,8 +598,10 @@ $(\lambda_1(t),\ldots,\lambda_r(t))$ of the Fisher information matrix satisfies:
 
 ```math
 d\lambda_i = \varepsilon\,dW_i + \frac{\beta\varepsilon^2}{2}\sum_{j\neq i}\frac{dt}{\lambda_i-\lambda_j}
-+ (\text{mean curvature drift}) \tag{9.2}
++ (\text{mean curvature drift})
 ```
+
+(Equation 9.2)
 
 *For the efficient market ($H=0$): the mean curvature drift vanishes and the eigenvalues
 perform pure $\beta$-Dyson BM.*

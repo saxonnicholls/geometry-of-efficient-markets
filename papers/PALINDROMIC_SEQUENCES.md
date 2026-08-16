@@ -4,7 +4,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper VI.8** — Accessible
+**Paper VI.8** — Accessible Markets
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 
@@ -93,8 +93,10 @@ Under a memoryless i.i.d. null with uniform cell probabilities, the expected
 frequency of palindromic subsequences of length $2k$ is:
 
 ```math
-\mathbb{E}_{0}[\#\text{palindromes of length } 2k] = (T - 2k + 1) \cdot N^{-k} \tag{1.1}
+\mathbb{E}_{0}[\#\text{palindromes of length } 2k] = (T - 2k + 1) \cdot N^{-k}
 ```
+
+(Equation 1.1)
 
 For $T = 25{,}000, N = 6, k = 4$: $\mathbb{E}_{0} \approx 19$ palindromes of
 length 8 under the null.
@@ -112,8 +114,10 @@ structural feature of the process.
 The Jacobi diffusion on $\Delta_{d-1}$ (MARKET_PROCESSES.md):
 
 ```math
-db_i = b_i(\mu_i - \bar{\mu})\,dt + \sqrt{\frac{b_i(1-b_i)}{T}}\,dW_i \tag{1.2}
+db_i = b_i(\mu_i - \bar{\mu})\,dt + \sqrt{\frac{b_i(1-b_i)}{T}}\,dW_i
 ```
+
+(Equation 1.2)
 
 has a restoring force $b_i(1-b_i)$ that pulls the process toward the
 interior of the simplex. This force generates **time-reversibility**: a
@@ -127,16 +131,20 @@ partition with $N$ cells, the expected frequency of palindromic subsequences
 of length $2k$ exceeds the memoryless null by a factor:*
 
 ```math
-\frac{\mathbb{E}[\#\text{palindromes}_{2k}]}{\mathbb{E}_{0}[\#\text{palindromes}_{2k}]} = \prod_{j=1}^{k-1} \frac{P_{s_j, s_{j+1}} P_{s_{j+1}, s_j}}{1/N^2} \tag{1.3}
+\frac{\mathbb{E}[\#\text{palindromes}_{2k}]}{\mathbb{E}_{0}[\#\text{palindromes}_{2k}]} = \prod_{j=1}^{k-1} \frac{P_{s_j, s_{j+1}} P_{s_{j+1}, s_j}}{1/N^2}
 ```
+
+(Equation 1.3)
 
 *Under detailed balance, this product equals $e^{2k \cdot I(\sigma_1; \sigma_2)}$
 where $I$ is the mutual information between consecutive cells. For a
 mean-reverting process with spectral gap $\lambda_1$:*
 
 ```math
-\frac{\mathbb{E}[\#\text{palindromes}_{2k}]}{\mathbb{E}_{0}[\#\text{palindromes}_{2k}]} \sim e^{\lambda_1 k} \tag{1.4}
+\frac{\mathbb{E}[\#\text{palindromes}_{2k}]}{\mathbb{E}_{0}[\#\text{palindromes}_{2k}]} \sim e^{\lambda_1 k}
 ```
+
+(Equation 1.4)
 
 *The palindromic excess grows exponentially with length, with rate equal
 to the Jacobi spectral gap — the mean-reversion rate.*
@@ -282,8 +290,10 @@ density $\rho_{\rm pal}$ (fraction of positions that are palindrome centres
 of length $\geq 2$) has entropy rate:*
 
 ```math
-h_{\rm eff} = h_{\rm max} \cdot (1 - \rho_{\rm pal}/2) \tag{3.1}
+h_{\rm eff} = h_{\rm max} \cdot (1 - \rho_{\rm pal}/2)
 ```
+
+(Equation 3.1)
 
 *where $h_{\rm max} = \log N$ is the maximum entropy rate for an alphabet
 of size $N$.*
@@ -314,8 +324,10 @@ length $T$ containing $m$ non-overlapping palindromic subsequences of total
 length $L \leq T$, the optimal encoding length is:*
 
 ```math
-|\text{code}(\sigma)| = (T - L) \cdot h_{\rm max} + (L/2) \cdot h_{\rm max} + m \cdot \log T = T \cdot h_{\rm max} \cdot (1 - L/(2T)) + O(m \log T) \tag{3.2}
+|\text{code}(\sigma)| = (T - L) \cdot h_{\rm max} + (L/2) \cdot h_{\rm max} + m \cdot \log T = T \cdot h_{\rm max} \cdot (1 - L/(2T)) + O(m \log T)
 ```
+
+(Equation 3.2)
 
 *The palindromic content $L/(2T)$ reduces the encoding length
 proportionally. The $m \log T$ term is the overhead for specifying the
@@ -339,8 +351,10 @@ density $\rho_{\rm pal}$, the effective channel capacity usable for
 prediction is:*
 
 ```math
-C_{\rm eff}^{\rm pred} = h_{\rm Kelly} + \rho_{\rm pal} \cdot h_{\rm Kelly} / 2 = h_{\rm Kelly} \cdot (1 + \rho_{\rm pal}/2) \tag{3.3}
+C_{\rm eff}^{\rm pred} = h_{\rm Kelly} + \rho_{\rm pal} \cdot h_{\rm Kelly} / 2 = h_{\rm Kelly} \cdot (1 + \rho_{\rm pal}/2)
 ```
+
+(Equation 3.3)
 
 *The palindromic structure provides a **50% capacity bonus** to any trader
 who can detect and exploit it. This is the "free information" that
@@ -381,8 +395,10 @@ palindromic density $\rho_{\rm pal}$, the PAL-PRED algorithm predicts
 $\sigma_{t+1}$ correctly with probability:*
 
 ```math
-P(\hat{\sigma}_{t+1} = \sigma_{t+1}) = \rho_{\rm pal} \cdot (1 - \epsilon) + (1 - \rho_{\rm pal}) / N \tag{4.1}
+P(\hat{\sigma}_{t+1} = \sigma_{t+1}) = \rho_{\rm pal} \cdot (1 - \epsilon) + (1 - \rho_{\rm pal}) / N
 ```
+
+(Equation 4.1)
 
 *where $\epsilon$ is the detection error rate and $N$ is the alphabet
 size. For $\rho_{\rm pal} = 0.5$ and $\epsilon = 0.1$: prediction accuracy
@@ -404,8 +420,10 @@ If σ̂_{t+1} = σ (a specific Voronoi cell):
 a PAL-PRED trader exceeds that of a random trader by:*
 
 ```math
-\mathbb{E}[\Delta \log W] = \rho_{\rm pal} \cdot h_{\rm Kelly} / 2 - \text{transaction costs} \tag{4.2}
+\mathbb{E}[\Delta \log W] = \rho_{\rm pal} \cdot h_{\rm Kelly} / 2 - \text{transaction costs}
 ```
+
+(Equation 4.2)
 
 *per period. For US equities with $\rho_{\rm pal} \approx 0.3$ and
 $h_{\rm Kelly} \approx 0.02/\text{day}$: excess return of
@@ -448,8 +466,10 @@ A **multi-dimensional palindrome** is a sub-tensor that is invariant
 under reflection in each dimension simultaneously:
 
 ```math
-\sigma_{t_1, \ldots, t_r} = \sigma_{T_1 - t_1, \ldots, T_r - t_r} \tag{5.1}
+\sigma_{t_1, \ldots, t_r} = \sigma_{T_1 - t_1, \ldots, T_r - t_r}
 ```
+
+(Equation 5.1)
 
 For all $t_1, \ldots, t_r$ in some box. These are the objects Saxon Nicholls
 has constructed as part of his personal research.
@@ -461,8 +481,10 @@ palindromic tensor of side $L$ over alphabet sizes $N_1, \ldots, N_k$ has
 entropy:*
 
 ```math
-H_k = (L^k / 2^k) \cdot \sum_i \log N_i \tag{5.2}
+H_k = (L^k / 2^k) \cdot \sum_i \log N_i
 ```
+
+(Equation 5.2)
 
 *A non-palindromic tensor of the same shape has entropy $L^k \sum_i \log N_i$. The palindromic structure reduces entropy by a factor of $2^k$.*
 
@@ -498,8 +520,10 @@ QUASI-palindromic. A subsequence $(\sigma_{t-k+1}, \ldots, \sigma_{t+k})$
 is a **quasi-palindrome of tolerance $\epsilon$** if:
 
 ```math
-d_{\rm Hamming}(\sigma_{t-j}, \sigma_{t+j}) \leq \epsilon \quad \text{for at least a fraction } 1 - \epsilon \text{ of } j \tag{6.1}
+d_{\rm Hamming}(\sigma_{t-j}, \sigma_{t+j}) \leq \epsilon \quad \text{for at least a fraction } 1 - \epsilon \text{ of } j
 ```
+
+(Equation 6.1)
 
 Quasi-palindromes are much more common than exact palindromes and carry
 most of the structural information.
@@ -688,8 +712,10 @@ Over an alphabet $A$ of size $N$, how many palindromes of length $n$ are
 there? A palindrome of length $n$ is determined by its first $\lceil n/2 \rceil$ characters (the second half is the mirror of the first). So:
 
 ```math
-P_n := \#\{\text{palindromes of length } n \text{ over } A\} = N^{\lceil n/2 \rceil} \tag{10.1}
+P_n := \#\{\text{palindromes of length } n \text{ over } A\} = N^{\lceil n/2 \rceil}
 ```
+
+(Equation 10.1)
 
 Explicitly:
 - $P_0 = 1$ (the empty palindrome)
@@ -705,21 +731,27 @@ Explicitly:
 The ordinary generating function for palindromes by length:
 
 ```math
-P(x) = \sum_{n \geq 0} P_n\, x^n = 1 + Nx + Nx^2 + N^2 x^3 + N^2 x^4 + \cdots \tag{10.2}
+P(x) = \sum_{n \geq 0} P_n\, x^n = 1 + Nx + Nx^2 + N^2 x^3 + N^2 x^4 + \cdots
 ```
+
+(Equation 10.2)
 
 Splitting by parity:
 
 ```math
-P(x) = \sum_{k \geq 0} N^k x^{2k} + \sum_{k \geq 0} N^{k+1} x^{2k+1} = \frac{1}{1 - Nx^2} + \frac{Nx}{1 - Nx^2} = \frac{1 + Nx}{1 - Nx^2} \tag{10.3}
+P(x) = \sum_{k \geq 0} N^k x^{2k} + \sum_{k \geq 0} N^{k+1} x^{2k+1} = \frac{1}{1 - Nx^2} + \frac{Nx}{1 - Nx^2} = \frac{1 + Nx}{1 - Nx^2}
 ```
+
+(Equation 10.3)
 
 **Theorem 10.1** (Palindrome generating function). *The ordinary generating
 function for palindromes over an alphabet of size $N$ is:*
 
 ```math
-P(x) = \frac{1 + Nx}{1 - Nx^2} \tag{10.4}
+P(x) = \frac{1 + Nx}{1 - Nx^2}
 ```
+
+(Equation 10.4)
 
 *The singularity of $P(x)$ is at $x_c = 1/\sqrt{N}$, giving the
 exponential growth rate of palindromes as $\sqrt{N}$ per character —
@@ -744,8 +776,10 @@ with exactly $k$ distinct palindromic factors. The bivariate generating
 function:
 
 ```math
-A(x, y) = \sum_{n, k \geq 0} a(n, k)\, x^n y^k \tag{10.5}
+A(x, y) = \sum_{n, k \geq 0} a(n, k)\, x^n y^k
 ```
+
+(Equation 10.5)
 
 **Droubay-Justin-Pirillo bound:** $k \leq n + 1$ for any word of length
 $n$. Rich words achieve $k = n + 1$.
@@ -754,8 +788,10 @@ $n$. Rich words achieve $k = n + 1$.
 for rich words (words achieving the maximum palindromic factor count) is:*
 
 ```math
-R(x) = \sum_{n \geq 0} R_n\, x^n \tag{10.6}
+R(x) = \sum_{n \geq 0} R_n\, x^n
 ```
+
+(Equation 10.6)
 
 *where $R_n$ is the number of rich words of length $n$. For binary
 alphabet ($N = 2$), $R_n$ grows polynomially in $n$ (Sturmian sequences
@@ -780,14 +816,18 @@ window is a genuine palindrome of length $2k$. Let $H_{\rm rand}$ = null
 hypothesis of a random sequence. Bayes' theorem:
 
 ```math
-P(H_{\rm pal} | \text{data}) = \frac{P(\text{data} | H_{\rm pal}) \cdot P(H_{\rm pal})}{P(\text{data} | H_{\rm pal}) P(H_{\rm pal}) + P(\text{data} | H_{\rm rand}) P(H_{\rm rand})} \tag{10.7}
+P(H_{\rm pal} | \text{data}) = \frac{P(\text{data} | H_{\rm pal}) \cdot P(H_{\rm pal})}{P(\text{data} | H_{\rm pal}) P(H_{\rm pal}) + P(\text{data} | H_{\rm rand}) P(H_{\rm rand})}
 ```
+
+(Equation 10.7)
 
 The likelihood ratio:
 
 ```math
-\Lambda = \frac{P(\text{data} | H_{\rm pal})}{P(\text{data} | H_{\rm rand})} = \frac{1}{N^{-k}} = N^k \tag{10.8}
+\Lambda = \frac{P(\text{data} | H_{\rm pal})}{P(\text{data} | H_{\rm rand})} = \frac{1}{N^{-k}} = N^k
 ```
+
+(Equation 10.8)
 
 (Under the palindromic hypothesis, the observed data is consistent with
 probability 1. Under the random hypothesis, the probability of observing
@@ -798,22 +838,28 @@ of the underlying process. For the Jacobi process with spectral gap
 $\lambda_1$ (from Theorem 1.1):
 
 ```math
-P(H_{\rm pal}) = \rho_{\rm pal}(k) \approx e^{\lambda_1 k} / N^k \tag{10.9}
+P(H_{\rm pal}) = \rho_{\rm pal}(k) \approx e^{\lambda_1 k} / N^k
 ```
+
+(Equation 10.9)
 
 **The posterior:**
 
 ```math
-P(H_{\rm pal} | \text{data}) = \frac{N^k \cdot e^{\lambda_1 k} / N^k}{N^k \cdot e^{\lambda_1 k} / N^k + 1 \cdot (1 - e^{\lambda_1 k}/N^k)} \approx \frac{e^{\lambda_1 k}}{e^{\lambda_1 k} + 1 - e^{\lambda_1 k}/N^k} \tag{10.10}
+P(H_{\rm pal} | \text{data}) = \frac{N^k \cdot e^{\lambda_1 k} / N^k}{N^k \cdot e^{\lambda_1 k} / N^k + 1 \cdot (1 - e^{\lambda_1 k}/N^k)} \approx \frac{e^{\lambda_1 k}}{e^{\lambda_1 k} + 1 - e^{\lambda_1 k}/N^k}
 ```
+
+(Equation 10.10)
 
 **Theorem 10.3** (Palindrome identification probability). *Given an
 observed palindromic-looking subsequence of length $2k$, the probability
 that it is a genuine palindrome (rather than a chance occurrence) is:*
 
 ```math
-P(H_{\rm pal} | \text{data}) \approx \frac{e^{\lambda_1 k}}{e^{\lambda_1 k} + 1} = \frac{1}{1 + e^{-\lambda_1 k}} \tag{10.11}
+P(H_{\rm pal} | \text{data}) \approx \frac{e^{\lambda_1 k}}{e^{\lambda_1 k} + 1} = \frac{1}{1 + e^{-\lambda_1 k}}
 ```
+
+(Equation 10.11)
 
 *— a logistic function of $\lambda_1 k$. For US equities with
 $\lambda_1 \approx 0.02$/day:*
@@ -927,8 +973,10 @@ the Voronoi filtration, intersected with the time-reversal symmetric
 events:*
 
 ```math
-\mathcal{F}^{\rm pal}_{t} = (\mathcal{F}^{\rm LZ}_{t} \vee \mathcal{F}^{\rm Vor}_{t})^{\rm time-reversal\,invariant} \tag{11.1}
+\mathcal{F}^{\rm pal}_{t} = (\mathcal{F}^{\rm LZ}_{t} \vee \mathcal{F}^{\rm Vor}_{t})^{\rm time-reversal\,invariant}
 ```
+
+(Equation 11.1)
 
 This completes the filtration dictionary (FILTRATIONS.md Section 12.11):
 the eertree is the FIFTH canonical filtration, capturing time-reversal
@@ -1147,8 +1195,10 @@ $H(f) = -\int f \log f$. Let $\hat{f} = \mathrm{proj}_{C}(f)$ be the
 projection of $f$ onto a convex subspace $C$. Then:*
 
 ```math
-H(\hat{f}) \leq H(f) \tag{13.1}
+H(\hat{f}) \leq H(f)
 ```
+
+(Equation 13.1)
 
 *with equality if and only if $f \in C$ (already palindromic).*
 
@@ -1174,8 +1224,10 @@ a proper convex subspace $C \subsetneq \Delta_{d-1}$ (i.e., we condition
 on $f \in C$), then the constrained distribution has entropy:*
 
 ```math
-H(f | f \in C) = H(f) - I(f ; \mathbf{1}_{f \in C}) \leq H(f) \tag{13.2}
+H(f | f \in C) = H(f) - I(f ; \mathbf{1}_{f \in C}) \leq H(f)
 ```
+
+(Equation 13.2)
 
 *where $I$ is the mutual information. Equality holds iff the support of
 $f$ is already contained in $C$.*
@@ -1198,8 +1250,10 @@ Markov chain on $\Delta_{d-1}$ has entropy rate $h \ll h_{\max}$, then its
 support is asymptotically contained in the palindromic subspace:*
 
 ```math
-\mathrm{supp}(\pi_\infty) \subseteq M^{\rm pal}_{d-1}, \qquad \text{codim}(M^{\rm pal}_{d-1}) \approx 1 - h/h_{\max} \tag{13.3}
+\mathrm{supp}(\pi_\infty) \subseteq M^{\rm pal}_{d-1}, \qquad \text{codim}(M^{\rm pal}_{d-1}) \approx 1 - h/h_{\max}
 ```
+
+(Equation 13.3)
 
 *A low-entropy process concentrates on the palindromic (time-reversible)
 locus. A high-entropy process spreads over the full non-palindromic
@@ -1283,8 +1337,10 @@ The Sturmian sequence with slope $\alpha \in (0, 1) \setminus \mathbb{Q}$ is
 the binary sequence:
 
 ```math
-\sigma_n(\alpha) = \lfloor (n+1)\alpha \rfloor - \lfloor n\alpha \rfloor \in \{0, 1\} \tag{14.1}
+\sigma_n(\alpha) = \lfloor (n+1)\alpha \rfloor - \lfloor n\alpha \rfloor \in \{0, 1\}
 ```
+
+(Equation 14.1)
 
 It encodes the fractional parts $\{n\alpha \mod 1\}$. The Fibonacci word is
 the special case $\alpha = \phi - 1 = (\sqrt{5} - 1)/2$, where $\phi$ is the
@@ -1303,8 +1359,10 @@ numbers) give more "flexible" structures.
 over a finite alphabet, define the palindrome-counting Dirichlet series:*
 
 ```math
-P_\sigma(s) = \sum_{n \geq 1} \frac{p_\sigma(n)}{n^s} \tag{14.2}
+P_\sigma(s) = \sum_{n \geq 1} \frac{p_\sigma(n)}{n^s}
 ```
+
+(Equation 14.2)
 
 *where $p_\sigma(n)$ is the number of distinct palindromic factors of
 length $n$ in $\sigma$. For aperiodic sequences, $P_\sigma(s)$ is
@@ -1315,8 +1373,10 @@ well-defined for $\text{Re}(s)$ large enough for the series to converge.*
 maximum palindromic richness, Droubay-Justin-Pirillo). Therefore:*
 
 ```math
-P_\sigma^{\rm Sturmian}(s) = \sum_{n \geq 1} \frac{n+1}{n^s} = \zeta(s-1) + \zeta(s) \tag{14.3}
+P_\sigma^{\rm Sturmian}(s) = \sum_{n \geq 1} \frac{n+1}{n^s} = \zeta(s-1) + \zeta(s)
 ```
+
+(Equation 14.3)
 
 *— a DIRECT EXPRESSION in terms of the Riemann zeta function.*
 
@@ -1349,8 +1409,10 @@ count is $p_\sigma(n) = (N-1)n + 1$ (with $N$ alphabet size). The palindrome
 zeta:
 
 ```math
-P_\sigma^{\rm episturmian}(s) = (N-1) \zeta(s-1) + \zeta(s) \tag{14.4}
+P_\sigma^{\rm episturmian}(s) = (N-1) \zeta(s-1) + \zeta(s)
 ```
+
+(Equation 14.4)
 
 For Arnoux-Rauzy sequences (Class P3) with factor complexity $p_\sigma(n) = (N-1)n + 1$ but different palindromic structure: similar form.
 
@@ -1364,8 +1426,10 @@ palindrome count growing as $p_\sigma(n) \sim C_\beta \cdot n + O(\beta^n)$
 for some constant $C_\beta$. The palindrome zeta:*
 
 ```math
-P_\sigma^{\rm Pisot}(s) \sim C_\beta \zeta(s-1) + \text{(lower order)} \tag{14.5}
+P_\sigma^{\rm Pisot}(s) \sim C_\beta \zeta(s-1) + \text{(lower order)}
 ```
+
+(Equation 14.5)
 
 *The zeros of $P_\sigma^{\rm Pisot}$ in the critical strip are controlled
 by both $\zeta$ and $\beta$.*
@@ -1377,8 +1441,10 @@ conjecturally that the pair correlation of non-trivial Riemann zeta zeros
 follows the Gaussian Unitary Ensemble (GUE) statistics:
 
 ```math
-R_2(x) = 1 - \left(\frac{\sin \pi x}{\pi x}\right)^2 \tag{14.6}
+R_2(x) = 1 - \left(\frac{\sin \pi x}{\pi x}\right)^2
 ```
+
+(Equation 14.6)
 
 In our framework (RANDOM_MATRIX.md), GUE = Dyson class $\beta = 2$. From
 Theorem 12.2: Dyson $\beta = 2$ markets correspond to palindromic classes
@@ -1405,8 +1471,10 @@ For a subshift $X$ (closed shift-invariant subset of the symbolic space)
 generated by a substitution, the **dynamical zeta function** is:
 
 ```math
-\zeta_X(s) = \exp\left(\sum_{n \geq 1} \frac{|\text{Fix}(T^n)|}{n} s^n\right) \tag{14.7}
+\zeta_X(s) = \exp\left(\sum_{n \geq 1} \frac{|\text{Fix}(T^n)|}{n} s^n\right)
 ```
+
+(Equation 14.7)
 
 where $T$ is the shift and $|\text{Fix}(T^n)|$ counts periodic orbits of
 period $n$.
@@ -1438,8 +1506,10 @@ palindrome zeta $P_\sigma(s)$ in the critical strip lie on a specific
 critical line determined by the market's spectral gap:*
 
 ```math
-\text{Re}(s_{\rm zero}) = 1 - \lambda_1 / h_{\rm max} \tag{14.8}
+\text{Re}(s_{\rm zero}) = 1 - \lambda_1 / h_{\rm max}
 ```
+
+(Equation 14.8)
 
 *For a market with $\lambda_1 / h_{\rm max} = 1/2$ (the "critical" efficiency
 ratio), this gives $\text{Re}(s) = 1/2$ — the classical Riemann line.*
@@ -1543,8 +1613,10 @@ spectrum.
 $w$ of length $n$ over alphabet $A$:*
 
 ```math
-K(w) \leq \frac{n}{2} \log|A| + O(\log n) \tag{15.1}
+K(w) \leq \frac{n}{2} \log|A| + O(\log n)
 ```
+
+(Equation 15.1)
 
 *where $K(\cdot)$ is Kolmogorov complexity (shortest program that outputs
 $w$). The palindromic structure provides a SHORT DESCRIPTION: the first
@@ -1569,8 +1641,10 @@ factor of some actual palindrome (rich substring).
 entropy of the palindromic subshift is:*
 
 ```math
-h_{\rm top}(X_{\rm pal}) = \frac{1}{2} \log|A| \tag{15.2}
+h_{\rm top}(X_{\rm pal}) = \frac{1}{2} \log|A|
 ```
+
+(Equation 15.2)
 
 *— exactly HALF the full-shift entropy $\log|A|$.*
 
@@ -1587,8 +1661,10 @@ halving.
 The Rényi entropy of order $q$ generalises Shannon:
 
 ```math
-H_q(p) = \frac{1}{1-q} \log \sum_i p_i^q \tag{15.3}
+H_q(p) = \frac{1}{1-q} \log \sum_i p_i^q
 ```
+
+(Equation 15.3)
 
 For $q = 1$: Shannon. For $q = 2$: collision entropy. For $q = \infty$:
 min-entropy.
@@ -1598,8 +1674,10 @@ distribution over length-$2k$ sequences (uniformly weighted over the
 $|A|^k$ distinct palindromes):*
 
 ```math
-H_q^{\rm palindromic} = \frac{1}{2} H_q^{\rm full} \quad \text{for all } q \geq 0 \tag{15.4}
+H_q^{\rm palindromic} = \frac{1}{2} H_q^{\rm full} \quad \text{for all } q \geq 0
 ```
+
+(Equation 15.4)
 
 *The halving holds at ALL Rényi orders — including the extreme cases
 $q = 0$ (Hartley entropy) and $q \to \infty$ (min-entropy).*
@@ -1630,8 +1708,10 @@ algorithmically random binary digits. For a palindromic market:
 palindromic with palindromic density $\rho_{\rm pal}$, then:*
 
 ```math
-h_{\rm Kelly}^{\rm palindromic} = h_{\rm Kelly} \cdot (1 - \rho_{\rm pal}/2) \tag{15.5}
+h_{\rm Kelly}^{\rm palindromic} = h_{\rm Kelly} \cdot (1 - \rho_{\rm pal}/2)
 ```
+
+(Equation 15.5)
 
 *and the Kelly rate's digits are algorithmically random if and only if
 the palindromic structure is fully realised — i.e., the market is in
@@ -1652,8 +1732,10 @@ entropy production rate of a non-palindromic market equals the RMS
 palindromic deficit per unit time:*
 
 ```math
-\dot{S} = \frac{\overline{\delta^2}}{\tau} \tag{15.6}
+\dot{S} = \frac{\overline{\delta^2}}{\tau}
 ```
+
+(Equation 15.6)
 
 *where $\overline{\delta^2}$ is the mean-squared palindromic deficit
 per cycle and $\tau$ is the cycle period.*

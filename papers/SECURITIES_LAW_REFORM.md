@@ -3,7 +3,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper VII.3** — *The Geometry of Efficient Markets*
+**Paper VII.3** — Political Economy
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 
@@ -58,8 +58,10 @@ market converges to efficiency (the minimal surface condition $H = 0$) via mean
 curvature flow driven by arbitrage. The rate of this convergence is
 
 ```math
-R_{\rm conv} = \min(\lambda_1, C) \tag{1.1}
+R_{\rm conv} = \min(\lambda_1, C)
 ```
+
+(Equation 1.1)
 
 where $\lambda_1$ is the spectral gap of the Jacobi operator on $M^r$ (the
 geometric ceiling — how fast the manifold can deform) and $C$ is the channel
@@ -76,8 +78,10 @@ resilience provides a floor on convergence speed.
 The regulator's objective function is therefore:
 
 ```math
-\max_{(\text{rules})} R_{\rm conv} = \min(\lambda_1, C) \tag{1.2}
+\max_{(\text{rules})} R_{\rm conv} = \min(\lambda_1, C)
 ```
+
+(Equation 1.2)
 
 subject to two constraints:
 
@@ -150,8 +154,10 @@ signal $X \in \mathcal{F}^{\rm oracle}_{t} \setminus \mathcal{F}^{\rm public}_{t
 who trades optimally contributes
 
 ```math
-\Delta R_{\rm conv} = \frac{I(X;\, Y_{\rm trade})}{T} \tag{2.1}
+\Delta R_{\rm conv} = \frac{I(X;\, Y_{\rm trade})}{T}
 ```
+
+(Equation 2.1)
 
 additional bits per period to the market's information channel. The insider's
 trade moves the price toward the true value — it reduces the mean curvature
@@ -246,8 +252,10 @@ information remains non-zero for the duration of the delay. The accumulated
 cost is
 
 ```math
-\Delta\mathcal{W} \approx |H|^2 \cdot \Delta t \tag{3.1}
+\Delta\mathcal{W} \approx |H|^2 \cdot \Delta t
 ```
+
+(Equation 3.1)
 
 where $\Delta t$ is the delay in appropriate units. For a major earnings
 surprise with $|H|^2 \approx 0.01$ per hour (a typical curvature magnitude
@@ -269,8 +277,10 @@ marginal cost of rapid electronic disclosure is negligible for any company
 with a compliance department. The efficiency gain is:
 
 ```math
-\Delta R_{\rm conv} = |H|^2 \cdot (\Delta t_{\rm old} - \Delta t_{\rm new}) \tag{3.2}
+\Delta R_{\rm conv} = |H|^2 \cdot (\Delta t_{\rm old} - \Delta t_{\rm new})
 ```
+
+(Equation 3.2)
 
 For the earnings surprise example: replacing 96 hours with 60 seconds
 recovers $\Delta\mathcal{W} \approx 0.96$ units of Willmore energy per event.
@@ -305,16 +315,20 @@ curvature), but only short-selling can correct overpricing (positive
 curvature). Mean curvature flow requires both directions:
 
 ```math
-\frac{\partial M^r}{\partial t} = -H\vec{n} \tag{4.1}
+\frac{\partial M^r}{\partial t} = -H\vec{n}
 ```
+
+(Equation 4.1)
 
 When $H > 0$ (overpriced), the flow pushes the manifold *inward* — this is
 short-selling. When $H < 0$ (underpriced), the flow pushes the manifold
 *outward* — this is buying. Banning short-selling makes the flow one-directional:
 
 ```math
-\frac{\partial M^r}{\partial t} = -\min(H, 0)\,\vec{n} \tag{4.2}
+\frac{\partial M^r}{\partial t} = -\min(H, 0)\,\vec{n}
 ```
+
+(Equation 4.2)
 
 This is half a PDE. It cannot converge to $H = 0$. Bubbles persist.
 
@@ -385,8 +399,10 @@ the curvature change to the spectral gap:
 The threshold should therefore be dynamic:
 
 ```math
-\Delta p_{\max} \propto \lambda_1 \cdot \sigma_{\rm daily} \tag{5.1}
+\Delta p_{\max} \propto \lambda_1 \cdot \sigma_{\rm daily}
 ```
+
+(Equation 5.1)
 
 When $\lambda_1$ is large (normal times, fast mean-reversion, deep liquidity):
 widen the breakers. The market can absorb large moves. When $\lambda_1$ is
@@ -420,8 +436,10 @@ The exchange estimates $\lambda_1$ daily from rolling return autocorrelation
 breaker threshold is:
 
 ```math
-\Delta p_{\rm trigger} = C_0 \cdot \lambda_1 \cdot \sigma_{\rm 20d} \tag{5.2}
+\Delta p_{\rm trigger} = C_0 \cdot \lambda_1 \cdot \sigma_{\rm 20d}
 ```
+
+(Equation 5.2)
 
 where $C_0$ is a calibration constant (set to avoid triggering more than
 once per year on average in backtests), $\lambda_1$ is the estimated spectral
@@ -612,8 +630,10 @@ processing the false signal, and once for the spurious curvature that MCF
 must subsequently undo. The total damage per unit of misinformation is:
 
 ```math
-\Delta R_{\rm conv} = -\frac{2 \cdot I(Z;\, Y|X)}{T} \tag{9.1}
+\Delta R_{\rm conv} = -\frac{2 \cdot I(Z;\, Y|X)}{T}
 ```
+
+(Equation 9.1)
 
 Compare this to insider trading on true information, which *helps* at rate
 $+I(X; Y_{\rm trade})/T$ (Theorem N3). The regulatory response should be

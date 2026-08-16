@@ -4,7 +4,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper III.2** — *The Geometry of Efficient Markets*
+**Paper III.2** — Topology & Computation
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 
@@ -66,8 +66,10 @@ surfaces; Chern-Simons; market topology; writhe; unknotting number; satellite kn
 The log-optimal portfolio path is:
 
 ```math
-\Gamma: [0,T] \to S^{d-1}_{+}, \qquad t \mapsto \phi(b^{\ast}(t)) = \sqrt{b^{\ast}(t)} \tag{1.1}
+\Gamma: [0,T] \to S^{d-1}_{+}, \qquad t \mapsto \phi(b^{\ast}(t)) = \sqrt{b^{\ast}(t)}
 ```
+
+(Equation 1.1)
 
 For $d = 3$ (three assets): $\Gamma$ is a curve in $S^2_+$ (a positive octant of the
 2-sphere). Curves on the 2-sphere cannot be knotted — the knot group of $S^2$ is
@@ -95,8 +97,10 @@ The **knotted Plateau problem** asks: given a knot $K \subset S^3$, find the min
 surface $\Sigma^{\ast}$ spanning $K$:
 
 ```math
-\Sigma^{\ast} = \operatorname{argmin}_{\partial\Sigma = K} \mathrm{Area}_{g^{\mathrm{FR}}}(\Sigma) \tag{1.2}
+\Sigma^{\ast} = \operatorname{argmin}_{\partial\Sigma = K} \mathrm{Area}_{g^{\mathrm{FR}}}(\Sigma)
 ```
+
+(Equation 1.2)
 
 The topology of $\Sigma^{\ast}$ is constrained by the knot type of $K$:
 
@@ -104,8 +108,10 @@ The topology of $\Sigma^{\ast}$ is constrained by the knot type of $K$:
 $g(\Sigma^{\ast})$ of any spanning surface for a knot $K$ is the Seifert genus $g(K)$:*
 
 ```math
-g(\Sigma^{\ast}) = g(K) = \min_{\partial\Sigma = K} \text{genus}(\Sigma) \tag{1.3}
+g(\Sigma^{\ast}) = g(K) = \min_{\partial\Sigma = K} \text{genus}(\Sigma)
 ```
+
+(Equation 1.3)
 
 *For the unknot: $g = 0$ (spanning surface is a disk — CAPM, great sphere).*
 *For the trefoil: $g = 1$ (spanning surface is a torus — Clifford torus universality).*
@@ -196,8 +202,10 @@ of the Lawson surface $\tau_{m,n}$.**
 Witten \[1989\] established the profound connection:
 
 ```math
-J_K(q) = Z_{\rm CS}[S^3, K] \tag{3.1}
+J_K(q) = Z_{\rm CS}[S^3, K]
 ```
+
+(Equation 3.1)
 
 The **Jones polynomial** $J_K(q)$ — a knot invariant that distinguishes most knots —
 equals the Chern-Simons partition function on $S^3$ with the knot $K$ inserted as a
@@ -206,15 +214,19 @@ Wilson loop. The parameter $q = e^{2\pi i/(k+2)}$ encodes the Chern-Simons level
 We established in FIBER_BUNDLES (equation 7.4) that the portfolio action is:
 
 ```math
-\mathcal{S}[b, A] = \int_0^T L_T(b)\,dt + k\int_M \mathrm{CS}(A) \tag{3.2}
+\mathcal{S}[b, A] = \int_0^T L_T(b)\,dt + k\int_M \mathrm{CS}(A)
 ```
+
+(Equation 3.2)
 
 **Combining:** The path integral of the portfolio action with a fixed market path
 $\Gamma$ inserted as a "Wilson loop" gives:
 
 ```math
-\int \mathcal{D}[b]\,e^{\mathcal{S}[b,A]}\,W(\Gamma) = J_\Gamma(e^{2\pi i/(k+2)}) \tag{3.3}
+\int \mathcal{D}[b]\,e^{\mathcal{S}[b,A]}\,W(\Gamma) = J_\Gamma(e^{2\pi i/(k+2)})
 ```
+
+(Equation 3.3)
 
 where $W(\Gamma) = \mathrm{tr}(\mathcal{P}\exp\oint_\Gamma A)$ is the holonomy of the
 connection around $\Gamma$ (the Berry phase from FIBER_BUNDLES Section 3.2).
@@ -225,8 +237,10 @@ summing over all portfolio trajectories consistent with the market structure, we
 by the portfolio action:*
 
 ```math
-J_\Gamma(q) = \int_{\{b: \partial b = \Gamma\}} \mathcal{D}[b]\,e^{\mathcal{S}[b,A]} \tag{3.4}
+J_\Gamma(q) = \int_{\{b: \partial b = \Gamma\}} \mathcal{D}[b]\,e^{\mathcal{S}[b,A]}
 ```
+
+(Equation 3.4)
 
 *where the integration is over all portfolio paths whose boundary is the market path
 $\Gamma$, and $q = e^{2\pi i/(k+2)}$ encodes the Chern-Simons level (topological complexity).*
@@ -244,8 +258,10 @@ the CAPM has a unique market structure (the great sphere) and no topological com
 
 **For the trefoil (Clifford torus market):**
 ```math
-J_{3_1}(q) = -q^{-4} + q^{-3} + q^{-1} \tag{3.5}
+J_{3_1}(q) = -q^{-4} + q^{-3} + q^{-1}
 ```
+
+(Equation 3.5)
 
 This polynomial carries topological information:
 - It has three terms (corresponding to the three crossings of the trefoil)
@@ -254,16 +270,20 @@ This polynomial carries topological information:
 
 **For the torus knot $T(m,n)$ (Lawson surface market):**
 ```math
-J_{T(m,n)}(q) = q^{(m-1)(n-1)/2}\cdot\frac{1 - q^{m+1} - q^{n+1} + q^{m+n}}{1 - q^2} \tag{3.6}
+J_{T(m,n)}(q) = q^{(m-1)(n-1)/2}\cdot\frac{1 - q^{m+1} - q^{n+1} + q^{m+n}}{1 - q^2}
 ```
+
+(Equation 3.6)
 
 The leading power $(m-1)(n-1)/2 = g(K)$ is the Seifert genus — consistent with our
 identification of the Lawson surface genus with the market complexity.
 
 **For the figure-eight knot (hyperbolic 2-factor market):**
 ```math
-J_{4_1}(q) = q^2 - q + 1 - q^{-1} + q^{-2} \tag{3.7}
+J_{4_1}(q) = q^2 - q + 1 - q^{-1} + q^{-2}
 ```
+
+(Equation 3.7)
 
 This is palindromic (reads the same forwards and backwards) — reflecting the
 amphicheiral symmetry (long-short equivalence) of the figure-eight market.
@@ -273,8 +293,10 @@ amphicheiral symmetry (long-short equivalence) of the figure-eight market.
 The Jones polynomial evaluated at $q = -1$ gives the **determinant** of the knot:
 
 ```math
-\det(K) = |J_K(-1)| \tag{3.8}
+\det(K) = |J_K(-1)|
 ```
+
+(Equation 3.8)
 
 | Knot | $\det(K)$ | Market interpretation |
 |:-----|:---------:|:---------------------|
@@ -299,16 +321,20 @@ For a knot $K$ with Seifert surface $\Sigma$, the **Seifert matrix** $V$ encodes
 linking numbers of cycles on $\Sigma$ with their push-offs in the normal direction:
 
 ```math
-V_{ij} = \mathrm{lk}(\alpha_i, \alpha_j^+) \tag{4.1}
+V_{ij} = \mathrm{lk}(\alpha_i, \alpha_j^+)
 ```
+
+(Equation 4.1)
 
 where $\alpha_1,\ldots,\alpha_{2g}$ is a basis for $H_1(\Sigma; \mathbb{Z})$ and
 $\alpha_j^+$ is the push-off of $\alpha_j$ in the positive normal direction.
 
 **The Alexander polynomial:**
 ```math
-\Delta_K(t) = \det(V - tV^T) \tag{4.2}
+\Delta_K(t) = \det(V - tV^T)
 ```
+
+(Equation 4.2)
 
 is a polynomial knot invariant, symmetric under $t \mapsto t^{-1}$ and normalised so
 $\Delta_K(1) = \pm 1$.
@@ -320,8 +346,10 @@ $V$ of the market knot $\Gamma$ equals the monodromy matrix of the normal bundle
 connection $\nabla^N$ around the market cycle $\Gamma$:*
 
 ```math
-V = \mathrm{Hol}_\Gamma(\nabla^N) \in \mathrm{GL}(d-1-r; \mathbb{Z}) \tag{4.3}
+V = \mathrm{Hol}_\Gamma(\nabla^N) \in \mathrm{GL}(d-1-r; \mathbb{Z})
 ```
+
+(Equation 4.3)
 
 *where the holonomy is computed in the $\mathbb{Z}$-module structure on
 $H_1(\Sigma;\mathbb{Z})$ (the integer first homology of the Seifert surface).*
@@ -418,8 +446,10 @@ to a **market regime change** — a discrete event where two factor loadings cro
 The Gordian distance gives a metric on the space of market structures:
 
 ```math
-d_G(M_1, M_2) = \text{minimum regime changes to deform market } M_1 \text{ to market } M_2 \tag{5.1}
+d_G(M_1, M_2) = \text{minimum regime changes to deform market } M_1 \text{ to market } M_2
 ```
+
+(Equation 5.1)
 
 **The Gordian distance is the market-structure distance** — a metric on the moduli
 space of market topological types, measuring how many discrete economic disruptions
@@ -443,8 +473,10 @@ $S(K,J)$ is constructed by:
 
 The Seifert genus of a satellite satisfies:
 ```math
-g(S(K,J)) \geq g(K) + g(J) \tag{6.1}
+g(S(K,J)) \geq g(K) + g(J)
 ```
+
+(Equation 6.1)
 
 (with equality for many common cases).
 
@@ -457,15 +489,19 @@ composite market manifold $M_{\rm comp}$ is the satellite of $M_2$ around $M_1$.
 
 **The Seifert genus of the composite market:**
 ```math
-g(M_{\rm comp}) \geq g(M_1) + g(M_2) \tag{6.2}
+g(M_{\rm comp}) \geq g(M_1) + g(M_2)
 ```
+
+(Equation 6.2)
 
 **The Jones polynomial of the composite market:**
 
 For a connected sum of knots $K_1 \\# K_2$ (the simplest form of composition):
 ```math
-J_{K_1 \\# K_2}(q) = J_{K_1}(q) \cdot J_{K_2}(q) \tag{6.3}
+J_{K_1 \\# K_2}(q) = J_{K_1}(q) \cdot J_{K_2}(q)
 ```
+
+(Equation 6.3)
 
 The Jones polynomial factorises over the composite market structure. **The market
 partition function (Jones polynomial) of a composite market is the product of the
@@ -493,8 +529,10 @@ The Jones polynomial is a polynomial invariant, but it admits a richer invariant
 characteristic is the Jones polynomial:
 
 ```math
-\chi(\mathrm{Kh}(K)) = J_K(q) \tag{7.1}
+\chi(\mathrm{Kh}(K)) = J_K(q)
 ```
+
+(Equation 7.1)
 
 Khovanov homology is strictly stronger than the Jones polynomial — it distinguishes
 knots that the Jones polynomial cannot.
@@ -503,8 +541,10 @@ knots that the Jones polynomial cannot.
 abelian group $\mathrm{Kh}^{i,j}(\Gamma)$ whose generating function:
 
 ```math
-P_\Gamma(t,q) = \sum_{i,j}(-1)^i q^j t^i\,\mathrm{rank}\,\mathrm{Kh}^{i,j}(\Gamma) \tag{7.2}
+P_\Gamma(t,q) = \sum_{i,j}(-1)^i q^j t^i\,\mathrm{rank}\,\mathrm{Kh}^{i,j}(\Gamma)
 ```
+
+(Equation 7.2)
 
 is the Poincaré polynomial of the market's topological structure. Setting $t=-1$
 recovers the Jones polynomial.
@@ -524,8 +564,10 @@ Rasmussen \[2010\] defined an integer invariant $s(K)$ from the "s-grading" on
 Khovanov homology satisfying:
 
 ```math
-|s(K)| \leq 2g_4(K) \leq 2g(K) \tag{7.3}
+|s(K)| \leq 2g_4(K) \leq 2g(K)
 ```
+
+(Equation 7.3)
 
 where $g_4(K)$ is the 4-ball genus (slice genus) and $g(K)$ is the Seifert genus.
 
@@ -677,8 +719,10 @@ polynomial of the market path must equal 1 — the unknot condition. This is the
 strongest form of the Efficient Market Hypothesis, incorporating topological constraints.
 
 ```math
-\text{Topological EMH: } J_\Gamma(q) = 1 \iff \text{market is topologically trivial (CAPM)} \tag{10.1}
+\text{Topological EMH: } J_\Gamma(q) = 1 \iff \text{market is topologically trivial (CAPM)}
 ```
+
+(Equation 10.1)
 
 This is a new, computable, model-free test of market efficiency using knot invariants.
 

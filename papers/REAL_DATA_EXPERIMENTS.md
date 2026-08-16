@@ -3,7 +3,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper VIII.1** — *The Geometry of Efficient Markets*
+**Paper VIII.1** — Empirical
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 

@@ -4,7 +4,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper VIII.2** — Empirical Methods
+**Paper II.11** — Physics & Processes
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 
@@ -80,14 +80,18 @@ empirical validation.
 The Wright-Fisher diffusion on the portfolio simplex:
 
 ```math
-db_i = \varepsilon^2\!\left(\alpha_i - |\alpha|\,b_i\right)dt + \varepsilon\sqrt{b_i}\,dW_i \tag{1.1}
+db_i = \varepsilon^2\!\left(\alpha_i - |\alpha|\,b_i\right)dt + \varepsilon\sqrt{b_i}\,dW_i
 ```
+
+(Equation 1.1)
 
 is an advection-diffusion equation. Its Fokker-Planck form:
 
 ```math
-\frac{\partial\rho}{\partial t} = -\nabla\cdot(v\rho) + \frac{\varepsilon^2}{2}\Delta_{g^{\rm FR}}\rho \tag{1.2}
+\frac{\partial\rho}{\partial t} = -\nabla\cdot(v\rho) + \frac{\varepsilon^2}{2}\Delta_{g^{\rm FR}}\rho
 ```
+
+(Equation 1.2)
 
 is exactly the equation CFD solves every day — a convection term ($v\rho$) plus
 a diffusion term ($\Delta\rho$) on a domain with boundaries.
@@ -130,8 +134,10 @@ For a continuous-time system $\dot{x} = Lx$, the DMD eigenvalues $\mu_k$ of
 $A$ relate to the continuous-time eigenvalues $\lambda_k$ of $L$ by:
 
 ```math
-\lambda_k = \frac{\log\mu_k}{\Delta t} \tag{2.1}
+\lambda_k = \frac{\log\mu_k}{\Delta t}
 ```
+
+(Equation 2.1)
 
 The real parts give decay/growth rates; the imaginary parts give oscillation
 frequencies.
@@ -141,14 +147,18 @@ frequencies.
 Our Voronoi transition matrix $P$ from Test 15V has eigenvalues:
 
 ```math
-\mu(P) = \{1.000, 0.197, 0.108, 0.016\} \tag{2.2}
+\mu(P) = \{1.000, 0.197, 0.108, 0.016\}
 ```
+
+(Equation 2.2)
 
 Applying equation (2.1) with $\Delta t = 1$ day:
 
 ```math
-\lambda(L) = \{0, -1.62, -2.23, -4.15\} \text{per day} \tag{2.3}
+\lambda(L) = \{0, -1.62, -2.23, -4.15\} \text{per day}
 ```
+
+(Equation 2.3)
 
 These are the **discrete Jacobi operator eigenvalues** on the 4-cell Voronoi
 mesh. The spectral gap is $|\lambda_1| = 1.62$/day, giving a mixing
@@ -231,8 +241,10 @@ Given snapshots $x_1, \ldots, x_T \in \mathbb{R}^{d}$, POD finds orthonormal
 modes $\phi_1, \ldots, \phi_r$ that maximise the captured variance:
 
 ```math
-x_t \approx \bar{x} + \sum_{k=1}^{r} a_k(t)\,\phi_k \tag{3.1}
+x_t \approx \bar{x} + \sum_{k=1}^{r} a_k(t)\,\phi_k
 ```
+
+(Equation 3.1)
 
 where $a_k(t)$ are the temporal coefficients.
 
@@ -250,8 +262,10 @@ The key addition: project the Fokker-Planck equation (1.2) onto the POD modes.
 This gives a reduced-order model for the temporal coefficients:
 
 ```math
-\dot{a}_{k} = \sum_j L_{kj}\,a_j + \text{noise} \tag{3.2}
+\dot{a}_{k} = \sum_j L_{kj}\,a_j + \text{noise}
 ```
+
+(Equation 3.2)
 
 where $L_{kj} = \langle\phi_k,\, \mathcal{L}\phi_j\rangle$ is the Galerkin
 matrix — the projection of the Jacobi operator $\mathcal{L}$ onto the POD
@@ -328,14 +342,18 @@ polynomial bases within each element, and assembling the global system.
 For the Jacobi eigenvalue problem on the simplex:
 
 ```math
-\mathcal{L}\psi_k = \lambda_k\,\psi_k \tag{4.1}
+\mathcal{L}\psi_k = \lambda_k\,\psi_k
 ```
+
+(Equation 4.1)
 
 where $\mathcal{L}$ is the weighted Laplacian:
 
 ```math
-\mathcal{L}f = \frac{1}{\sqrt{g}}\sum_{ij}\frac{\partial}{\partial b_i}\!\left(\sqrt{g}\,g^{ij}\frac{\partial f}{\partial b_j}\right) + V(b)\,f \tag{4.2}
+\mathcal{L}f = \frac{1}{\sqrt{g}}\sum_{ij}\frac{\partial}{\partial b_i}\!\left(\sqrt{g}\,g^{ij}\frac{\partial f}{\partial b_j}\right) + V(b)\,f
 ```
+
+(Equation 4.2)
 
 with $g^{ij} = \delta_{ij}/b_i$ (the Fisher-Rao metric) and $V(b)$ the
 potential (from the Kelly growth rate).

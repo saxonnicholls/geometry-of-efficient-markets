@@ -3,7 +3,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper VII.4** — *The Geometry of Efficient Markets*
+**Paper VII.4** — Political Economy
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 
@@ -86,8 +86,10 @@ allocation of $d$ goods requires solving the minimal surface equation*
 
 ```math
 \operatorname{div}\!\left(\frac{\nabla f}{\sqrt{1 + |\nabla f|^2}}\right)
-= 0 \tag{1.1}
+= 0
 ```
+
+(Equation 1.1)
 
 *on $\Delta_{d-1}$. This is a nonlinear elliptic PDE in $d - 1$ dimensions.
 Standard Galerkin methods require $O(d^k)$ operations for some $k \geq 2$.
@@ -149,8 +151,10 @@ edge $(i,j)$ carries information via bilateral trade. The central planner's
 network is a star graph $S_N$ where each agent reports to a central node. Then:*
 
 ```math
-\frac{C_{\rm market}}{C_{\rm planner}} = \Theta(N). \tag{1.2}
+\frac{C_{\rm market}}{C_{\rm planner}} = \Theta(N).
 ```
+
+(Equation 1.2)
 
 *For $N = 10^8$ agents, the market has $\sim 10^8$ times the information
 capacity of the planner.*
@@ -159,8 +163,10 @@ capacity of the planner.*
 $N$ transmitters, the sum capacity is (Cover and Thomas [2006], Chapter 15):
 
 ```math
-C_{\rm MAC} = \max_{p(x_1, \ldots, x_N)} I(X_1, \ldots, X_N; Y). \tag{1.3}
+C_{\rm MAC} = \max_{p(x_1, \ldots, x_N)} I(X_1, \ldots, X_N; Y).
 ```
+
+(Equation 1.3)
 
 In the market MAC, the "output" $Y$ is the vector of observed prices. Each
 agent's "transmission" is their trade. The key feature is that the market is
@@ -170,8 +176,10 @@ of the complete graph $K_N$ is:
 
 ```math
 C_{\rm market} = \sum_{(i,j) \in E(K_N)} C_{ij} = \binom{N}{2} \cdot
-\bar{C} \propto N^2, \tag{1.4}
+\bar{C} \propto N^2,
 ```
+
+(Equation 1.4)
 
 where $\bar{C}$ is the average pairwise channel capacity.
 
@@ -180,8 +188,10 @@ hub. Each spoke can transmit to the hub at rate $C_{\rm link}$. The total
 capacity is:
 
 ```math
-C_{\rm planner} = N \cdot C_{\rm link} \propto N. \tag{1.5}
+C_{\rm planner} = N \cdot C_{\rm link} \propto N.
 ```
+
+(Equation 1.5)
 
 The ratio is $C_{\rm market} / C_{\rm planner} = \Theta(N)$.
 
@@ -220,8 +230,10 @@ $p > c \log N / N$ (connected regime) has $h(G) = \Theta(\sqrt{Np})$ with
 high probability. For $p = \Theta(1)$, the ratio is*
 
 ```math
-\frac{h(G_{\rm market})}{h(S_N)} = \Theta(N^{3/2}). \tag{1.6}
+\frac{h(G_{\rm market})}{h(S_N)} = \Theta(N^{3/2}).
 ```
+
+(Equation 1.6)
 
 *A centrally planned economy is maximally fragile: removing the central node
 disconnects the entire graph. A market economy requires removing
@@ -231,8 +243,10 @@ $\Omega(N \cdot h)$ edges to disconnect — superpolynomially more robust.*
 
 ```math
 h(G) = \min_{S \subset V, \, |S| \leq |V|/2}
-\frac{|\partial S|}{|S|}, \tag{1.7}
+\frac{|\partial S|}{|S|},
 ```
+
+(Equation 1.7)
 
 where $|\partial S|$ is the number of edges between $S$ and $V \setminus S$.
 
@@ -656,8 +670,10 @@ rate of convergence to economic efficiency is:*
 
 ```math
 G^{\ast} = \arg\max_{G \in \mathcal{G}} h_M\!\big(G_{\rm economy}(G)\big)
-\quad \text{subject to} \quad \mathrm{cost}(G) \leq B, \tag{5.1}
+\quad \text{subject to} \quad \mathrm{cost}(G) \leq B,
 ```
+
+(Equation 5.1)
 
 *where $\mathcal{G}$ is the set of feasible policies (edge additions to the
 market graph) and $B$ is the government budget. The greedy algorithm — at each

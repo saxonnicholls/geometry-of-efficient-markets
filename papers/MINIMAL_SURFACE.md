@@ -3,7 +3,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper I.3** — *The Geometry of Efficient Markets*
+**Paper I.3** — Core Theory
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 
@@ -136,8 +136,10 @@ is the closure of the set of log-optimal portfolios over all realisations of the
 
 ```math
 \Sigma = \overline{\left\{b^{\ast}(\omega) = \operatorname{argmax}_{b \in \Delta_{d-1}}
-\sum_{t=1}^{T} \log\langle b, x_t(\omega)\rangle : \omega \in \Omega \right\}} \tag{2.1}
+\sum_{t=1}^{T} \log\langle b, x_t(\omega)\rangle : \omega \in \Omega \right\}}
 ```
+
+(Equation 2.1)
 
 *For a pure factor model ($D_e = 0$), $\Sigma$ is the image of the smooth map
 $\alpha \mapsto \Pi_\Delta(\Phi\alpha)$ from the factor simplex $\Delta_{r-1}$ into $\Delta_{d-1}$,
@@ -174,8 +176,10 @@ the concrete Riemannian manifold $S^{d-1}_{+}$ with the induced round metric.*
 Under this isometry, the market manifold maps to:
 
 ```math
-\phi(\Sigma) \subset S^{d-1}_{+} \tag{2.2}
+\phi(\Sigma) \subset S^{d-1}_{+}
 ```
+
+(Equation 2.2)
 
 an $r$-dimensional submanifold of $S^{d-1}_{+}$ with constant ambient
 sectional curvature $K = 1/4$.
@@ -187,15 +191,19 @@ $b \in \Sigma$ is the symmetric bilinear form on $T_b\Sigma$:
 
 ```math
 II_b(u,v) = \nabla^{\mathrm{FR}}_{u} v - \Pi_{T_b\Sigma}(\nabla^{\mathrm{FR}}_{u} v)
-= \Pi_{N_b\Sigma}(\nabla^{\mathrm{FR}}_{u} v) \tag{2.3}
+= \Pi_{N_b\Sigma}(\nabla^{\mathrm{FR}}_{u} v)
 ```
+
+(Equation 2.3)
 
 where $\nabla^{\mathrm{FR}}$ is the Levi-Civita connection of $g^{\mathrm{FR}}$ and
 $N_b\Sigma = (T_b\Sigma)^\perp$ is the normal bundle. The **mean curvature vector** is:
 
 ```math
-\vec{H}(b) = \frac{1}{r}\sum_{a=1}^{r} II_b(e_a, e_a) \in N_b\Sigma \tag{2.4}
+\vec{H}(b) = \frac{1}{r}\sum_{a=1}^{r} II_b(e_a, e_a) \in N_b\Sigma
 ```
+
+(Equation 2.4)
 
 where $\{e_a\}$ is any orthonormal frame of $T_b\Sigma$ under $g^{\mathrm{FR}}$. The
 scalar mean curvature is $H = |\vec{H}|_{g^{\mathrm{FR}}}$.
@@ -204,8 +212,10 @@ scalar mean curvature is $H = |\vec{H}|_{g^{\mathrm{FR}}}$.
 the mean curvature of $\Sigma$ at $b^{\ast} \in \Sigma$ is:*
 
 ```math
-H(b^{\ast}) = \left|\Pi_{N_{b^{\ast}}\Sigma}\!\left(\frac{1}{2\sqrt{b^{\ast}}}\right)\right|_{g^{\mathrm{FR}}} \tag{2.5}
+H(b^{\ast}) = \left|\Pi_{N_{b^{\ast}}\Sigma}\!\left(\frac{1}{2\sqrt{b^{\ast}}}\right)\right|_{g^{\mathrm{FR}}}
 ```
+
+(Equation 2.5)
 
 *where $1/(2\sqrt{b^{\ast}})$ is the mean curvature vector of the individual coordinate embedding,
 and the projection onto the normal bundle captures the extrinsic curvature of $\Sigma$
@@ -222,14 +232,18 @@ and the factor loading directions. The computation in the $\sqrt{b}$ coordinates
 For the linear factor model with loadings $\Phi$, the tangent space at $b^{\ast}$ is:
 
 ```math
-T_{b^{\ast}}\Sigma = \Pi_{T_{b^{\ast}}\Delta}\left(\mathrm{Im}\,\Phi\right) \tag{2.6}
+T_{b^{\ast}}\Sigma = \Pi_{T_{b^{\ast}}\Delta}\left(\mathrm{Im}\,\Phi\right)
 ```
+
+(Equation 2.6)
 
 (the projection of the factor image onto the simplex tangent space). The normal space is:
 
 ```math
-N_{b^{\ast}}\Sigma = \left\{v \in T_{b^{\ast}}\Delta_{d-1} : v \perp_{g^{\mathrm{FR}}} T_{b^{\ast}}\Sigma\right\} \tag{2.7}
+N_{b^{\ast}}\Sigma = \left\{v \in T_{b^{\ast}}\Delta_{d-1} : v \perp_{g^{\mathrm{FR}}} T_{b^{\ast}}\Sigma\right\}
 ```
+
+(Equation 2.7)
 
 These are the directions of the simplex tangent space **not** explained by the factor structure —
 the idiosyncratic directions. **The normal bundle is the idiosyncratic subspace**, and the
@@ -254,8 +268,10 @@ Suppose there exists a portfolio strategy $\beta_t = b^{\ast}(t) + \delta b(t)$ 
 strictly higher expected log-growth than $b^{\ast}$:
 
 ```math
-\mathbb{E}\!\left[\log\langle \beta_t, x_t\rangle\right] > \mathbb{E}\!\left[\log\langle b^{\ast}(t), x_t\rangle\right] \tag{3.1}
+\mathbb{E}\!\left[\log\langle \beta_t, x_t\rangle\right] > \mathbb{E}\!\left[\log\langle b^{\ast}(t), x_t\rangle\right]
 ```
+
+(Equation 3.1)
 
 The excess growth is $\delta L = \nabla L_T(b^{\ast}) \cdot \delta b + \frac{1}{2}\delta b^T \nabla^2 L_T(b^{\ast})\delta b$.
 Since $b^{\ast}$ is the log-optimal portfolio, $\nabla L_T(b^{\ast}) = 0$ on $T_{b^{\ast}}\Sigma$. So $\delta b$
@@ -279,8 +295,10 @@ portfolio $b^{\ast}(t)$ and attempts to predict the deviation $b^{\ast}(t+1) - b
 movement of $b^{\ast}$ across the manifold $\Sigma$ under the Hamiltonian flow of Section 4 is:
 
 ```math
-\mathbb{E}\!\left[b^{\ast}(t+1) - b^{\ast}(t)\,\big|\,\mathcal{F}_{t}\right] = -\varepsilon^2\vec{H}(b^{\ast}(t)) + O(\varepsilon^4) \tag{3.2}
+\mathbb{E}\!\left[b^{\ast}(t+1) - b^{\ast}(t)\,\big|\,\mathcal{F}_{t}\right] = -\varepsilon^2\vec{H}(b^{\ast}(t)) + O(\varepsilon^4)
 ```
+
+(Equation 3.2)
 
 This follows from Itô's formula applied to $b^{\ast}(t)$ as a diffusion on $\Sigma$: the drift of
 the diffusion on a submanifold is $-\varepsilon^2\vec{H}$ (the extrinsic curvature drift), and
@@ -292,8 +310,10 @@ An investor who knows $\vec{H}(b^{\ast}(t))$ can pre-position in the direction $
 
 ```math
 \Delta L = \langle -\vec{H}(b^{\ast}), b^{\ast}(t+1) - b^{\ast}(t)\rangle_{g^{\mathrm{FR}}}
-= \varepsilon^2 |\vec{H}|^2 + O(\varepsilon^4) > 0 \tag{3.3}
+= \varepsilon^2 |\vec{H}|^2 + O(\varepsilon^4) > 0
 ```
+
+(Equation 3.3)
 
 excess log-growth. This excess is strictly positive when $H \neq 0$, providing exploitable alpha.
 
@@ -304,8 +324,10 @@ If $H \equiv 0$ on $\Sigma$, equation (3.2) gives $\mathbb{E}[b^{\ast}(t+1) - b^
 **Corollary 3.2.** *The expected excess return from the optimal information-based strategy is:*
 
 ```math
-\alpha^{\ast}(t) = \varepsilon^2\,|H(b^{\ast}(t))|^2_{g^{\mathrm{FR}}} + O(1/T^2) \tag{3.4}
+\alpha^{\ast}(t) = \varepsilon^2\,|H(b^{\ast}(t))|^2_{g^{\mathrm{FR}}} + O(1/T^2)
 ```
+
+(Equation 3.4)
 
 *The **mean curvature** of the market manifold at the current log-optimal portfolio is the
 market's current alpha — the maximum exploitable excess log-growth rate.*
@@ -326,8 +348,10 @@ surface of minimal Fisher information "area" consistent with the observed factor
 *Proof sketch.* The area functional in $g^{\mathrm{FR}}$ is:
 
 ```math
-\mathrm{Area}_{g^{\mathrm{FR}}}(\Sigma) = \int_\Sigma \sqrt{\det g_\Sigma}\,d\sigma \tag{3.5}
+\mathrm{Area}_{g^{\mathrm{FR}}}(\Sigma) = \int_\Sigma \sqrt{\det g_\Sigma}\,d\sigma
 ```
+
+(Equation 3.5)
 
 This measures the total Fisher information "volume" of the market manifold — the total
 uncertainty in portfolio space covered by the factor structure. Minimising (3.5) subject to
@@ -350,14 +374,18 @@ $\Sigma \subset (\Delta_{d-1}, g^{\mathrm{FR}}) \cong S^{d-1}_{+}$, the **market
 functional** is the Willmore energy:*
 
 ```math
-\widetilde{\mathcal{W}}(\Sigma) = \int_\Sigma |H|^2_{g^{\mathrm{FR}}}\,d\mathrm{vol}_{g_\Sigma} \tag{4.1}
+\widetilde{\mathcal{W}}(\Sigma) = \int_\Sigma |H|^2_{g^{\mathrm{FR}}}\,d\mathrm{vol}_{g_\Sigma}
 ```
+
+(Equation 4.1)
 
 *This is the standard Willmore energy — the $L^2$-norm of the mean curvature. The market efficiency is:*
 
 ```math
-\mathcal{E}(\Sigma) = \exp(-\widetilde{\mathcal{W}}(\Sigma)) \in (0, 1] \tag{4.2}
+\mathcal{E}(\Sigma) = \exp(-\widetilde{\mathcal{W}}(\Sigma)) \in (0, 1]
 ```
+
+(Equation 4.2)
 
 *with $\mathcal{E} = 1$ (fully efficient) iff $\widetilde{\mathcal{W}} = 0$ iff $\Sigma$ is minimal. The equivalence $\widetilde{\mathcal{W}} = 0 \iff H \equiv 0$ holds because $|H|^2 \geq 0$ pointwise.*
 
@@ -375,16 +403,20 @@ $S^{d-1}_{+}$.*
 deformations of $\Sigma$ is the Willmore flow:*
 
 ```math
-\frac{\partial \Sigma}{\partial t} = -\left(\Delta_\Sigma H + H\!\left(\frac{d-2}{4} - H^2\right)\right)\vec{\nu} \tag{4.3}
+\frac{\partial \Sigma}{\partial t} = -\left(\Delta_\Sigma H + H\!\left(\frac{d-2}{4} - H^2\right)\right)\vec{\nu}
 ```
+
+(Equation 4.3)
 
 *where $\Delta_\Sigma$ is the Laplace-Beltrami operator of $(\Sigma, g_\Sigma)$.*
 
 *(v) **Decomposition:** $\widetilde{\mathcal{W}}(\Sigma)$ decomposes as:*
 
 ```math
-\widetilde{\mathcal{W}}(\Sigma) = \mathcal{W}_{\mathrm{sq}}(\Sigma) + \mathcal{W}_{\mathrm{curv}}(\Sigma) \tag{4.4}
+\widetilde{\mathcal{W}}(\Sigma) = \mathcal{W}_{\mathrm{sq}}(\Sigma) + \mathcal{W}_{\mathrm{curv}}(\Sigma)
 ```
+
+(Equation 4.4)
 
 *where $\mathcal{W}_{\mathrm{sq}} = \int |II|^2 d\mathrm{vol}$ is the squared second fundamental form
 (measuring all extrinsic curvature) and $\mathcal{W}_{\mathrm{curv}} = -\int K_\perp\,d\mathrm{vol}$
@@ -411,8 +443,10 @@ Under our identification, this gives:
 **Corollary 4.3** (Minimum market inefficiency, two-factor case). *For $r=2$ and any non-minimal market manifold $\Sigma$:*
 
 ```math
-\widetilde{\mathcal{W}}(\Sigma) \geq 4\pi \approx 12.57 \tag{4.5}
+\widetilde{\mathcal{W}}(\Sigma) \geq 4\pi \approx 12.57
 ```
+
+(Equation 4.5)
 
 *with equality for the conformally round sphere (the "rotationally symmetric" market —
 all assets equivalent under factor loading permutation). The market inefficiency is strictly
@@ -468,8 +502,10 @@ the set of portfolios consistent with public signals. The market manifold $\Sigm
 **Corollary 5.2** (Hierarchy and martingale interpretation). *The curvature conditions satisfy:*
 
 ```math
-\underbrace{II \equiv 0}_{\text{totally geodesic}} \implies \underbrace{H \equiv 0}_{\text{minimal}} \tag{5.1}
+\underbrace{II \equiv 0}_{\text{totally geodesic}} \implies \underbrace{H \equiv 0}_{\text{minimal}}
 ```
+
+(Equation 5.1)
 
 *So: semi-strong $\implies$ strong EMH (in the curvature sense). If $\Sigma$ is minimal ($H = 0$), then the WF diffusion on $\Sigma$ has zero drift (since the drift term $-\varepsilon^2\vec{H}$ from equation (3.2) vanishes), and the drift-adjusted portfolio path has zero expected geodesic curvature. The EMH in this geometric sense rules out systematic mean-curvature-based alpha, not arbitrary information-based strategies.*
 
@@ -506,8 +542,10 @@ market manifold toward its minimal surface. In the continuum limit, this deforma
 mean curvature flow:*
 
 ```math
-\frac{\partial \Sigma}{\partial t} = -H_\Sigma\,\vec{\nu} \tag{6.1}
+\frac{\partial \Sigma}{\partial t} = -H_\Sigma\,\vec{\nu}
 ```
+
+(Equation 6.1)
 
 *where $\vec{\nu}$ is the unit normal of $\Sigma$ in $(\Delta_{d-1}, g^{\mathrm{FR}})$.*
 
@@ -518,8 +556,10 @@ portfolio distribution toward the normal direction. Aggregating over all such ar
 position sizes proportional to $|H|$, the net deformation of the market distribution is:
 
 ```math
-\delta\Sigma = -\rho\,H_\Sigma\,\vec{\nu} \tag{6.2}
+\delta\Sigma = -\rho\,H_\Sigma\,\vec{\nu}
 ```
+
+(Equation 6.2)
 
 where $\rho > 0$ is the aggregate arbitrage capacity. Taking $\rho = 1$ (unit normalisation):
 this is precisely MCF. $\square$
@@ -535,8 +575,10 @@ flow $\partial_t\Sigma = -H\vec{\nu}$ satisfies:*
 *(ii) The Willmore energy is decreasing along the flow (under appropriate conditions):*
 
 ```math
-\frac{d}{dt}\widetilde{\mathcal{W}}(\Sigma_t) = -2\int_{\Sigma_t}|\nabla H|^2\,d\mathrm{vol} + \int_{\Sigma_t}(2|A|^2 H^2 - H^4)\,d\mathrm{vol} \tag{6.3}
+\frac{d}{dt}\widetilde{\mathcal{W}}(\Sigma_t) = -2\int_{\Sigma_t}|\nabla H|^2\,d\mathrm{vol} + \int_{\Sigma_t}(2|A|^2 H^2 - H^4)\,d\mathrm{vol}
 ```
+
+(Equation 6.3)
 
 *(iii) For $r=2$ surfaces, $d\widetilde{\mathcal{W}}/dt \leq 0$ (Kuwert-Schätzle 2001). For general $r$, monotonicity requires additional assumptions (bounded $|A|^2/H^2$ ratio). The flow converges (modulo finite-time singularities) to a minimal submanifold $\Sigma^{\ast}$
 with $\widetilde{\mathcal{W}}(\Sigma^{\ast}) = 0$ — the efficient market.*
@@ -616,8 +658,10 @@ Let $h: \mathcal{M}^{r} \to \mathbb{R}^{d}$ be the observation map ($h_i(\xi) = 
 of asset $i$ in state $\xi$). Then for generic $(F, h)$, the delay embedding:*
 
 ```math
-\Phi_k(\xi) = (h(\xi),\, h(F(\xi)),\, \ldots,\, h(F^{2r}(\xi))) \in \mathbb{R}^{(2r+1)d} \tag{7.1}
+\Phi_k(\xi) = (h(\xi),\, h(F(\xi)),\, \ldots,\, h(F^{2r}(\xi))) \in \mathbb{R}^{(2r+1)d}
 ```
+
+(Equation 7.1)
 
 *is a diffeomorphism onto its image. In particular, $2r+1$ consecutive return observations
 $(x_{t-2r},\ldots,x_t)$ determine the current market state $\xi_t \in \mathcal{M}^{r}$
@@ -678,16 +722,20 @@ top-$r$ eigenvectors of the log-return sample covariance.*
 
 ```math
 H^2(b^{\ast}) = \left\|\Pi_{N_{b^{\ast}}\Sigma}\left(\frac{1}{2\sqrt{b^{\ast}}}\right)\right\|^2_{g^{\mathrm{FR}}}
-= \sum_{k=r+1}^{d-1}\left\langle \frac{1}{2\sqrt{b^{\ast}}},\, \nu_k\right\rangle^2_{g^{\mathrm{FR}}} \tag{8.1}
+= \sum_{k=r+1}^{d-1}\left\langle \frac{1}{2\sqrt{b^{\ast}}},\, \nu_k\right\rangle^2_{g^{\mathrm{FR}}}
 ```
+
+(Equation 8.1)
 
 *where $\{\nu_k\}$ are the normal vectors to $\Sigma$ at $b^{\ast}$ in $g^{\mathrm{FR}}$.*
 
 *Step 4: The integrated Willmore energy is estimated by:*
 
 ```math
-\widehat{\widetilde{\mathcal{W}}} = H^2(b^{\ast})\cdot \mathrm{Area}_{g^{\mathrm{FR}}}(\Sigma) \tag{8.2}
+\widehat{\widetilde{\mathcal{W}}} = H^2(b^{\ast})\cdot \mathrm{Area}_{g^{\mathrm{FR}}}(\Sigma)
 ```
+
+(Equation 8.2)
 
 *where $\mathrm{Area}_{g^{\mathrm{FR}}}(\Sigma) \approx \frac{(2\pi/T)^{r/2}}{|\det(F_\Sigma(b^{\ast}))|^{1/2}}$,
 with $F_\Sigma = \Phi^T F(b^{\ast})\Phi$ the projected Fisher matrix.*
@@ -704,8 +752,10 @@ to the idiosyncratic directions (normal to $\Sigma$).
 **Proposition 8.2** (Spectral inefficiency). *The mean curvature squared is:*
 
 ```math
-H^2(b^{\ast}) = \frac{1}{4}\sum_{k=r+1}^{d-1} \frac{(b^{\ast} \cdot \nu_k)^2}{\lambda_k} \tag{8.3}
+H^2(b^{\ast}) = \frac{1}{4}\sum_{k=r+1}^{d-1} \frac{(b^{\ast} \cdot \nu_k)^2}{\lambda_k}
 ```
+
+(Equation 8.3)
 
 *The Willmore energy is large when: (a) the idiosyncratic eigenvalues $\lambda_{r+1},\ldots$
 are small (flat normal curvature), allowing the manifold to "wander" easily in normal directions;
@@ -773,8 +823,10 @@ Bid-ask spreads are proportional to $|\kappa_g|$ at the market maker's time hori
 **Proposition 9.1** (Sharpe-curvature identity, leading order). *The maximum Sharpe ratio achievable by exploiting mean curvature drift satisfies:*
 
 ```math
-\mathrm{Sharpe}^{\ast} = \|H\|_{L^2(\Sigma)} + O(\varepsilon^2) \tag{9.1}
+\mathrm{Sharpe}^{\ast} = \|H\|_{L^2(\Sigma)} + O(\varepsilon^2)
 ```
+
+(Equation 9.1)
 
 *The identity is exact when $|H|$ is constant on $\Sigma$ (which holds for the classified market types: great spheres, Clifford torus). For general manifolds it holds to leading order in $\varepsilon^2 = 1/T$.*
 
@@ -789,8 +841,10 @@ where $\pi_T$ is the MUP posterior. For the variance: $\mathrm{Var}(\alpha) = \v
 The Sharpe ratio is:
 
 ```math
-\mathrm{Sharpe} = \frac{\mathbb{E}[\alpha]}{\sqrt{\mathrm{Var}(\alpha)}} = \frac{\varepsilon^2 \int|H|^2\,d\pi_T}{\varepsilon^2 \sqrt{\mathrm{Var}_{\pi_T}(|H|^2)}} = \frac{\int|H|^2\,d\pi_T}{\sqrt{\mathrm{Var}_{\pi_T}(|H|^2)}} \tag{9.2}
+\mathrm{Sharpe} = \frac{\mathbb{E}[\alpha]}{\sqrt{\mathrm{Var}(\alpha)}} = \frac{\varepsilon^2 \int|H|^2\,d\pi_T}{\varepsilon^2 \sqrt{\mathrm{Var}_{\pi_T}(|H|^2)}} = \frac{\int|H|^2\,d\pi_T}{\sqrt{\mathrm{Var}_{\pi_T}(|H|^2)}}
 ```
+
+(Equation 9.2)
 
 As $T \to \infty$, $\pi_T \to$ uniform on $\Sigma$ (for the efficient case), and:
 

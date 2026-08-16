@@ -3,7 +3,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper III.6** — Topology and Computation
+**Paper III.6** — Topology & Computation
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 
@@ -203,8 +203,10 @@ deficit $\delta(\gamma) \neq 0$.
 depth $n^{\ast}$, the **palindromic fraction** is:*
 
 ```math
-\rho_{\rm market}(M) = \frac{|\mathcal{E}(M)|}{|\text{Walks}(B(N, n^{\ast}))|} \tag{2.1}
+\rho_{\rm market}(M) = \frac{|\mathcal{E}(M)|}{|\text{Walks}(B(N, n^{\ast}))|}
 ```
+
+(Equation 2.1)
 
 *where both sets are counted with the induced measure from the observed
 sequence.*
@@ -223,8 +225,10 @@ adjacency matrix of the palindromic sub-graph (entry $(i,j)$ = number of
 palindromic walks from $i$ to $j$). Then:*
 
 ```math
-h_{\rm Kelly}(M) = \log \rho(A_{\mathcal{E}}) \tag{2.2}
+h_{\rm Kelly}(M) = \log \rho(A_{\mathcal{E}})
 ```
+
+(Equation 2.2)
 
 *where $\rho$ denotes the Perron-Frobenius eigenvalue.*
 
@@ -249,8 +253,10 @@ palindromic ones (by eliminating arbitrage).
 **Dynamic equation:** the rate of change of the palindromic fraction:
 
 ```math
-\frac{d\rho_{\rm market}}{dt} = \underbrace{\mu_{\rm observe}}_{\text{new palindromes discovered}} + \underbrace{\mu_{\rm arbitrage}}_{\text{arbitrage eliminates non-palindromes}} - \underbrace{\mu_{\rm shock}}_{\text{exogenous shocks create non-palindromic edges}} \tag{3.1}
+\frac{d\rho_{\rm market}}{dt} = \underbrace{\mu_{\rm observe}}_{\text{new palindromes discovered}} + \underbrace{\mu_{\rm arbitrage}}_{\text{arbitrage eliminates non-palindromes}} - \underbrace{\mu_{\rm shock}}_{\text{exogenous shocks create non-palindromic edges}}
 ```
+
+(Equation 3.1)
 
 In equilibrium: $\mu_{\rm observe} + \mu_{\rm arbitrage} = \mu_{\rm shock}$,
 producing a stationary palindromic fraction.
@@ -261,8 +267,10 @@ producing a stationary palindromic fraction.
 shocks, $\rho_{\rm market}(t)$ is monotonically non-decreasing:*
 
 ```math
-\frac{d\rho_{\rm market}}{dt} \geq 0 \quad \text{when } \mu_{\rm shock} = 0 \tag{3.2}
+\frac{d\rho_{\rm market}}{dt} \geq 0 \quad \text{when } \mu_{\rm shock} = 0
 ```
+
+(Equation 3.2)
 
 *Markets evolve toward palindromic equilibrium. Exogenous shocks can
 reverse this, but the "rest state" of a market is progressive
@@ -350,8 +358,10 @@ for doing work (generating arbitrage profits). The total "free energy"
 of a market:
 
 ```math
-F_{\rm market} = (1 - \rho_{\rm market}) \cdot N^{n^{\ast}} \cdot \bar\delta \tag{4.1}
+F_{\rm market} = (1 - \rho_{\rm market}) \cdot N^{n^{\ast}} \cdot \bar\delta
 ```
+
+(Equation 4.1)
 
 where $\bar\delta$ is the average palindromic deficit per non-palindromic edge.
 

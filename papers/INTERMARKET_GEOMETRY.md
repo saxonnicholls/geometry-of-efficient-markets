@@ -3,7 +3,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper IV.5** — *The Geometry of Efficient Markets*
+**Paper V.6** — Financial Applications
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 
@@ -84,8 +84,10 @@ It is simply the economic relationship between the two markets.
 Given $\Phi$, the **intermarket spread** at a point $p \in M_1$ is
 
 ```math
-\sigma(p) = \pi(p) - \Phi^{\ast}\pi_2(p) \tag{1.1}
+\sigma(p) = \pi(p) - \Phi^{\ast}\pi_2(p)
 ```
+
+(Equation 1.1)
 
 where $\pi$ is the log-price function on $M_1$ and $\Phi^*\pi_2 = \pi_2 \circ
 \Phi$ is the pullback of the log-price on $M_2$. The spread $\sigma$ is a section
@@ -97,8 +99,10 @@ and measures the deviation of $\Phi$ from a price-preserving isometry.
 Any spread admits a unique orthogonal decomposition into three components:
 
 ```math
-\sigma = \sigma_{\rm fund} + \sigma_{\rm curv} + \sigma_{\rm top}. \tag{1.2}
+\sigma = \sigma_{\rm fund} + \sigma_{\rm curv} + \sigma_{\rm top}.
 ```
+
+(Equation 1.2)
 
 **Component 1: Fundamental spread** $\sigma_{\rm fund}$. This is the geodesic
 distance in the product geometry $S^{d_1-1}_{+} \times S^{d_2-1}_{+}$ between the
@@ -147,16 +151,20 @@ that need not revert.
 The clean geometric object underlying any spread is the **parity manifold**:
 
 ```math
-\Gamma_\Phi = \{(x, \Phi(x)) : x \in M_1\} \subset M_1 \times M_2 \tag{1.3}
+\Gamma_\Phi = \{(x, \Phi(x)) : x \in M_1\} \subset M_1 \times M_2
 ```
+
+(Equation 1.3)
 
 — the graph of the correspondence map in the product space. When the two
 markets are in equilibrium, trading lives ON $\Gamma_\Phi$. The spread is the
 **normal displacement** from $\Gamma_\Phi$:
 
 ```math
-\sigma(x, y) = d_{g^{\rm prod}}\!\big((x, y),\, \Gamma_\Phi\big) \tag{1.4}
+\sigma(x, y) = d_{g^{\rm prod}}\!\big((x, y),\, \Gamma_\Phi\big)
 ```
+
+(Equation 1.4)
 
 measured in the product Fisher-Rao metric $g^{\rm prod} = g^{\rm FR}_{1} \oplus g^{\rm FR}_{2}$.
 
@@ -165,8 +173,10 @@ $M_2$). The spread process evolves in this normal bundle. Near $\Gamma_\Phi$,
 the spread satisfies an OU/Jacobi-type SDE in normal coordinates:
 
 ```math
-d\sigma = -J_\Phi(\sigma)\,dt + \varepsilon\, dW^\perp \tag{1.5}
+d\sigma = -J_\Phi(\sigma)\,dt + \varepsilon\, dW^\perp
 ```
+
+(Equation 1.5)
 
 where $J_\Phi$ is the **Jacobi operator of the parity manifold** — the second
 variation of the "distance to parity" functional. The eigenvalues of $J_\Phi$
@@ -233,8 +243,10 @@ short $b_2$ on $M_2$). The trader's P\&L over one period is
 
 ```math
 \Delta W = \langle b_1, x_1 \rangle - \langle b_2, x_2 \rangle \approx
--\Delta\sigma_{\rm curv} + \text{(fundamental drift)} \tag{2.1}
+-\Delta\sigma_{\rm curv} + \text{(fundamental drift)}
 ```
+
+(Equation 2.1)
 
 where $x_1, x_2$ are the return vectors on the respective markets. The P\&L is
 driven by changes in the curvature spread.
@@ -247,8 +259,10 @@ manifolds with O'Neill tensor $A_\Phi$. The maximum Sharpe ratio achievable by
 any spread trade between $M_1$ and $M_2$ is*
 
 ```math
-\mathrm{Sharpe}^{\ast}_{\rm spread} = \|A_\Phi\|_{L^2(M_1, g_{M_1})}. \tag{2.2}
+\mathrm{Sharpe}^{\ast}_{\rm spread} = \|A_\Phi\|_{L^2(M_1, g_{M_1})}.
 ```
+
+(Equation 2.2)
 
 *This is the intermarket analogue of $\mathrm{Sharpe}^{\ast} = \|H\|_{L^2}$ from
 MINIMAL_SURFACE.md. When $\Phi$ is an isometry, $A_\Phi = 0$ and the spread has
@@ -261,8 +275,10 @@ fibre map $\Phi$) decomposes as
 
 ```math
 K_{M_1 \times_\Phi M_2}(X, Y) = K_{M_1}(X, Y) + K_{M_2}(\Phi_*X, \Phi_*Y)
-- 3|A_\Phi(X, Y)|^2 \tag{2.3}
+- 3|A_\Phi(X, Y)|^2
 ```
+
+(Equation 2.3)
 
 for horizontal vectors $X, Y$. The excess curvature $|A_\Phi|^2$ generates a
 drift in the log-wealth of the spread portfolio. The maximum Sharpe ratio is the
@@ -278,8 +294,10 @@ the Laplacian on the product manifold. By the spectral theory of product spaces:
 
 ```math
 \lambda_1(M_1 \times M_2) = \min\bigl(\lambda_1(M_1), \lambda_1(M_2)\bigr).
-\tag{2.4}
+
 ```
+
+(Equation 2.4)
 
 The slowest-mixing market sets the convergence rate. A fast, liquid equity market
 paired with a slow, illiquid commodity market converges at the commodity market's
@@ -293,8 +311,10 @@ than equity spreads — and now has a geometric explanation.
 cross-market Fisher information matrix*
 
 ```math
-F_{\rm cross} = \Phi^{\ast} F_{M_2} - F_{M_1} \tag{2.5}
+F_{\rm cross} = \Phi^{\ast} F_{M_2} - F_{M_1}
 ```
+
+(Equation 2.5)
 
 *corresponding to the smallest (most negative) eigenvalue. This is the direction
 of maximum mean-reversion: the mode along which the correspondence $\Phi$ is
@@ -367,8 +387,10 @@ neck width $w$. The first non-zero eigenvalue of the Laplacian satisfies*
 ```math
 \lambda_1(M_1 \mathbin{\#}_{L} M_2) \approx \min\!\left(\lambda_1(M_1),
 \lambda_1(M_2), \frac{\pi^2 w^{r-2}}{L^2 \cdot
-\max(\mathrm{vol}(M_1), \mathrm{vol}(M_2))}\right). \tag{3.1}
+\max(\mathrm{vol}(M_1), \mathrm{vol}(M_2))}\right).
 ```
+
+(Equation 3.1)
 
 *The third term is the "tunnel mode" — the eigenvalue of the neck itself.*
 
@@ -403,8 +425,10 @@ accommodate the join.
 For surfaces ($r = 2$), the classical result is:
 
 ```math
-W_{\rm neck} = \int_{\rm neck} |H|^2 \, d\mathrm{vol} \geq 4\pi. \tag{4.1}
+W_{\rm neck} = \int_{\rm neck} |H|^2 \, d\mathrm{vol} \geq 4\pi.
 ```
+
+(Equation 4.1)
 
 The lower bound $4\pi$ is sharp: it is achieved by the catenoidal neck (the
 rotationally symmetric minimal surface connecting two planes). By the Li-Yau
@@ -416,8 +440,10 @@ For higher-dimensional manifolds ($r > 2$):
 
 ```math
 W_{\rm neck} \sim \mathrm{Vol}(S^{r-1}) \cdot L^{-(r-2)} = \frac{2\pi^{r/2}}
-{\Gamma(r/2)} \cdot L^{-(r-2)}. \tag{4.2}
+{\Gamma(r/2)} \cdot L^{-(r-2)}.
 ```
+
+(Equation 4.2)
 
 The neck cost *decreases* as the neck lengthens for $r > 2$ — longer, thinner
 necks are cheaper in Willmore energy but slower in spectral gap. There is a
@@ -458,21 +484,27 @@ factors. Before merger:
 
 ```math
 \text{Total regret (pre-merger)} = \frac{r_1 \cdot \log T}{2T} + \frac{r_2 \cdot
-\log T}{2T} = \frac{(r_1 + r_2) \cdot \log T}{2T}. \tag{5.1}
+\log T}{2T} = \frac{(r_1 + r_2) \cdot \log T}{2T}.
 ```
+
+(Equation 5.1)
 
 After merger, the $k$ shared factors are counted once, not twice:
 
 ```math
 \text{Total regret (post-merger)} = \frac{(r_1 + r_2 - k) \cdot \log T}{2T}.
-\tag{5.2}
+
 ```
+
+(Equation 5.2)
 
 The saving per period is
 
 ```math
-\Delta_{\rm regret} = \frac{k \cdot \log T}{2T}. \tag{5.3}
+\Delta_{\rm regret} = \frac{k \cdot \log T}{2T}.
 ```
+
+(Equation 5.3)
 
 ### 5.2 The payback formula
 
@@ -481,8 +513,10 @@ The saving per period is
 pays for itself after*
 
 ```math
-T_{\rm payback} \approx \frac{W_{\rm neck} \cdot 2T}{k \cdot \log T} \tag{5.4}
+T_{\rm payback} \approx \frac{W_{\rm neck} \cdot 2T}{k \cdot \log T}
 ```
+
+(Equation 5.4)
 
 *periods. For a minimal neck ($W_{\rm neck} = 4\pi$, $r = 2$), this gives
 $T_{\rm payback} \approx 8\pi T / (k \cdot \log T)$.*
@@ -497,8 +531,10 @@ T_{\rm payback} \cdot \frac{k \cdot \log T}{2T} = W_{\rm neck}
 
 ```math
 \implies T_{\rm payback} = \frac{W_{\rm neck} \cdot 2T}{k \cdot \log T}.
-\quad\square \tag{5.5}
+\quad\square
 ```
+
+(Equation 5.5)
 
 ### 5.3 Payback table (daily data, $T = 252$)
 
@@ -810,8 +846,10 @@ For approximately isometric manifolds with $\|A_\Phi\|_{L^2} = \delta \ll 1$:
 
 ```math
 T_{\rm payback} \approx \frac{W_{\rm neck}}{r \cdot \log T / (2T) - \delta^2 /
-(2T)} \approx \frac{W_{\rm neck} \cdot 2T}{r \cdot \log T} \tag{8.1}
+(2T)} \approx \frac{W_{\rm neck} \cdot 2T}{r \cdot \log T}
 ```
+
+(Equation 8.1)
 
 which is small when $r$ is large. Near-identical markets merge cheaply and
 quickly. This explains why commodity market convergence (different grades of the
@@ -859,8 +897,10 @@ condition** [Kapouleas 1990, Mazzeo and Pacard 2006].
 condition holds at the neck:*
 
 ```math
-\sum_{\alpha} n_\alpha \cdot \vec{H}_\alpha = 0 \tag{9.1}
+\sum_{\alpha} n_\alpha \cdot \vec{H}_\alpha = 0
 ```
+
+(Equation 9.1)
 
 *where the sum is over the neck attachment points $\alpha$, $n_\alpha$ is the
 outward unit normal, and $\vec{H}_\alpha$ is the mean curvature vector at the

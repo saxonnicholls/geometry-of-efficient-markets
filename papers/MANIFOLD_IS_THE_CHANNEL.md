@@ -4,7 +4,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper 0.9** — Foundation
+**Paper 0.9** — Foundations
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 
@@ -97,15 +97,19 @@ M_{\mathcal{C}} = \{p(\cdot|x) : x \in \mathcal{X}\} \subset \Delta_{|\mathcal{Y
 *equipped with the Fisher-Rao metric*
 
 ```math
-g^{\rm FR}_{ij}(x) = \sum_y \frac{1}{p(y|x)} \frac{\partial p(y|x)}{\partial x^i} \frac{\partial p(y|x)}{\partial x^j}. \tag{1.1}
+g^{\rm FR}_{ij}(x) = \sum_y \frac{1}{p(y|x)} \frac{\partial p(y|x)}{\partial x^i} \frac{\partial p(y|x)}{\partial x^j}.
 ```
+
+(Equation 1.1)
 
 This is standard information geometry (Amari [2016], Chapter 2). The channel
 capacity is:
 
 ```math
-C = \max_{p(x)} I(X; Y) \tag{1.2}
+C = \max_{p(x)} I(X; Y)
 ```
+
+(Equation 1.2)
 
 — the maximum mutual information over input distributions. The capacity-achieving
 input distribution is the one that "fills" the channel manifold most efficiently.
@@ -121,8 +125,10 @@ defines a DMC $\mathcal{C}_{M} = (M^r, K_t(b'|b), M^r)$ whose channel manifold
 IS $M^r$ and whose capacity IS the Kelly growth rate:*
 
 ```math
-C(\mathcal{C}_{M}) = h_{\rm Kelly}. \tag{1.3}
+C(\mathcal{C}_{M}) = h_{\rm Kelly}.
 ```
+
+(Equation 1.3)
 
 *The Fisher-Rao metric of the channel manifold equals the Fisher-Rao metric
 of $M^r$.*
@@ -184,8 +190,10 @@ $r = 3$ factors) and a sub-market $M_{\rm sub}$ (e.g., the EUR/USD pair,
 effectively 1-dimensional). The projection:
 
 ```math
-\pi: M_{\rm parent} \to M_{\rm sub} \tag{2.1}
+\pi: M_{\rm parent} \to M_{\rm sub}
 ```
+
+(Equation 2.1)
 
 is a fiber bundle with fiber $F = \pi^{-1}(b_{\rm sub})$ — the set of all
 parent states consistent with the observed sub-market state.
@@ -208,8 +216,10 @@ $\mathcal{C}_\pi$ with:*
 *The channel capacity is:*
 
 ```math
-C(\mathcal{C}_\pi) = h_{\rm Kelly}^{\rm parent} - h_{\rm Kelly}^{\rm fiber} \tag{2.2}
+C(\mathcal{C}_\pi) = h_{\rm Kelly}^{\rm parent} - h_{\rm Kelly}^{\rm fiber}
 ```
+
+(Equation 2.2)
 
 *— the Kelly rate of the parent minus the Kelly rate of the fiber. The
 information lost in the projection is exactly the fiber's Kelly rate.*
@@ -295,14 +305,18 @@ must equal the composition of the channel from EUR to USD and then USD to JPY.
 In the channel-manifold framework:
 
 ```math
-\mathcal{C}_{\rm EUR \to JPY} = \mathcal{C}_{\rm EUR \to USD} \circ \mathcal{C}_{\rm USD \to JPY} \tag{3.1}
+\mathcal{C}_{\rm EUR \to JPY} = \mathcal{C}_{\rm EUR \to USD} \circ \mathcal{C}_{\rm USD \to JPY}
 ```
+
+(Equation 3.1)
 
 The composed channel has capacity:
 
 ```math
-C(\mathcal{C}_{1} \circ \mathcal{C}_{2}) \leq \min(C(\mathcal{C}_{1}), C(\mathcal{C}_{2})) \tag{3.2}
+C(\mathcal{C}_{1} \circ \mathcal{C}_{2}) \leq \min(C(\mathcal{C}_{1}), C(\mathcal{C}_{2}))
 ```
+
+(Equation 3.2)
 
 (the data processing inequality). The direct channel has capacity
 $C(\mathcal{C}_{\rm direct})$. When the composed capacity equals the direct
@@ -310,8 +324,10 @@ capacity, the triangle is "lossless" — no information is lost by routing
 through USD. When they differ, the gap is the **triangular arbitrage profit**:
 
 ```math
-\alpha_{\rm tri} = C(\mathcal{C}_{\rm direct}) - C(\mathcal{C}_{1} \circ \mathcal{C}_{2}) \tag{3.3}
+\alpha_{\rm tri} = C(\mathcal{C}_{\rm direct}) - C(\mathcal{C}_{1} \circ \mathcal{C}_{2})
 ```
+
+(Equation 3.3)
 
 This gives triangular arbitrage an information-theoretic interpretation: it is
 the capacity gap between the direct and composed channels. HFT firms
@@ -328,8 +344,10 @@ information theory.
 $M_1 \#_{\rm neck} M_2$ defines a cascaded channel with:*
 
 ```math
-C(M_1 \# M_2) = \min\left(C(M_1), C(M_2), \frac{\pi^2}{L_{\rm neck}^{2}}\right) \tag{3.4}
+C(M_1 \# M_2) = \min\left(C(M_1), C(M_2), \frac{\pi^2}{L_{\rm neck}^{2}}\right)
 ```
+
+(Equation 3.4)
 
 *where $L_{\rm neck}$ is the neck length (the Fisher-Rao diameter of the
 connecting region). The channel capacity of the connected sum is limited by
@@ -350,8 +368,10 @@ retransmit through the ambient channel. The relay capacity theorem (Cover
 and El Gamal [1979]) gives:
 
 ```math
-C_{\rm relay} \leq \max_{p(x,x_1)} \min\{I(X, X_1; Y), I(X; Y, Y_1|X_1)\} \tag{3.5}
+C_{\rm relay} \leq \max_{p(x,x_1)} \min\{I(X, X_1; Y), I(X; Y, Y_1|X_1)\}
 ```
+
+(Equation 3.5)
 
 In our framework:
 - $X$ = the trade (market channel input)
@@ -367,8 +387,10 @@ make it exact:
 provided by off-manifold market makers is:*
 
 ```math
-C_{\rm relay} = \frac{1}{2}\log\left(1 + \frac{\mathcal{W}(M^r)}{\mathcal{W}_{\rm min}}\right) \tag{3.6}
+C_{\rm relay} = \frac{1}{2}\log\left(1 + \frac{\mathcal{W}(M^r)}{\mathcal{W}_{\rm min}}\right)
 ```
+
+(Equation 3.6)
 
 *where $\mathcal{W}_{\rm min} = 4\pi$ is the Willmore minimum for closed
 surfaces (the Li-Yau bound). This is the AWGN channel capacity formula with
@@ -395,8 +417,10 @@ output (price) is observed by the input (traders), who adjust their input
 In Shannon's framework, a channel with feedback has the structure:
 
 ```math
-X_t = f_t(W, Y^{t-1}), \qquad Y_t = g(X_t, Z_t) \tag{4.1}
+X_t = f_t(W, Y^{t-1}), \qquad Y_t = g(X_t, Z_t)
 ```
+
+(Equation 4.1)
 
 where $W$ is the message, $Y^{t-1} = (Y_1, \ldots, Y_{t-1})$ is the feedback
 (past outputs), $X_t$ is the channel input at time $t$, and $Z_t$ is the noise.
@@ -415,8 +439,10 @@ depend on all traders' past actions, which depend on the market's earlier
 outputs. The price is a fixed point of this feedback loop:
 
 ```math
-p^{\ast} = \Phi(p^{\ast}) \tag{4.2}
+p^{\ast} = \Phi(p^{\ast})
 ```
+
+(Equation 4.2)
 
 where $\Phi$ is the mapping from current price to the price implied by all
 traders' optimal responses to the current price. The rational expectations
@@ -428,8 +454,10 @@ Cover and Thomas [2006], Theorem 8.12: **Feedback does not increase the
 capacity of a discrete memoryless channel.**
 
 ```math
-C_{\rm feedback} = C_{\rm no\text{-}feedback} \quad \text{(for DMCs)} \tag{4.3}
+C_{\rm feedback} = C_{\rm no\text{-}feedback} \quad \text{(for DMCs)}
 ```
+
+(Equation 4.3)
 
 This is a profound result for markets. It says: the information capacity of
 the market — the Kelly rate $h_{\rm Kelly}$ — is NOT increased by the fact
@@ -449,8 +477,10 @@ of the noise process (Kim [2010]).
 of the market channel with feedback exceeds the no-feedback capacity by:*
 
 ```math
-C_{\rm feedback} - C_{\rm no\text{-}feedback} = \frac{1}{2}\log\det\left(I + \frac{\Sigma_{\rm signal}}{\Sigma_{\rm noise}}\right) - \frac{1}{2}\log\left(1 + \frac{\text{tr}(\Sigma_{\rm signal})}{\text{tr}(\Sigma_{\rm noise})}\right) \tag{4.4}
+C_{\rm feedback} - C_{\rm no\text{-}feedback} = \frac{1}{2}\log\det\left(I + \frac{\Sigma_{\rm signal}}{\Sigma_{\rm noise}}\right) - \frac{1}{2}\log\left(1 + \frac{\text{tr}(\Sigma_{\rm signal})}{\text{tr}(\Sigma_{\rm noise})}\right)
 ```
+
+(Equation 4.4)
 
 *The feedback gain is zero when the signal and noise covariances are
 proportional ($\Sigma_{\rm signal} \propto \Sigma_{\rm noise}$) — the CAPM
@@ -532,8 +562,10 @@ At each level $k$, there is a theory $\mathcal{T}_{k}$ — the set of provable
 statements about the market at that level. The theories are nested:
 
 ```math
-\mathcal{T}_{0} \subset \mathcal{T}_{1} \subset \mathcal{T}_{2} \subset \mathcal{T}_{3} \tag{5.1}
+\mathcal{T}_{0} \subset \mathcal{T}_{1} \subset \mathcal{T}_{2} \subset \mathcal{T}_{3}
 ```
+
+(Equation 5.1)
 
 because everything provable about a sub-market is provable in the parent
 theory (the parent has access to more data and more structure).
@@ -541,14 +573,18 @@ theory (the parent has access to more data and more structure).
 **Gödel's second incompleteness theorem** applied to this tower:
 
 ```math
-\mathcal{T}_{k} \nvdash \mathrm{Con}(\mathcal{T}_{k}) \tag{5.2}
+\mathcal{T}_{k} \nvdash \mathrm{Con}(\mathcal{T}_{k})
 ```
+
+(Equation 5.2)
 
 No level can prove its own consistency. But:
 
 ```math
-\mathcal{T}_{k+1} \vdash \mathrm{Con}(\mathcal{T}_{k}) \tag{5.3}
+\mathcal{T}_{k+1} \vdash \mathrm{Con}(\mathcal{T}_{k})
 ```
+
+(Equation 5.3)
 
 The parent market CAN prove the consistency of the sub-market theory. The
 parent market has a stronger theory — it can see things about the sub-market
@@ -571,8 +607,10 @@ The Giry monad $P$ maps a measurable space $X$ to the space of probability
 measures $P(X)$ (CONVEXIFICATION.md, DUAL_TOWER.md). Iterating:
 
 ```math
-X \to P(X) \to P(P(X)) \to P(P(P(X))) \to \cdots \tag{5.4}
+X \to P(X) \to P(P(X)) \to P(P(P(X))) \to \cdots
 ```
+
+(Equation 5.4)
 
 Each level adds a layer of uncertainty about the previous level. The tower of
 market theories has the same structure:
@@ -655,20 +693,26 @@ The insider has access to a wider channel. Their projection $\pi_{\rm insider}$
 has a smaller fiber than the public projection $\pi_{\rm public}$:
 
 ```math
-\dim(F_{\rm insider}) < \dim(F_{\rm public}) \tag{6.1}
+\dim(F_{\rm insider}) < \dim(F_{\rm public})
 ```
+
+(Equation 6.1)
 
 The insider's channel capacity is higher:
 
 ```math
-C(\mathcal{C}_{\rm insider}) > C(\mathcal{C}_{\rm public}) \tag{6.2}
+C(\mathcal{C}_{\rm insider}) > C(\mathcal{C}_{\rm public})
 ```
+
+(Equation 6.2)
 
 And — this is the new result — the insider's Gödel wall is further away:
 
 ```math
-\mathcal{T}_{\rm insider} \supsetneq \mathcal{T}_{\rm public} \tag{6.3}
+\mathcal{T}_{\rm insider} \supsetneq \mathcal{T}_{\rm public}
 ```
+
+(Equation 6.3)
 
 The insider can prove statements that the public theory cannot. This is not
 just "more data" — it is a **stronger axiomatic system**. The insider who
@@ -687,8 +731,10 @@ information within their causal past).
 available to an observer at $(t_0, b_0)$ is generated by the axioms:*
 
 ```math
-\mathcal{T}(t_0, b_0) = \langle \phi : \phi \text{ is witnessed in } \mathcal{J}^{-}(t_0, b_0) \rangle \tag{6.4}
+\mathcal{T}(t_0, b_0) = \langle \phi : \phi \text{ is witnessed in } \mathcal{J}^{-}(t_0, b_0) \rangle
 ```
+
+(Equation 6.4)
 
 *where $\mathcal{J}^{-}(t_0, b_0)$ is the causal past (past lightcone) of the
 observer. Observers with wider lightcones have strictly stronger theories.*
@@ -724,8 +770,10 @@ a tuple $(\mathcal{X}, \mathcal{Y}, \{p_\theta(\cdot|\cdot)\}_{\theta \in \Theta
 
 *The evolution:*
 ```math
-\theta_{t+1} = \Phi(\theta_t, Y_t), \qquad Y_t \sim p_{\theta_t}(\cdot|X_t) \tag{7.1}
+\theta_{t+1} = \Phi(\theta_t, Y_t), \qquad Y_t \sim p_{\theta_t}(\cdot|X_t)
 ```
+
+(Equation 7.1)
 
 *The channel rewires itself after every transmission.*
 
@@ -748,8 +796,10 @@ just relay through the channel — they reshape the channel by relaying through 
 self-referential channel is:*
 
 ```math
-C_{\rm SR} = \lim_{T \to \infty} \frac{1}{T} \max_{p(x^T)} I(X^T; Y^T) \tag{7.2}
+C_{\rm SR} = \lim_{T \to \infty} \frac{1}{T} \max_{p(x^T)} I(X^T; Y^T)
 ```
+
+(Equation 7.2)
 
 *This limit exists when the self-modification map $\Phi$ is contractive
 (the channel converges to a stationary kernel). The stationary capacity
@@ -768,8 +818,10 @@ in crises (the self-modification is expansive, the channel is non-stationary).
 The self-referential channel has a fixed point when:
 
 ```math
-\theta^{\ast} = \Phi(\theta^{\ast}, Y^{\ast}), \qquad Y^{\ast} \sim p_{\theta^{\ast}}(\cdot|X^{\ast}) \tag{7.3}
+\theta^{\ast} = \Phi(\theta^{\ast}, Y^{\ast}), \qquad Y^{\ast} \sim p_{\theta^{\ast}}(\cdot|X^{\ast})
 ```
+
+(Equation 7.3)
 
 — the channel parameters are stable under their own output. This is the
 rational expectations equilibrium. The price $p^{\ast}$ is a fixed point of the
@@ -803,8 +855,10 @@ The market ceases to exist. Examples: company delisting, currency abolition
 (the drachma disappearing into the euro).
 
 ```math
-\text{Vol}(M_{\rm sub}) \to 0 \implies C(\mathcal{C}_{\rm sub}) \to 0 \tag{8.1}
+\text{Vol}(M_{\rm sub}) \to 0 \implies C(\mathcal{C}_{\rm sub}) \to 0
 ```
+
+(Equation 8.1)
 
 **Type II singularity (neck pinch):** A neck connecting two regions of the
 manifold collapses. The manifold splits into two disconnected components.
@@ -812,8 +866,10 @@ One channel becomes two independent channels. Example: the EMU crisis,
 where Greek and German bond manifolds disconnected.
 
 ```math
-M \to M_1 \sqcup M_2, \qquad C(\mathcal{C}_{\rm neck}) \to 0 \tag{8.2}
+M \to M_1 \sqcup M_2, \qquad C(\mathcal{C}_{\rm neck}) \to 0
 ```
+
+(Equation 8.2)
 
 **Type II REVERSE (neck formation):** Two previously disconnected manifolds
 develop a connecting neck. Two channels merge into one. The new channel
@@ -823,8 +879,10 @@ a new derivatives market, the launch of Bitcoin futures (connecting
 crypto $M_{\rm BTC}$ to traditional finance $M_{\rm CME}$).
 
 ```math
-M_1 \sqcup M_2 \to M_1 \# M_2, \qquad C_{\rm new} > C(M_1) + C(M_2) \tag{8.3}
+M_1 \sqcup M_2 \to M_1 \# M_2, \qquad C_{\rm new} > C(M_1) + C(M_2)
 ```
+
+(Equation 8.3)
 
 The inequality in (8.3) — that the connected channel has MORE capacity than
 the sum of its parts — is the information-theoretic content of market creation.
@@ -855,8 +913,10 @@ above. This is the information-theoretic content of "creative destruction" —
 Schumpeter's process has a channel-capacity formulation:
 
 ```math
-\frac{d}{dt} C_{\rm total} = \sum_k \frac{d}{dt} C_k + \sum_{\rm necks} \frac{d}{dt} C_{\rm neck} \tag{8.4}
+\frac{d}{dt} C_{\rm total} = \sum_k \frac{d}{dt} C_k + \sum_{\rm necks} \frac{d}{dt} C_{\rm neck}
 ```
+
+(Equation 8.4)
 
 Total channel capacity is conserved (up to observation costs — see Section 9)
 across the hierarchy. What disappears at one level reappears at another.
@@ -869,8 +929,10 @@ $M_{\rm ambient}$, then $M_{\rm sub}$ is NOT in general a minimal surface
 within $M_{\rm ambient}$. The mean curvature adds:
 
 ```math
-H_{\rm sub \hookrightarrow ambient} = H_{\rm sub \hookrightarrow parent} + A(H_{\rm parent \hookrightarrow ambient}) \tag{8.5}
+H_{\rm sub \hookrightarrow ambient} = H_{\rm sub \hookrightarrow parent} + A(H_{\rm parent \hookrightarrow ambient})
 ```
+
+(Equation 8.5)
 
 where $A$ is the shape operator. A market that is efficient WITHIN its sector
 may not be efficient within the global market. The residual inefficiency comes
@@ -948,15 +1010,19 @@ determined by the total observation cost through the full hierarchy.
 $n$ bits of market state is:*
 
 ```math
-\text{Cost}(n) \geq n \cdot s_{\rm min} \tag{9.1}
+\text{Cost}(n) \geq n \cdot s_{\rm min}
 ```
+
+(Equation 9.1)
 
 *where $s_{\rm min}$ is the minimum half-spread in the market. The total
 cost of maintaining a filtration with $N_t$ atoms is:*
 
 ```math
-\text{Cost}(\mathcal{F}_{t}) \geq \log_2(N_t) \cdot s_{\rm min} \tag{9.2}
+\text{Cost}(\mathcal{F}_{t}) \geq \log_2(N_t) \cdot s_{\rm min}
 ```
+
+(Equation 9.2)
 
 *per time step.*
 
@@ -984,8 +1050,10 @@ inefficiency.**
 Formally:
 
 ```math
-\mathcal{W}^{\ast} \geq \frac{\text{Cost of maintaining } \mathcal{F}^{M}_t}{C_{\rm relay}} \tag{9.3}
+\mathcal{W}^{\ast} \geq \frac{\text{Cost of maintaining } \mathcal{F}^{M}_t}{C_{\rm relay}}
 ```
+
+(Equation 9.3)
 
 The optimal Willmore energy (optimal inefficiency from OBSERVERS_AND_CHANNELS
 Theorem O5) is bounded below by the ratio of observation cost to relay
@@ -995,8 +1063,10 @@ observation — violating Landauer.
 ### 9.5 The observation-efficiency tradeoff
 
 ```math
-\underbrace{\mathcal{W}(M)}_{\text{inefficiency}} = \underbrace{\mathcal{W}^{\ast}_{\rm structural}}_{\text{ambient shortcut capacity}} + \underbrace{\mathcal{W}_{\rm Landauer}}_{\text{observation cost bound}} + \underbrace{\mathcal{W}_{\rm excess}}_{\text{exploitable alpha}} \tag{9.4}
+\underbrace{\mathcal{W}(M)}_{\text{inefficiency}} = \underbrace{\mathcal{W}^{\ast}_{\rm structural}}_{\text{ambient shortcut capacity}} + \underbrace{\mathcal{W}_{\rm Landauer}}_{\text{observation cost bound}} + \underbrace{\mathcal{W}_{\rm excess}}_{\text{exploitable alpha}}
 ```
+
+(Equation 9.4)
 
 The total Willmore energy decomposes into:
 1. **Structural inefficiency** $\mathcal{W}^{\ast}_{\rm structural}$: the positive
@@ -1011,8 +1081,10 @@ The Sharpe-curvature identity $\mathrm{Sharpe}^{\ast} = \|H\|$ combined with thi
 decomposition gives:
 
 ```math
-\mathrm{Sharpe}^{\ast} = \sqrt{\mathcal{W}^{\ast}_{\rm structural}/\text{Vol}(M) + \mathcal{W}_{\rm Landauer}/\text{Vol}(M) + \mathcal{W}_{\rm excess}/\text{Vol}(M)} \tag{9.5}
+\mathrm{Sharpe}^{\ast} = \sqrt{\mathcal{W}^{\ast}_{\rm structural}/\text{Vol}(M) + \mathcal{W}_{\rm Landauer}/\text{Vol}(M) + \mathcal{W}_{\rm excess}/\text{Vol}(M)}
 ```
+
+(Equation 9.5)
 
 Only the third term is tradeable. The first two are the "cost of doing
 business" — the irreducible Sharpe ratio that exists even in a market as
@@ -1068,8 +1140,10 @@ The 120 triangular arbitrage constraints (for $N = 10$ currencies:
 $\binom{10}{3} = 120$) are 120 channel composition constraints:
 
 ```math
-\mathcal{C}_{ij} = \mathcal{C}_{ik} \circ \mathcal{C}_{kj} \quad \forall i, j, k \tag{7.1}
+\mathcal{C}_{ij} = \mathcal{C}_{ik} \circ \mathcal{C}_{kj} \quad \forall i, j, k
 ```
+
+(Equation 7.1)
 
 When all constraints are satisfied (perfect triangular arbitrage):
 - All composed channels achieve the same capacity as the direct channels
@@ -1089,8 +1163,10 @@ the neck connecting a currency sub-manifold to the rest of the FX manifold
 pinches. In channel terms:
 
 ```math
-C(\mathcal{C}_{\rm crisis}) \to 0 \tag{7.2}
+C(\mathcal{C}_{\rm crisis}) \to 0
 ```
+
+(Equation 7.2)
 
 The channel capacity goes to zero — the crisis currency becomes causally
 disconnected from the rest of the FX market. Information no longer propagates

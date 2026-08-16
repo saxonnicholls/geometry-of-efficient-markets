@@ -3,7 +3,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper VI.1** — *The Geometry of Efficient Markets*
+**Paper VI.4** — Accessible Markets
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 
@@ -101,8 +101,10 @@ The Fisher-Rao metric on $M^s_{\rm goods}$ gives the **information-theoretic
 distance between consumption bundles** — the Bhattacharyya distance between
 two expenditure weight vectors $w_1$ and $w_2$:
 ```math
-d_{g^{\rm FR}}(w_1, w_2) = 2\arccos\!\sum_i\sqrt{w_{1,i}w_{2,i}} \tag{1.1}
+d_{g^{\rm FR}}(w_1, w_2) = 2\arccos\!\sum_i\sqrt{w_{1,i}w_{2,i}}
 ```
+
+(Equation 1.1)
 
 ### 1.3 The labour market manifold $M^t_{\rm lab}$
 
@@ -136,8 +138,10 @@ the sectoral inflation covector $\pi = (\pi^{(1)},\ldots,\pi^{(d_g)})$:*
 
 ```math
 \pi_t^{\rm geo} = |\pi|_{(g^{\rm FR})^{-1}}
-= \sqrt{\sum_i w_i \left(\frac{\dot{p}_{i,t}}{p_{i,t}}\right)^2} \tag{2.1}
+= \sqrt{\sum_i w_i \left(\frac{\dot{p}_{i,t}}{p_{i,t}}\right)^2}
 ```
+
+(Equation 2.1)
 
 *The Fisher-Rao metric on the goods simplex is $g^{\rm FR}_{ij} = \delta_{ij}/w_i$.
 The dual (inverse) metric is $(g^{\rm FR})^{-1}_{ij} = w_i\delta_{ij}$, so the
@@ -164,8 +168,10 @@ expenditure shares themselves.
 
 **Sectoral inflation.** The geometric inflation decomposes into:
 ```math
-\pi_t^{\rm geo} = \sqrt{\sum_s w_s \left(\pi_t^{(s)}\right)^2} \tag{2.2}
+\pi_t^{\rm geo} = \sqrt{\sum_s w_s \left(\pi_t^{(s)}\right)^2}
 ```
+
+(Equation 2.2)
 
 where $s$ indexes the CPI sub-categories (energy, food, shelter, services, goods).
 Each sector contributes independently. **Headline inflation is the dual Fisher-Rao norm
@@ -179,8 +185,10 @@ not in the goods manifold itself. The **inflation manifold** is a subset of the
 unit tangent bundle:
 
 ```math
-\mathcal{I} = \{(p, v) \in TM^s_{\rm goods} : |v|_{g^{\rm FR}} = \pi_{\rm target}\} \tag{2.3}
+\mathcal{I} = \{(p, v) \in TM^s_{\rm goods} : |v|_{g^{\rm FR}} = \pi_{\rm target}\}
 ```
+
+(Equation 2.3)
 
 — the set of (price level, inflation velocity) pairs consistent with the central
 bank's inflation target. This is a codimension-1 submanifold of $TM^s_{\rm goods}$,
@@ -206,8 +214,10 @@ The economy's state is described by a triple
 We focus on the financial-goods pair. Define the **combined market space**:
 
 ```math
-\mathcal{B} = M^r_{\rm fin}\times_{f} M^s_{\rm goods} \tag{3.1}
+\mathcal{B} = M^r_{\rm fin}\times_{f} M^s_{\rm goods}
 ```
+
+(Equation 3.1)
 
 as a fiber bundle with:
 - **Base:** $M^r_{\rm fin}$ (the financial market — where capital is allocated)
@@ -221,8 +231,10 @@ A **connection** on $\mathcal{B}$ specifies, for each financial market state $b 
 and each tangent direction $v\in T_b M^r_{\rm fin}$, how the goods market state moves:
 
 ```math
-\nabla^{\rm flow}_{v} w = \Gamma^{\rm flow}(b,w)\cdot v \tag{3.2}
+\nabla^{\rm flow}_{v} w = \Gamma^{\rm flow}(b,w)\cdot v
 ```
+
+(Equation 3.2)
 
 where $\Gamma^{\rm flow}$ is the **capital flow connection coefficient** — a matrix
 encoding how much goods market displacement $dw$ results from a given financial
@@ -232,8 +244,10 @@ market displacement $db$.
 encodes the capital flow rate between markets:
 
 ```math
-A^{\rm flow}_{ij}(b) = \frac{\partial w_j}{\partial b_i}\bigg|_{\rm equilibrium} \tag{3.3}
+A^{\rm flow}_{ij}(b) = \frac{\partial w_j}{\partial b_i}\bigg|_{\rm equilibrium}
 ```
+
+(Equation 3.3)
 
 — how much the goods price weight $w_j$ changes when the financial weight $b_i$ changes.
 
@@ -244,8 +258,10 @@ A^{\rm flow}_{ij}(b) = \frac{\partial w_j}{\partial b_i}\bigg|_{\rm equilibrium}
 flow velocity:*
 
 ```math
-\pi_t = |\iota_v F^{\rm flow}_{t}|_{g^{\rm FR}} \tag{3.4}
+\pi_t = |\iota_v F^{\rm flow}_{t}|_{g^{\rm FR}}
 ```
+
+(Equation 3.4)
 
 *where $F^{\rm flow} = dA^{\rm flow} + A^{\rm flow}\wedge A^{\rm flow}$ is the curvature
 2-form of $\nabla^{\rm flow}$, and $v$ is the capital flow velocity vector.*
@@ -287,16 +303,20 @@ directions:
 
 **The O'Neill $A$ tensor:**
 ```math
-A_X Y = \Pi_V(\nabla_{\Pi_H X}\Pi_H Y) + \Pi_H(\nabla_{\Pi_H X}\Pi_V Y) \tag{3.5}
+A_X Y = \Pi_V(\nabla_{\Pi_H X}\Pi_H Y) + \Pi_H(\nabla_{\Pi_H X}\Pi_V Y)
 ```
+
+(Equation 3.5)
 
 measures how much horizontal (financial) movements create vertical (goods) movements
 and vice versa. **$A$ = the capital flow intensity between markets.**
 
 **The O'Neill $T$ tensor:**
 ```math
-T_U V = \Pi_H(\nabla_{\Pi_V U}\Pi_V V) + \Pi_V(\nabla_{\Pi_V U}\Pi_H V) \tag{3.6}
+T_U V = \Pi_H(\nabla_{\Pi_V U}\Pi_V V) + \Pi_V(\nabla_{\Pi_V U}\Pi_H V)
 ```
+
+(Equation 3.6)
 
 measures how goods market curvature affects financial market geometry.
 **$T$ = the feedback from goods prices to financial asset prices.**
@@ -304,8 +324,10 @@ measures how goods market curvature affects financial market geometry.
 **The Grey-O'Neill formula** gives the sectional curvature of $\mathcal{B}$:
 ```math
 K_{\mathcal{B}}(X,U) = K_{\rm fin}(\Pi_H X) + K_{\rm goods}(\Pi_V U)
-+ |A_{X}U|^2 - |T_U X|^2 \tag{3.7}
++ |A_{X}U|^2 - |T_U X|^2
 ```
+
+(Equation 3.7)
 
 The total curvature of the combined economy is the sum of the curvatures of the
 individual markets plus the cross-terms from the O'Neill tensors. **A high-inflation
@@ -323,16 +345,20 @@ market and returns to the financial market. The accumulated **holonomy** is the
 Berry phase from FIBER_BUNDLES.md, now given an economic interpretation:
 
 ```math
-\gamma_{\rm Fisher} = \oint_{\rm cycle}\nabla^{\rm flow} \tag{4.1}
+\gamma_{\rm Fisher} = \oint_{\rm cycle}\nabla^{\rm flow}
 ```
+
+(Equation 4.1)
 
 **Theorem 4.1** *(Fisher equation = holonomy identity)*.
 *The real return on the financial manifold equals the nominal return minus the
 holonomy of the capital flow connection around the investment cycle:*
 
 ```math
-r_{\rm real} = r_{\rm nom} - \gamma_{\rm Fisher} \tag{4.2}
+r_{\rm real} = r_{\rm nom} - \gamma_{\rm Fisher}
 ```
+
+(Equation 4.2)
 
 *For a flat connection (uniform, steady inflation at rate $\pi$):
 $\gamma_{\rm Fisher} = \pi\cdot T$ and (4.2) reduces to the standard Fisher equation
@@ -356,8 +382,10 @@ price stability — is geometrically the interest rate at which the curvature of
 the capital flow connection is zero:
 
 ```math
-r^{\ast} : F^{\rm flow}(r^{\ast}) = 0 \tag{4.3}
+r^{\ast} : F^{\rm flow}(r^{\ast}) = 0
 ```
+
+(Equation 4.3)
 
 The central bank's problem is to find $r^{\ast}$ and set the policy rate equal to it.
 When the policy rate $r_{\rm policy} < r^{\ast}$: the connection has positive curvature
@@ -380,18 +408,25 @@ The classical quantity theory $MV = PQ$ is a statement about volumes on the mani
 
 $M$ (money supply) = volume of the financial market manifold:
 ```math
-M \propto \mathrm{vol}(M^r_{\rm fin}) = \int_{M^r_{\rm fin}}d\mathrm{vol}_{g^{\rm FR}} \tag{5.1}
+M \propto \mathrm{vol}(M^r_{\rm fin}) = \int_{M^r_{\rm fin}}d\mathrm{vol}_{g^{\rm FR}}
 ```
+
+(Equation 5.1)
 
 $V$ (velocity) = the geodesic flow rate of capital between $M^r_{\rm fin}$ and $M^s_{\rm goods}$:
 ```math
-V = |\nabla^{\rm flow}|_{g_{\rm combined}} \tag{5.2}
+V = |\nabla^{\rm flow}|_{g_{\rm combined}}
 ```
+
+(Equation 5.2)
 
 $P$ (price level) = the geometric (Törnqvist) price index relative to a base period:
 ```math
-P_t = \exp\!\left(\sum_i w_i \log\frac{p_{i,t}}{p_{i,0}}\right) \tag{5.3}
+P_t = \exp\!\left(\sum_i w_i \log\frac{p_{i,t}}{p_{i,0}}\right)
 ```
+
+(Equation 5.3)
+
 This equals 1 at the base period and grows with the weighted geometric average
 of price relatives. Unlike a Fisher-Rao distance of expenditure shares, this
 correctly registers uniform inflation ($P_t = e^{\pi_0 t}$ when all prices
@@ -399,8 +434,10 @@ grow at rate $\pi_0$).
 
 $Q$ (real output) = volume of the goods market manifold:
 ```math
-Q \propto \mathrm{vol}(M^s_{\rm goods}) \tag{5.4}
+Q \propto \mathrm{vol}(M^s_{\rm goods})
 ```
+
+(Equation 5.4)
 
 **Theorem 5.1** *(Geometric quantity theory = Gauss's law on the fiber bundle)*.
 *The quantity theory $MV = PQ$ is the integrated divergence theorem applied to
@@ -408,8 +445,10 @@ the capital flow connection:*
 
 ```math
 \int_{M^r_{\rm fin}}\mathrm{div}(\nabla^{\rm flow})\,d\mathrm{vol}_{\rm fin}
-= \int_{M^s_{\rm goods}}\pi\,d\mathrm{vol}_{\rm goods} \tag{5.5}
+= \int_{M^s_{\rm goods}}\pi\,d\mathrm{vol}_{\rm goods}
 ```
+
+(Equation 5.5)
 
 *The left side is the total capital outflow from the financial manifold (money creation
 times velocity). The right side is the total inflation load on the goods manifold
@@ -430,8 +469,10 @@ times velocity). The right side is the total inflation load on the goods manifol
 
 The Federal Reserve's Taylor rule:
 ```math
-r_{\rm policy} = r^{\ast} + 1.5(\pi - \pi^{\ast}) + 0.5(y - y^{\ast}) \tag{6.1}
+r_{\rm policy} = r^{\ast} + 1.5(\pi - \pi^{\ast}) + 0.5(y - y^{\ast})
 ```
+
+(Equation 6.1)
 
 where $\pi^{\ast}$ is the inflation target, $y-y^{\ast}$ is the output gap.
 
@@ -444,13 +485,17 @@ on both manifolds simultaneously — a multi-manifold LQG controller
 
 The optimal LQG controller for the combined system steers:
 ```math
-\dot{r}_{\rm policy} = -K_\pi(\pi-\pi^{\ast}) - K_y(y-y^{\ast}) \tag{6.2}
+\dot{r}_{\rm policy} = -K_\pi(\pi-\pi^{\ast}) - K_y(y-y^{\ast})
 ```
+
+(Equation 6.2)
 
 The Taylor coefficients are the LQG gains:
 ```math
-K_\pi = \sqrt{q_\pi/\rho_\pi}, \qquad K_y = \sqrt{q_y/\rho_y} \tag{6.3}
+K_\pi = \sqrt{q_\pi/\rho_\pi}, \qquad K_y = \sqrt{q_y/\rho_y}
 ```
+
+(Equation 6.3)
 
 where $q_\pi, q_y$ are the inflation and output gap penalties and $\rho_\pi, \rho_y$
 are the rate-change costs. **Taylor's empirical coefficients ($K_\pi = 1.5$, $K_y = 0.5$)
@@ -480,14 +525,18 @@ the European manifold $M^{r_{\rm EU}}_{\rm fin}$, etc. — capital flows between
 are geodesics on the product manifold:
 
 ```math
-M^r_{\rm int} = M^{r_{\rm US}}_{\rm fin}\times M^{r_{\rm EU}}_{\rm fin}\times\cdots \tag{7.1}
+M^r_{\rm int} = M^{r_{\rm US}}_{\rm fin}\times M^{r_{\rm EU}}_{\rm fin}\times\cdots
 ```
+
+(Equation 7.1)
 
 **The exchange rate** is the Fisher-Rao distance between the US and EU financial manifolds:
 
 ```math
-S_{\rm FX} = d_{g^{\rm FR}}(b^{\ast}_{\rm US}, \Phi(b^{\ast}_{\rm EU})) \tag{7.2}
+S_{\rm FX} = d_{g^{\rm FR}}(b^{\ast}_{\rm US}, \Phi(b^{\ast}_{\rm EU}))
 ```
+
+(Equation 7.2)
 
 where $\Phi$ is the currency conversion map sending EU portfolio weights to the
 same asset space as the US portfolio.
@@ -505,8 +554,10 @@ loop in the international capital flow fiber bundle. The expected return of the
 carry trade is the Berry phase accumulated going around this loop:
 
 ```math
-\gamma_{\rm carry} = \oint_{\rm FX\,cycle}\nabla^{\rm int\,flow} \tag{7.3}
+\gamma_{\rm carry} = \oint_{\rm FX\,cycle}\nabla^{\rm int\,flow}
 ```
+
+(Equation 7.3)
 
 Under UIP: $\gamma_{\rm carry} = 0$ (flat international connection).
 The empirical carry trade premium (Lustig-Verdelhan) is evidence that the
@@ -543,8 +594,10 @@ The **Phillips curve** ($\pi = f(y-y^{\ast})$, inflation rises when output excee
 is the O'Neill $A$-tensor coupling between the goods and labour manifolds:
 
 ```math
-\pi = |A^{\rm goods-lab}(y-y^{\ast})|_{g^{\rm FR}} \tag{8.1}
+\pi = |A^{\rm goods-lab}(y-y^{\ast})|_{g^{\rm FR}}
 ```
+
+(Equation 8.1)
 
 The Phillips curve is not a stable relationship — it shifts when the coupling
 structure between the goods and labour manifolds changes. In geometric terms:

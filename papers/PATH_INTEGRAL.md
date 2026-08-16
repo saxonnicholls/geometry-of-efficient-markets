@@ -4,7 +4,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper IV.4** — *The Geometry of Efficient Markets*
+**Paper IV.3** — New Domains
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 
@@ -28,8 +28,10 @@ on a market on manifold $M^r$ is:
 
 ```math
 V(b,t) = e^{-r(T-t)}\int_{\mathrm{Paths}(M^r)} \mathcal{D}[b]
-e^{-S_M[b]/(2\varepsilon^2)} G(b_T) \tag{0.1}
+e^{-S_M[b]/(2\varepsilon^2)} G(b_T)
 ```
+
+(Equation 0.1)
 
 where $S_M[b] = \int_t^T |\dot b_s + \varepsilon^2\vec{H}(b_s)|^2_{g_M}\,ds$ is the
 Onsager-Machlup action on $M^r$ and the integral is over all continuous paths
@@ -88,8 +90,10 @@ The standard Black-Scholes option pricing formula arises from the path integral
 
 ```math
 V(S,t) = e^{-r(T-t)}\int\mathcal{D}[S]
-\exp\!\left(-\frac{1}{2\sigma^2}\int_t^T\frac{(\dot S/S - \mu)^2}{\,1\,}\,ds\right)G(S_T) \tag{1.1}
+\exp\!\left(-\frac{1}{2\sigma^2}\int_t^T\frac{(\dot S/S - \mu)^2}{\,1\,}\,ds\right)G(S_T)
 ```
+
+(Equation 1.1)
 
 where $\mathcal{D}[S]$ is the Wiener measure on log-normal paths and the action is
 the Onsager-Machlup functional for GBM. The integral is over all continuous paths
@@ -109,8 +113,10 @@ The **geometric Wiener measure** on paths $b:[t,T]\to M^r$ is:
 ```math
 \mathcal{D}^{M}[b] = \lim_{N\to\infty}\prod_{k=0}^{N-1}
 \frac{d\mathrm{vol}_{M}(b_{t_k})}{(4\pi\varepsilon^2\Delta t)^{r/2}}
-\cdot\exp\!\left(-\frac{|b_{t_{k+1}}-b_{t_k}|^2_{g_M}}{4\varepsilon^2\Delta t}\right) \tag{1.2}
+\cdot\exp\!\left(-\frac{|b_{t_{k+1}}-b_{t_k}|^2_{g_M}}{4\varepsilon^2\Delta t}\right)
 ```
+
+(Equation 1.2)
 
 where $d\mathrm{vol}_{M}$ is the Riemannian volume element of $(M^r,g_M)$ and
 $|b-b'|_{g_M}$ is the geodesic distance. This is the heat kernel short-time
@@ -128,8 +134,10 @@ on a Riemannian manifold \[Ikeda-Watanabe 1989\]. For the market process on $M^r
 S_M[b] = \int_t^T\!\left[\frac{1}{2}|\dot b_s|^2_{g_M}
 + \varepsilon^2\vec{H}(b_s)\cdot\dot b_s
 + \frac{\varepsilon^4}{2}|\vec{H}(b_s)|^2_{g_M}
-+ \frac{\varepsilon^2}{6}R_M(b_s)\right]ds \tag{1.3}
++ \frac{\varepsilon^2}{6}R_M(b_s)\right]ds
 ```
+
+(Equation 1.3)
 
 where $R_M$ is the scalar curvature of $(M^r, g_M)$ and $\varepsilon^2 = 1/T$.
 
@@ -147,8 +155,10 @@ where $R_M$ is the scalar curvature of $(M^r, g_M)$ and $\varepsilon^2 = 1/T$.
 
 ```math
 S_M^{\rm eff}[b] = \int_t^T\!\left[\frac{1}{2}|\dot b_s|^2_{g_M}
-+ \frac{\varepsilon^2}{6}R_M(b_s)\right]ds \tag{1.4}
++ \frac{\varepsilon^2}{6}R_M(b_s)\right]ds
 ```
+
+(Equation 1.4)
 
 The action is the kinetic term plus the scalar curvature correction. The curvature
 correction is $+\frac{\varepsilon^2}{6}R_M$ — for positively curved manifolds (CAPM
@@ -176,22 +186,28 @@ V^{\rm WKB}(b,t;b',T) = e^{-r(T-t)}\cdot
 \underbrace{(4\pi\varepsilon^2(T-t))^{-r/2}}_{\text{prefactor}}
 \cdot\underbrace{e^{-d_{g_M}(b,b')^2/(4\varepsilon^2(T-t))}}_{\text{Gaussian in geodesic distance}}
 \cdot\underbrace{J(b,b',T)^{-1/2}}_{\text{Van Vleck det}}
-\cdot G(b') \tag{2.1}
+\cdot G(b')
 ```
+
+(Equation 2.1)
 
 where $J(b,b',T)$ is the **Van Vleck-Morette determinant**:
 
 ```math
-J(b,b',T) = \det\!\left(-\frac{\partial^2 S_{\rm cl}(b,b',T)}{\partial b_i\partial b'_j}\right) \tag{2.2}
+J(b,b',T) = \det\!\left(-\frac{\partial^2 S_{\rm cl}(b,b',T)}{\partial b_i\partial b'_j}\right)
 ```
+
+(Equation 2.2)
 
 **Theorem 2.1** *(Van Vleck = Fisher information)*.
 *At the log-optimal portfolio $b = b^{\ast}$, the Van Vleck-Morette determinant equals
 the Fisher information matrix:*
 
 ```math
-J(b^{\ast},b^{\ast},T) = \det F(b^{\ast}) \tag{2.3}
+J(b^{\ast},b^{\ast},T) = \det F(b^{\ast})
 ```
+
+(Equation 2.3)
 
 *where $F(b^{\ast}) = -\nabla^2 L_T(b^{\ast})|_{b^{\ast}}$ is the Hessian of the Kelly growth rate.*
 
@@ -205,8 +221,10 @@ process, which equals $F(b^{\ast})$ by the Cramér-Rao bound for the efficient m
 
 ```math
 V^{\rm WKB}\big|_{b=b^{\ast}} = e^{-rT}\cdot(4\pi\varepsilon^2 T)^{-r/2}\cdot(\det F(b^{\ast}))^{-1/2}\cdot G(b^{\ast})
-= e^{-rT}\cdot\frac{G(b^{\ast})}{(4\pi T)^{r/2}\sqrt{\det F(b^{\ast})}} \tag{2.4}
+= e^{-rT}\cdot\frac{G(b^{\ast})}{(4\pi T)^{r/2}\sqrt{\det F(b^{\ast})}}
 ```
+
+(Equation 2.4)
 
 This is exactly the Laplace approximation of LAPLACE.md (equation 3.7). **The WKB saddle
 point approximation for the manifold path integral IS the Laplace approximation
@@ -227,8 +245,10 @@ measure with the stationary prior.
 The **overdamped Langevin equation** on the Riemannian manifold $(M^r, g_M)$ is:
 
 ```math
-\dot b_t = -\varepsilon^2\nabla_{g_M}V(b_t) + \varepsilon\,\eta_t \tag{3.1}
+\dot b_t = -\varepsilon^2\nabla_{g_M}V(b_t) + \varepsilon\,\eta_t
 ```
+
+(Equation 3.1)
 
 where $V = -L_T(b)$ is the Kelly potential (negative log-growth rate), and $\eta_t$
 is white noise with covariance $\mathbb{E}[\eta_t^\mu\eta_s^\nu] = g_M^{\mu\nu}(b_t)\delta(t-s)$
@@ -237,8 +257,10 @@ is white noise with covariance $\mathbb{E}[\eta_t^\mu\eta_s^\nu] = g_M^{\mu\nu}(
 For the efficient market ($V$ = constant on $M^r$, i.e., $\nabla_{g_M}L_T = 0$ at $b^{\ast}$):
 
 ```math
-\dot b_t = \varepsilon\,\eta_t \tag{3.2}
+\dot b_t = \varepsilon\,\eta_t
 ```
+
+(Equation 3.2)
 
 Pure diffusion on $M^r$ — the market portfolio performs Brownian motion on the manifold.
 
@@ -246,8 +268,10 @@ For the inefficient market ($V = -L_T$, $\nabla_{g_M}L_T \neq 0$):
 
 ```math
 \dot b_t = \varepsilon^2\nabla_{g_M}L_T(b_t) + \varepsilon\,\eta_t
-= -\varepsilon^2\Pi_{TM}\!\left[\nabla_{g^{\rm FR}}L_T\right] + \varepsilon\,\eta_t \tag{3.3}
+= -\varepsilon^2\Pi_{TM}\!\left[\nabla_{g^{\rm FR}}L_T\right] + \varepsilon\,\eta_t
 ```
+
+(Equation 3.3)
 
 The drift is the gradient of the Kelly growth rate projected onto $TM$ — which, by the
 KKT conditions for the log-optimal portfolio, equals $-\varepsilon^2\Pi_{NM}\vec{H}/T + O(\varepsilon^4)$ (from CONVERGENCE.md). For the efficient market ($H=0$): zero drift.
@@ -262,8 +286,10 @@ running a Langevin equation in a fictitious "stochastic time" $\tau$:
 
 ```math
 \frac{\partial b(t,\tau)}{\partial\tau} = -\frac{\delta S_M[b]}{\delta b(t,\tau)}
-+ \xi(t,\tau) \tag{3.4}
++ \xi(t,\tau)
 ```
+
+(Equation 3.4)
 
 where $S_M[b]$ is the action and $\xi$ is white noise in both real time $t$ and
 fictitious time $\tau$.
@@ -272,8 +298,10 @@ fictitious time $\tau$.
 
 ```math
 \rho_\infty \propto e^{-S_M[b]} = e^{-\int_0^T |\dot b|^2_{g_M}/(2\varepsilon^2)\,dt}
-\cdot e^{-\int_0^T \varepsilon^2|\vec{H}|^2/2\,dt} \tag{3.5}
+\cdot e^{-\int_0^T \varepsilon^2|\vec{H}|^2/2\,dt}
 ```
+
+(Equation 3.5)
 
 This is the **path integral measure** — the Parisi-Wu stochastic quantisation generates
 the path integral by running the field equation (3.4) to stationarity. The stationary
@@ -289,8 +317,10 @@ The **effective potential** is the free energy density of the path integral:
 
 ```math
 V_{\rm eff}(b) = -\frac{1}{T}\log\int_{\rm paths:b_0=b}\mathcal{D}^{M}[b']\,
-e^{-S_M[b']/2\varepsilon^2} \tag{3.6}
+e^{-S_M[b']/2\varepsilon^2}
 ```
+
+(Equation 3.6)
 
 — the log-probability of the path integral arriving at $b$ starting from a stationary distribution.
 
@@ -324,8 +354,10 @@ in time $T$ is:
 ```math
 K_{T^2}(\theta,\varphi|\theta_0,\varphi_0;T) = \sum_{(n_1,n_2)\in\mathbb{Z}^{2}}
 K_{\rm flat}\!\left(\theta-\theta_0+\frac{n_1\pi}{2}, 
-\varphi-\varphi_0+\frac{n_2\pi}{2}; T\right) \tag{4.1}
+\varphi-\varphi_0+\frac{n_2\pi}{2}; T\right)
 ```
+
+(Equation 4.1)
 
 where $K_{\rm flat}(x,y;T) = \frac{1}{2\pi\varepsilon^2 T}e^{-(x^2+y^2)/(2\varepsilon^2 T)}$
 is the flat-space Gaussian propagator.
@@ -336,8 +368,10 @@ of the Gaussian over the lattice $(\pi/2)\mathbb{Z}^{2}$. By the Poisson summati
 ```math
 \sum_{n\in\mathbb{Z}} e^{-(\theta+n\pi/2)^2/(2\varepsilon^2 T)}
 = \sqrt{2\pi\varepsilon^2 T}\cdot\sum_{k\in\mathbb{Z}}
-e^{-2k^2\varepsilon^2 T/(\pi^2/4)}\cos(4k\theta/\pi) \tag{4.2}
+e^{-2k^2\varepsilon^2 T/(\pi^2/4)}\cos(4k\theta/\pi)
 ```
+
+(Equation 4.2)
 
 The right-hand side is $\frac{\pi}{\sqrt{2}}\cdot\vartheta_3\!\!\left(\frac{\theta}{\pi/2}\,\big|\,
 \frac{2i\varepsilon^2 T}{\pi^2/4}\right)$ — the Jacobi theta function.
@@ -347,8 +381,10 @@ The right-hand side is $\frac{\pi}{\sqrt{2}}\cdot\vartheta_3\!\!\left(\frac{\the
 
 ```math
 p_T(\theta|\theta_0) = \frac{2}{\pi}\vartheta_3\!\!\left(\frac{\theta-\theta_0}{2}\,\bigg|\,
-\frac{4i\varepsilon^2 T}{\pi}\right) \tag{4.3}
+\frac{4i\varepsilon^2 T}{\pi}\right)
 ```
+
+(Equation 4.3)
 
 *(from MARKET_PROCESSES.md equation 4.4) is EXACTLY the path integral (4.1)
 evaluated by Poisson resummation over the winding lattice $\mathbb{Z}^{2} = \pi_1(T^2)$.*
@@ -379,8 +415,10 @@ over classical paths gives:
 
 ```math
 K_{\mathbb{H}^{2}}(\rho;T) = \frac{e^{-T/4}}{(4\pi T)^{1/2}}\cdot
-\frac{\rho\,e^{-\rho^2/(4T)}}{\sinh\rho} \tag{4.4}
+\frac{\rho\,e^{-\rho^2/(4T)}}{\sinh\rho}
 ```
+
+(Equation 4.4)
 
 — the McKean heat kernel (MARKET_PROCESSES.md equation 5.7).
 
@@ -411,16 +449,20 @@ risk-neutral measure $\mathbb{Q}$ corresponds to a **shift in the Langevin drift
 
 ```math
 \text{Under }\mathbb{Q}: \dot b = \varepsilon\eta
-\qquad\text{(efficient market, no drift)} \tag{5.1}
+\qquad\text{(efficient market, no drift)}
 ```
+
+(Equation 5.1)
 
 The Radon-Nikodym derivative is:
 
 ```math
 \frac{d\mathbb{Q}}{d\mathbb{P}}\bigg|_T = \exp\!\left(
 \frac{1}{\varepsilon}\int_0^T\vec{H}(b_t)\cdot dW_t^M
-- \frac{\varepsilon}{2}\int_0^T|\vec{H}(b_t)|^2_{g_M}\,dt\right) \tag{5.2}
+- \frac{\varepsilon}{2}\int_0^T|\vec{H}(b_t)|^2_{g_M}\,dt\right)
 ```
+
+(Equation 5.2)
 
 **In path integral language:** Changing measure from $\mathbb{P}$ to $\mathbb{Q}$
 modifies the Onsager-Machlup action by removing the drift term:
@@ -428,8 +470,10 @@ modifies the Onsager-Machlup action by removing the drift term:
 ```math
 S_M^{\mathbb{P}}[b] = \int|\dot b + \varepsilon^2\vec{H}|^2_{g_M}/2\,dt
 \quad\longrightarrow\quad
-S_M^{\mathbb{Q}}[b] = \int|\dot b|^2_{g_M}/2\,dt \tag{5.3}
+S_M^{\mathbb{Q}}[b] = \int|\dot b|^2_{g_M}/2\,dt
 ```
+
+(Equation 5.3)
 
 The risk-neutral action is the PURE kinetic term — the geodesic action. **Under the
 risk-neutral measure, ALL paths on $M^r$ have equal kinetic cost; there is no
@@ -448,8 +492,10 @@ Under the risk-neutral measure $\mathbb{Q}$, the option price is:
 
 ```math
 V(b,t) = e^{-r(T-t)}\mathbb{E}^{\mathbb{Q}}[G(b_T)|b_t=b]
-= e^{-r(T-t)}\int_{M^r}p^{\mathbb{Q}}_{T-t}(b,b')\,G(b')\,d\mathrm{vol}_{M}(b') \tag{5.4}
+= e^{-r(T-t)}\int_{M^r}p^{\mathbb{Q}}_{T-t}(b,b')\,G(b')\,d\mathrm{vol}_{M}(b')
 ```
+
+(Equation 5.4)
 
 where $p^{\mathbb{Q}}_{T-t}$ is the heat kernel under $\mathbb{Q}$ — the transition
 density of the pure diffusion on $M^r$ (no drift).
@@ -481,15 +527,19 @@ The full derivative price — accounting for all paths in $\Delta_{d-1}$, not ju
 
 ```math
 V_{\rm full}(b,t) = e^{-r(T-t)}\int_{\rm all paths \Delta_{d-1}}
-\mathcal{D}^{\Delta}[b] e^{-S_\Delta[b]/(2\varepsilon^2)} G(b_T) \tag{6.1}
+\mathcal{D}^{\Delta}[b] e^{-S_\Delta[b]/(2\varepsilon^2)} G(b_T)
 ```
+
+(Equation 6.1)
 
 **Splitting paths into manifold and normal components:**
 Any path $b(t) \in \Delta_{d-1}$ near $M^r$ can be written as:
 
 ```math
-b(t) = b^M(t) + \sum_{\alpha=r+1}^{d-1}\xi^\alpha(t)\nu_\alpha(b^M(t)) \tag{6.2}
+b(t) = b^M(t) + \sum_{\alpha=r+1}^{d-1}\xi^\alpha(t)\nu_\alpha(b^M(t))
 ```
+
+(Equation 6.2)
 
 where $b^M(t) \in M^r$ is the manifold component and $\xi^\alpha(t)\nu_\alpha$ are
 the normal bundle coordinates (HAMILTONIAN_TAILS paper).
@@ -497,8 +547,10 @@ the normal bundle coordinates (HAMILTONIAN_TAILS paper).
 **The action splits:**
 
 ```math
-S_\Delta[b] = S_M[b^M] + S_N[\xi;\,b^M] + S_{\rm coupling}[b^M,\xi] \tag{6.3}
+S_\Delta[b] = S_M[b^M] + S_N[\xi;\,b^M] + S_{\rm coupling}[b^M,\xi]
 ```
+
+(Equation 6.3)
 
 where $S_N[\xi;b^M] = \int\sum_\alpha |\dot\xi^\alpha|^2/2\,dt$ is the normal bundle
 kinetic term and $S_{\rm coupling}$ involves the second fundamental form $II$ coupling
@@ -512,16 +564,20 @@ effective action on $M^r$:*
 
 ```math
 V_{\rm full}(b,t) = e^{-r(T-t)}\int_{M^r}\mathcal{D}^{M}[b^M]
- e^{-S_{\rm eff}[b^M]/(2\varepsilon^2)} G^{\rm eff}(b^M_T) \tag{6.4}
+ e^{-S_{\rm eff}[b^M]/(2\varepsilon^2)} G^{\rm eff}(b^M_T)
 ```
+
+(Equation 6.4)
 
 *where the effective action is:*
 
 ```math
 S_{\rm eff}[b^M] = S_M[b^M]
 + \underbrace{\frac{\varepsilon^2}{2}\mathrm{tr}(F_N^{-1})\cdot(T-t)}_{\text{idiosyncratic correction}}
-+ O(\varepsilon^4) \tag{6.5}
++ O(\varepsilon^4)
 ```
+
+(Equation 6.5)
 
 *and $F_N = \Pi_{NM}F(b^{\ast})\Pi_{NM}$ is the normal bundle Fisher matrix (idiosyncratic
 Fisher information).*
@@ -592,8 +648,10 @@ correction from integrating out the normal bundle:
 
 ```math
 \Delta V_{\rm incompleteness}(b,t) = e^{-r(T-t)}\cdot\frac{\varepsilon^2}{2}
-\mathrm{tr}(F_N^{-1})\cdot(T-t) \cdot V_{\rm manifold}(b,t) \tag{7.1}
+\mathrm{tr}(F_N^{-1})\cdot(T-t) \cdot V_{\rm manifold}(b,t)
 ```
+
+(Equation 7.1)
 
 **This is the path integral derivation of the incompleteness premium** — the additional
 option value that arises because idiosyncratic paths contribute to the full path

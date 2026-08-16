@@ -3,7 +3,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper VI.3** — *The Geometry of Efficient Markets*
+**Paper VI.3** — Accessible Markets
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 
@@ -277,8 +277,10 @@ informationally correct art price index is*
 
 ```math
 I^{\rm FR}(t) = d_{\rm FR}\bigl(b^{\rm art}(t),\, b^{\rm art}(0)\bigr)
-= 2\arccos\!\left(\sum_{i=1}^{d} \sqrt{b^{\rm art}_{i}(t)\, b^{\rm art}_{i}(0)}\right) \tag{3.1}
+= 2\arccos\!\left(\sum_{i=1}^{d} \sqrt{b^{\rm art}_{i}(t)\, b^{\rm art}_{i}(0)}\right)
 ```
+
+(Equation 3.1)
 
 *This index is invariant under simultaneous rescaling of all prices (it
 lives on the simplex), is non-negative, equals zero iff the relative
@@ -401,8 +403,10 @@ In the art market, price discovery is glacial. A major provenance discovery
 years to be fully reflected in market prices. The spectral gap is:
 
 ```math
-\lambda_1^{\rm art} \approx 0.05\text{--}0.15 / \text{year} \tag{5.1}
+\lambda_1^{\rm art} \approx 0.05\text{--}0.15 / \text{year}
 ```
+
+(Equation 5.1)
 
 estimated from the autocorrelation of repeat-sales index returns
 \[Goetzmann 1993; Korteweg, Kräussl, and Verwijmeren 2016\]. The MCF
@@ -436,8 +440,10 @@ The Cheeger constant $h_M$ measures the worst bottleneck in the manifold's
 connectivity (Paper IV.1):
 
 ```math
-h_M = \inf_{\Gamma} \frac{\mathrm{Area}(\Gamma)}{\min\bigl(\mathrm{Vol}(A),\,\mathrm{Vol}(B)\bigr)} \tag{5.2}
+h_M = \inf_{\Gamma} \frac{\mathrm{Area}(\Gamma)}{\min\bigl(\mathrm{Vol}(A),\,\mathrm{Vol}(B)\bigr)}
 ```
+
+(Equation 5.2)
 
 where $\Gamma$ divides $M$ into two pieces $A$ and $B$. A market with small
 $h_M$ has severe information bottlenecks — information in region $A$ takes
@@ -454,8 +460,10 @@ institutional collectors and galleries.
 Each segment is a nearly disconnected component. The Cheeger constant is tiny:
 
 ```math
-h_M^{\rm art} \approx 0.01\text{--}0.05 \tag{5.3}
+h_M^{\rm art} \approx 0.01\text{--}0.05
 ```
+
+(Equation 5.3)
 
 For comparison, US large-cap equities have $h_M \approx 0.5$–$1.0$ (sectors
 are interconnected via macro factors). The art market is a manifold with
@@ -467,8 +475,10 @@ thin necks everywhere. Information is trapped in local pockets.
 market manifold satisfies*
 
 ```math
-\mathcal{W}(M^r_{\rm art}) = \int_{M^r_{\rm art}} |H|^2\,d\mathrm{vol} \geq c(\kappa, h_M, \lambda_1) > 0 \tag{5.4}
+\mathcal{W}(M^r_{\rm art}) = \int_{M^r_{\rm art}} |H|^2\,d\mathrm{vol} \geq c(\kappa, h_M, \lambda_1) > 0
 ```
+
+(Equation 5.4)
 
 *where $c(\kappa, h_M, \lambda_1)$ is a positive constant depending on the
 intrinsic curvature $\kappa$, the Cheeger constant $h_M$, and the spectral
@@ -566,8 +576,10 @@ zero. A few submatrices — within-artist, within-blue-chip-segment — are
 dense and estimable. The result is a block-sparse structure:
 
 ```math
-F_{\rm art} \approx \begin{pmatrix} F_{\rm contemp} \& \epsilon \& 0 \& 0 \\ \epsilon \& F_{\rm postwar} \& \epsilon \& 0 \\ 0 \& \epsilon \& F_{\rm impress} \& 0 \\ 0 \& 0 \& 0 \& F_{\rm oldmasters} \end{pmatrix} \tag{6.1}
+F_{\rm art} \approx \begin{pmatrix} F_{\rm contemp} \& \epsilon \& 0 \& 0 \\ \epsilon \& F_{\rm postwar} \& \epsilon \& 0 \\ 0 \& \epsilon \& F_{\rm impress} \& 0 \\ 0 \& 0 \& 0 \& F_{\rm oldmasters} \end{pmatrix}
 ```
+
+(Equation 6.1)
 
 where $\epsilon$ represents weak cross-segment coupling. This block structure
 IS the Cheeger bottleneck of Section 5.4 expressed in matrix form. The

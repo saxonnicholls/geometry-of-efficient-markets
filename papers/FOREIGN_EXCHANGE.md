@@ -3,7 +3,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper IV.11** — *The Geometry of Efficient Markets*
+**Paper IV.12** — New Domains
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 

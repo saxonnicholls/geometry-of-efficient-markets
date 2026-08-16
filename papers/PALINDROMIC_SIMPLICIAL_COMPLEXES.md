@@ -143,8 +143,10 @@ As the observed sequence grows, new palindromes appear, new overlaps form,
 and the palindromic nerve grows monotonically:
 
 ```math
-\mathcal{P}_{1} \subseteq \mathcal{P}_{2} \subseteq \mathcal{P}_{3} \subseteq \cdots \subseteq \mathcal{P}_{T} \tag{2.1}
+\mathcal{P}_{1} \subseteq \mathcal{P}_{2} \subseteq \mathcal{P}_{3} \subseteq \cdots \subseteq \mathcal{P}_{T}
 ```
+
+(Equation 2.1)
 
 This is a FILTERED simplicial complex. Time parameter: sequence length.
 
@@ -203,8 +205,10 @@ complex stabilises to a space homotopy-equivalent to $S^1$.
 of a Sturmian sequence with slope $\alpha$ has stable homotopy type:*
 
 ```math
-\mathcal{P}^{\rm Sturmian} \simeq S^1 \tag{3.1}
+\mathcal{P}^{\rm Sturmian} \simeq S^1
 ```
+
+(Equation 3.1)
 
 *with $b_0 = b_1 = 1$ and $b_n = 0$ for $n \geq 2$. Euler characteristic
 $\chi = 0$.*
@@ -223,8 +227,10 @@ complex of an episturmian sequence in an $r$-dimensional system has
 stable homotopy type:*
 
 ```math
-\mathcal{P}^{\rm Episturmian}_{r} \simeq T^r \tag{3.2}
+\mathcal{P}^{\rm Episturmian}_{r} \simeq T^r
 ```
+
+(Equation 3.2)
 
 *with Betti numbers $b_k = \binom{r}{k}$ (the standard torus Betti numbers)
 and Euler characteristic $\chi = 0$.*
@@ -276,8 +282,10 @@ complex of a Bernoulli sequence almost surely is homotopy equivalent to a
 point:*
 
 ```math
-\mathcal{P}^{\rm Bernoulli} \simeq \ast \tag{3.3}
+\mathcal{P}^{\rm Bernoulli} \simeq \ast
 ```
+
+(Equation 3.3)
 
 *with $b_0 = 1$, $b_n = 0$ for $n \geq 1$, and Euler characteristic
 $\chi = 1$.*
@@ -419,8 +427,10 @@ non-reversible).*
 **Theorem 5.3** (Euler characteristic of palindromic nerve).
 
 ```math
-\chi(\mathcal{P}_{T}) = 1 - \rho_{\rm pal}(T) \cdot (1 - \chi_{\rm class}) \tag{5.1}
+\chi(\mathcal{P}_{T}) = 1 - \rho_{\rm pal}(T) \cdot (1 - \chi_{\rm class})
 ```
+
+(Equation 5.1)
 
 where:
 - $\rho_{\rm pal}(T)$ is the palindromic density (fraction of
@@ -467,14 +477,18 @@ independent*
 $m_n$ of critical $n$-cells in the eertree Morse function satisfies:*
 
 ```math
-m_n \geq b_n(\mathcal{P}) \tag{6.1}
+m_n \geq b_n(\mathcal{P})
 ```
+
+(Equation 6.1)
 
 *(Morse inequality). The Euler characteristic:*
 
 ```math
-\chi(\mathcal{P}) = \sum_n (-1)^n m_n \tag{6.2}
+\chi(\mathcal{P}) = \sum_n (-1)^n m_n
 ```
+
+(Equation 6.2)
 
 *(Euler-Poincaré).*
 

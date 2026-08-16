@@ -3,7 +3,7 @@
 
 **Saxon Nicholls** — me@saxonnicholls.com
 
-**Paper 0.7** — Foundation
+**Paper 0.7** — Foundations
 
 **PREPRINT** — Not peer-reviewed. Comments welcome: me@saxonnicholls.com
 

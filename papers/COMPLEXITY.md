@@ -1,4 +1,7 @@
 # The Computational Complexity of Financial Markets:
+
+**Paper III.4** — Topology & Computation
+
 ## A Hierarchy of Prediction Problems, Algorithmic Randomness
 ## of Efficient Market Returns, and Cellular Automaton Simulation
 
