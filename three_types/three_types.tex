@@ -1,0 +1,1054 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,width=0.92\textwidth}
+
+% let large floats live on text pages instead of drifting to the end
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.03}
+\renewcommand{\floatpagefraction}{0.80}
+
+\definecolor{typei}{HTML}{2456D6}
+\definecolor{typeii}{HTML}{0E9488}
+\definecolor{typeiii}{HTML}{C9283D}
+\definecolor{inkgray}{HTML}{374151}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{objection}{Objection}
+
+\newcommand{\FR}{\mathrm{FR}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\simplex}{\Delta^{d-1}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Hvec}{\vec{H}}
+
+\title{\bfseries There Are Only Three Efficient Markets\\
+\large A Classification Theorem for Market Geometry}
+\author{Saxon Nicholls\thanks{Basseterre LLC. Correspondence:
+\texttt{me@saxonnicholls.com}. This note is the capstone of the
+\emph{Geometry of Efficient Markets} programme; companion notes on the
+simplex calculus, path integrals, portfolio options, and the two dualities
+are at \texttt{saxonnicholls.com} and
+\texttt{github.com/saxonnicholls/writings}. All numerical claims are
+reproduced by the scripts described in Appendix~\ref{app:repro}.}}
+\date{August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We prove a classification theorem: under three assumptions stated
+precisely in Section~\ref{sec:claim} --- portfolios carry the Fisher--Rao
+geometry (which is forced, not chosen), an efficient market is one whose
+portfolio process has no front-runnable drift, and the market explores a
+closed embedded surface of allocations --- \textbf{every efficient market
+is exactly one of three geometric types}. \emph{Type~I (spherical)}: the
+totally geodesic equator, intrinsic curvature $K\equiv+1$ --- the CAPM
+family, a single priced factor, recurrent and mean-reverting.
+\emph{Type~II (flat)}: the Clifford torus, $K\equiv 0$ --- a balanced
+two-sector market whose state rotates quasi-periodically between two
+uncoupled cycles. \emph{Type~III (hyperbolic)}: every other efficient
+market, $K<0$ on average --- chaotic markets in which nearby portfolio
+paths separate exponentially. The proof assembles four landmark results
+of minimal-surface theory: Almgren's theorem (genus $0$), Brendle's
+proof of the Lawson conjecture (genus $1$), Lawson's existence theorem
+(genus $\geq 2$), and the Gauss--Bonnet theorem, which makes the
+trichotomy exhaustive because a closed orientable surface has genus $0$,
+$1$, or $\geq 2$ --- there is no fourth option. Three further classical
+theorems sharpen the picture: Simons' gap theorem (no efficient market
+can interpolate between Type~I and Type~II), the Marques--Neves solution
+of the Willmore conjecture (the three types are strictly ordered by
+Fisher-information area, $4\pi < 2\pi^{2} < $ everything else), and
+Urbano's index theorem (the types are ordered by fragility: the equator
+can be destabilised in exactly $1$ way, the Clifford torus in exactly
+$5$, every Type~III in at least $6$). Because the claim is strong we
+spoon-feed the argument: every assumption is isolated, every step is
+either proved here or cited to a named theorem, every formula is
+verified numerically, and Section~\ref{sec:objections} attacks the
+theorem with the best objections we know and states exactly what would
+break it.
+\end{abstract}
+
+\vspace{0.5em}
+\noindent\textbf{Keywords.} efficient market hypothesis; Fisher--Rao
+metric; minimal surface; Clifford torus; Lawson conjecture; Willmore
+conjecture; Morse index; classification.
+
+\section{The claim, and how we will earn it}\label{sec:claim}
+
+\subsection{The claim}
+
+Take $d$ assets. A long-only portfolio is a weight vector
+$b=(b_1,\dots,b_d)$, $b_i\ge 0$, $\sum_i b_i = 1$: a point of the
+probability simplex $\simplex$. A \emph{market}, over time, does not
+visit every portfolio; its structure (factors, sectors, constraints)
+confines the aggregate allocation to a subset
+$M \subset \simplex$ --- the \emph{market manifold}. This paper is about
+the shape of $M$ when the market is efficient.
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\centering\vspace{2pt}
+\textbf{Claim.} An efficient market's manifold is a minimal surface in
+the information geometry of the simplex, and every closed minimal
+surface is spherical, flat, or hyperbolic. Consequently there are
+exactly \emph{three} types of efficient market --- and no fourth.
+\vspace{2pt}}}
+\end{center}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& \textcolor{typei}{\textbf{Type I --- spherical}}
+& \textcolor{typeii}{\textbf{Type II --- flat}}
+& \textcolor{typeiii}{\textbf{Type III --- hyperbolic}} \\
+\midrule
+canonical shape & equatorial sphere & Clifford torus & Lawson surfaces \\
+intrinsic curvature $K$ & $\equiv +1$ & $\equiv 0$ & $<0$ on average \\
+topology (genus / $\chi$) & $g=0$, $\chi = 2$ & $g=1$, $\chi = 0$ & $g\ge 2$, $\chi \le -2$ \\
+bending $|A|^2$ & $\equiv 0$ & $\equiv 2$ & $>2$ somewhere \\
+area (information) & $4\pi$ & $2\pi^{2}$ & $>2\pi^{2}$ \\
+escape modes (index) & $1$ & $5$ & $\geq 6$ \\
+dynamics of shocks & bounded, recurrent & neutral, linear & exponential, chaotic \\
+market reading & CAPM, one factor & two-sector rotation & crisis-prone / chaotic \\
+uniqueness & unique (Almgren) & unique (Brendle) & one per genus $\geq 2$ (Lawson) \\
+\bottomrule
+\end{tabular}
+\caption{The three efficient markets. Conventions: unit ambient sphere;
+$A$ is the second fundamental form; the index is the number of unstable
+directions of the area functional (Section~\ref{sec:stability}).}
+\label{tab:types}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_three_types.png}
+\caption{The classification in one picture. \emph{Top left:} the arena
+--- the square-root map carries the portfolio simplex isometrically onto
+the positive octant of a round sphere; the curved grid is the image of
+the flat barycentric grid. \emph{Top right:} Type~I --- a great circle
+(one-factor CAPM) with a mean-reverting Jacobi diffusion hugging the
+log-optimal portfolio $b^{*}$. \emph{Bottom left:} Type~II --- the
+Clifford torus (drawn via stereographic projection from $\Sph^3$), with
+its two generating circles and a quasi-periodic geodesic winding.
+\emph{Bottom right:} Type~III --- a negatively curved patch; geodesics
+launched from one point with nearly identical directions separate
+exponentially.}
+\label{fig:hero}
+\end{figure}
+
+This claim sounds too strong to be true. Markets differ in size,
+liquidity, participants, regulation, epoch. How could \emph{every}
+efficient market be one of three things? The resolution is that the
+claim is not about the accidents of a market but about the
+\emph{geometry of its state space}, and geometry is brutally rigid:
+once one accepts that (i) the state space of portfolios carries one
+canonical metric, and (ii) efficiency pins down one curvature equation
+on $M$, then the question ``what shapes can $M$ have?'' becomes a
+question that differential geometry has already answered --- completely
+in the dimension we need, and with the answer \emph{three}.
+
+\subsection{The strategy, in one paragraph}
+
+The proof has three steps, each with a different epistemic status.
+\textbf{Step 1} (\emph{forced}): the simplex of portfolios carries a
+unique information geometry --- the Fisher--Rao metric --- by
+\v{C}encov's theorem; under the square-root map this geometry is a round
+sphere, so every market manifold is a submanifold of a sphere
+(Section~\ref{sec:arena}). \textbf{Step 2} (\emph{proved here, from an
+axiom stated openly}): a market whose portfolio process is driftless
+\emph{inside} $M$ still shows a predictable, front-runnable drift to
+outside observers --- and that drift is exactly half the mean curvature
+vector of $M$. Efficiency for everyone, insiders and observers alike,
+therefore forces the mean curvature to vanish: $M$ is a \emph{minimal
+surface} (Section~\ref{sec:minimality}). \textbf{Step 3}
+(\emph{classical mathematics, cited}): closed embedded minimal surfaces
+in $\Sph^3$ are completely classified in the only way that matters
+here: genus $0$ is the equator (Almgren), genus $1$ is the Clifford
+torus (Brendle), genus $\geq 2$ exist for every genus (Lawson) and are
+all hyperbolic on average (Gauss--Bonnet). Genus $0$, $1$, $\geq 2$
+exhausts all closed orientable surfaces. Three types
+(Section~\ref{sec:classification}).
+
+\subsection{What is assumed and what is proved}\label{sec:scope}
+
+Because the conclusion is strong, we are explicit about the hypotheses.
+Everything downstream is theorem-grade; these three are the load-bearing
+assumptions, and Section~\ref{sec:objections} discusses each.
+
+\begin{assumption}[Information geometry]\label{ass:geometry}
+Distances between portfolios are measured by the Fisher--Rao metric
+$g^{\FR}_{ij}(b) = \delta_{ij}/b_i$ on $\simplex$.
+\end{assumption}
+
+\begin{assumption}[Market manifold]\label{ass:manifold}
+The market's factor structure confines its log-optimal portfolio to a
+closed embedded surface $M^2 \subset \simplex$ (two effective factors;
+``closed embedded'' is discussed and defended in
+Section~\ref{sec:manifold}).
+\end{assumption}
+
+\begin{assumption}[Isotropic exploration]\label{ass:isotropic}
+Conditional on the market being efficient \emph{within} its own factor
+structure, the portfolio process is an intrinsic martingale on $M$: a
+Brownian motion in the metric induced from $g^{\FR}$, with no intrinsic
+drift.
+\end{assumption}
+
+Assumption~\ref{ass:geometry} is the strongest-founded: it is not a
+modelling preference but the conclusion of \v{C}encov's uniqueness
+theorem (Section~\ref{sec:arena}). Assumption~\ref{ass:isotropic} is
+the mathematical content of ``no predictable structure is left inside
+the market's own coordinates''; the surprise --- and the engine of the
+whole paper --- is that this does \emph{not} yet make the market
+efficient for an outside investor. Curvature leaks information. The
+only escape is minimality.
+
+\section{Step 1 --- the arena is forced: portfolios live on a sphere}
+\label{sec:arena}
+
+\subsection{Why the Fisher--Rao metric is not a choice}
+
+A portfolio $b\in\simplex$ is formally identical to a probability
+vector: $d$ non-negative numbers summing to one. On the space of
+probability vectors there is a classical uniqueness theorem.
+
+\begin{theorem}[\v{C}encov 1972; Campbell 1986]\label{thm:chentsov}
+Up to an overall scale, the Fisher--Rao metric
+$g^{\FR}_{ij}(b)=\delta_{ij}/b_i$ is the unique Riemannian metric on
+$\simplex$ that is monotone under every Markov (coarse-graining) map:
+no stochastic aggregation of assets into composites can increase the
+distance between two portfolios.
+\end{theorem}
+
+The financial reading of the invariance requirement: if you merge
+assets into sector composites, or split a composite into constituents,
+distances between portfolios must not be created out of nothing. Any
+metric with that property \emph{is} Fisher--Rao. The companion note
+on convex information processing derives the same conclusion from five
+axioms of information handling; Amari--Nagaoka is the standard
+reference. One can dislike the assumption only by insisting that
+aggregation should create or destroy portfolio distinctions --- a
+position with no defenders that we know of.
+
+\subsection{The square-root map}
+
+\begin{proposition}[The sphere]\label{prop:sqrt}
+The map $\phi(b) = 2\sqrt{b} = (2\sqrt{b_1},\dots,2\sqrt{b_d})$ is an
+isometry from $(\simplex, g^{\FR})$ onto the positive orthant of the
+sphere of radius $2$ in $\R^d$. Rescaling by $\tfrac12$ gives the unit
+sphere $\Sph^{d-1}$ with its round metric, at the cost of a global
+factor $4$ in the metric that affects no statement in this paper
+(minimality, curvature sign, topology, index and area ratios are all
+scale-covariant).
+\end{proposition}
+
+\begin{proof}
+With $u=\phi(b)$, $u_i = 2\sqrt{b_i}$, we get $\sum u_i^2 = 4$ and
+$du_i = db_i/\sqrt{b_i}$, hence
+$\sum_i du_i^2 = \sum_i db_i^2/b_i = g^{\FR}$. Numerical check to
+machine precision: Appendix~\ref{app:repro}, check~1.
+\end{proof}
+
+From now on we work on the unit sphere. The upshot of Step~1, worth
+pausing on: \emph{every market manifold, whatever the market, is a
+submanifold of a round sphere}. The ambient space is not up for debate;
+only the submanifold is. This is what makes a classification possible
+at all --- submanifolds of spheres are one of the oldest and
+best-understood subjects in differential geometry.
+
+\section{The market manifold}\label{sec:manifold}
+
+\begin{definition}[Market manifold]\label{def:manifold}
+Let returns be generated by a factor structure with $r$ systematic
+factors. The \emph{market manifold} $M \subset \simplex$ is the closure
+of the set of log-optimal portfolios attainable as the factor state
+varies. For an exact factor model this is the image of a smooth
+$r$-dimensional map, an $r$-dimensional submanifold; we study $r=2$,
+the first dimension in which more than one shape is possible, and write
+$M$ for its image on $\Sph^{3}$ (four effective assets or, more
+usefully, four factor-portfolios; Section~\ref{sec:objections},
+Objection~\ref{obj:dimension}, treats general $d$).
+\end{definition}
+
+Two idealisations are built into Assumption~\ref{ass:manifold}, and
+both deserve daylight.
+
+\emph{Embedded.} A market manifold is a \emph{set} of portfolios ---
+a subset of the simplex. A self-intersecting immersion would assert
+that the market holds one allocation with two different local factor
+structures simultaneously; a set cannot do that. Embeddedness is thus
+not a technical convenience but part of what ``the set of attainable
+allocations'' means. This matters because the genus-$1$ classification
+(Brendle's theorem) is genuinely false for immersed surfaces: there
+are many immersed minimal tori, and it is embeddedness that singles
+out the Clifford torus.
+
+\emph{Closed} (compact, without boundary). The true simplex has a
+boundary --- portfolios with a zero weight --- and a market manifold
+may touch it. We classify the closed case for three reasons: it is the
+case in which the mathematics is complete; boundary effects are a
+refinement, not a rescue (a boundary does not create new interior
+curvature types); and the boundary-value version is stated as an open
+problem in Section~\ref{sec:objections}. Readers who want the honest
+edge of the theorem should read Objection~\ref{obj:boundary}.
+
+\section{Step 2 --- efficiency is minimality}\label{sec:minimality}
+
+This section proves the economic heart of the paper: \emph{a curved
+market leaks its future direction}. The mathematics is a one-page
+It\^{o} computation; the consequence is a characterisation of
+efficiency with no free parameters.
+
+\subsection{The drift lemma}
+
+\begin{lemma}[The predictable drift of a curved market]\label{lem:drift}
+Let $M^r \subset \R^n$ be a smooth submanifold and let $X_t$ be
+intrinsic Brownian motion on $M$ (generator $\tfrac12\Delta_M$; no
+intrinsic drift, per Assumption~\ref{ass:isotropic}). Then, viewed in
+the ambient coordinates that an investor actually observes,
+\begin{equation}\label{eq:drift}
+\E\left[\,X_{t+h}-X_t \,\middle|\, \mathcal{F}_t\,\right]
+ \;=\; \tfrac12\,\Hvec(X_t)\,h \;+\; o(h),
+\qquad
+\Hvec(p) \;=\; \sum_{a=1}^{r} \mathrm{II}_p(e_a,e_a),
+\end{equation}
+where $\mathrm{II}$ is the second fundamental form of $M$, $\{e_a\}$ is
+an orthonormal basis of $T_pM$, and $\Hvec$ --- the (unnormalised) mean
+curvature vector --- is normal to $M$.
+\end{lemma}
+
+\begin{proof}
+Extend a smooth function $f$ on $\R^n$ and apply It\^{o}'s formula on
+the manifold: for intrinsic Brownian motion,
+$df(X_t) = \langle \nabla_M f, dW_t\rangle + \tfrac12 \Delta_M f\,dt$
+with $\Delta_M$ the Laplace--Beltrami operator. Take $f$ to be the
+$i$-th ambient coordinate function $x^i$ restricted to $M$. The
+classical identity $\Delta_M\, x^i = H^i$ (the $i$-th component of the
+mean curvature vector; see e.g.\ do Carmo) gives
+$dX^i_t = dW^i_t + \tfrac12 H^i(X_t)\,dt$ with $W$ a martingale.
+Taking conditional expectations yields \eqref{eq:drift}. A
+self-contained coordinate proof of $\Delta_M x^i = H^i$ is in
+Appendix~\ref{app:drift}.
+\end{proof}
+
+Lemma~\ref{lem:drift} is verified numerically in three settings
+(Appendix~\ref{app:repro}, checks 6a--6c): a circle of radius $\rho$ in
+the plane (drift magnitude $\tfrac{1}{2\rho}$, Monte Carlo
+$0.7148$ vs.\ theory $0.7143$); a latitude circle on the sphere at
+polar angle $\theta_0$ (poleward drift $\tfrac12\cot\theta_0$, Monte
+Carlo $0.2888$ vs.\ theory $0.2887$ at $\theta_0=60^\circ$); and a
+great circle (drift $0.0000$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_drift.pdf}
+\caption{The drift lemma seen and measured. \emph{Left:} a market
+confined to a latitude circle (red) is intrinsically driftless ---
+along the circle, tomorrow is a fair coin --- yet its expected motion,
+as observed in the simplex, points toward the pole with magnitude
+$\tfrac12\cot\theta_0$: a predictable direction that an investor can
+front-run. The great circle (blue) is the one latitude with no such
+leak. \emph{Right:} Monte Carlo measurement of the drift against the
+theoretical curve $\tfrac12\kappa_g$.}
+\label{fig:drift}
+\end{figure}
+
+\subsection{Why the drift is exploitable, and what efficiency must mean}
+
+Read \eqref{eq:drift} as an investor. The market is, by hypothesis,
+fair \emph{in its own coordinates}: no strategy that only repositions
+along $M$ has an edge. But the allocation itself --- the thing prices
+are quoted on --- moves in $\R^d$, and \eqref{eq:drift} says its
+expected motion is a known, state-dependent vector
+$\tfrac12\Hvec(X_t)$, announced one period in advance, pointing in a
+direction \emph{transverse} to everything the market's own factors
+span. A trader who tilts toward $\Hvec$ harvests a predictable
+component of the allocation flow; the companion note on minimal
+surfaces quantifies the harvest (the attainable excess Sharpe ratio is
+the $L^2$ norm of the mean curvature, $\mathrm{Sharpe}^{*}=\|H\|_{L^2}$,
+a relation that also survives an empirical test: regression slope
+$1.007\pm0.18$, $p\approx 10^{-8}$). For this paper we need only the
+qualitative dichotomy, which is exact:
+
+\begin{definition}[Efficient market]\label{def:efficient}
+A market satisfying
+Assumptions~\ref{ass:geometry}--\ref{ass:isotropic} is \emph{efficient}
+if its observable portfolio process has no predictable drift: for all
+states $p\in M$,
+$\E[X_{t+h}-X_t \mid X_t=p] = o(h)$.
+\end{definition}
+
+\begin{theorem}[Efficiency $=$ minimality]\label{thm:minimal}
+An efficient market's manifold satisfies $\Hvec \equiv 0$: $M$ is a
+\emph{minimal surface} in the Fisher--Rao sphere. Conversely if
+$\Hvec\equiv 0$ the portfolio process is a martingale in the observable
+coordinates, and no front-running strategy has positive expected
+excess growth at leading order.
+\end{theorem}
+
+\begin{proof}
+Immediate from Lemma~\ref{lem:drift}: the predictable drift is
+$\tfrac12\Hvec(p)$, which vanishes for all $p$ iff $\Hvec\equiv 0$,
+which is the definition of a minimal submanifold. For the converse,
+$\Hvec \equiv 0$ makes $X_t$ an ambient martingale by
+\eqref{eq:drift}; the optional stopping theorem then kills the
+leading-order expected profit of any bounded predictable tilt against
+the increment of $X$.
+\end{proof}
+
+\begin{remark}[What this does and does not claim]\label{rem:scopeeff}
+Theorem~\ref{thm:minimal} characterises \emph{curvature efficiency}:
+the absence of geometric, front-runnable structure in the allocation
+process. It is the geometric face of the classical hierarchy --- the
+companion monograph maps weak/semi-strong/strong EMH to geodesic
+curvature, the second fundamental form relative to public information,
+and mean curvature respectively --- but it does not claim that markets
+cannot be beaten by information outside the factor structure. It claims
+something sharper and more falsifiable: \emph{whatever else is true, an
+efficient market's manifold must solve $\Hvec=0$}. That single equation
+is the gateway to the classification.
+\end{remark}
+
+\subsection{A worked example, in full}\label{sec:worked}
+
+Let two assets share one factor, so the market rotates on a circle of
+``latitude'' $\theta_0$ on $\Sph^2$ (three assets shown for
+drawability; the computation is identical in any dimension). The
+latitude at polar angle $\theta_0$ has geodesic curvature
+$\kappa_g=\cot\theta_0$; Lemma~\ref{lem:drift} gives a poleward
+expected drift $\tfrac12\cot\theta_0$ per unit time
+(Figure~\ref{fig:drift}). If $\theta_0 = 60^{\circ}$, an investor who
+observes today's allocation predicts tomorrow's with edge
+$0.289$ per unit time --- for free, from geometry alone, with no view
+on any asset. As $\theta_0 \to 90^{\circ}$ the latitude flattens into
+the equator --- a great circle, the unique minimal circle --- and the
+edge vanishes \emph{identically}. This is the one-dimensional shadow
+of the whole paper: within the family of candidate market shapes,
+efficiency survives only at the minimal one.
+
+\section{Step 3 --- the classification: three, and only three}
+\label{sec:classification}
+
+We now hold the equation $\Hvec = 0$ on a closed embedded surface
+$M \subset \Sph^3$ and ask what shapes solve it. This is one of the
+celebrated problems of geometry, and the three results we need are
+among the field's landmarks. We first record the warm-up case.
+
+\begin{proposition}[One-factor markets are all CAPM]\label{prop:onefactor}
+For $r=1$: a closed minimal $1$-submanifold of a sphere is a closed
+geodesic, i.e.\ a great circle. Every efficient one-factor market is
+Type~I.
+\end{proposition}
+
+\begin{proof}
+A $1$-manifold's mean curvature is its geodesic curvature; $\kappa_g=0$
+means geodesic, and the closed geodesics of a round sphere are its
+great circles.
+\end{proof}
+
+So a one-factor world admits exactly one efficient shape. Two factors
+is where geometry opens up --- and where it closes again after exactly
+three doors.
+
+\subsection{Three classical theorems and one classical fact}
+
+\begin{theorem}[Almgren 1966]\label{thm:almgren}
+A minimal surface of genus $0$ in $\Sph^3$ is a great (equatorial)
+$2$-sphere.
+\end{theorem}
+
+\begin{theorem}[Brendle 2013 --- the Lawson conjecture]\label{thm:brendle}
+An embedded minimal surface of genus $1$ in $\Sph^3$ is the Clifford
+torus
+$\;\mathbb{T} = \Sph^1\!\big(\tfrac{1}{\sqrt2}\big)\times
+\Sph^1\!\big(\tfrac{1}{\sqrt2}\big)$.
+\end{theorem}
+
+\begin{theorem}[Lawson 1970]\label{thm:lawson}
+For every genus $g\ge 2$ there exists a closed embedded minimal surface
+$\xi_{g,1} \subset \Sph^3$ of genus $g$. (Later constructions ---
+Karcher--Pinkall--Sterling, Kapouleas--Yang and others --- add further
+examples; every one of them has genus $\geq 2$.)
+\end{theorem}
+
+\begin{lemma}[Gauss equation for minimal surfaces]\label{lem:gauss}
+For a minimal surface in a unit sphere (any codimension), the intrinsic
+Gauss curvature satisfies
+\begin{equation}\label{eq:gauss}
+K \;=\; 1 - \tfrac12\,|A|^2 ,
+\end{equation}
+where $|A|^2$ is the squared norm of the second fundamental form.
+In particular $K \le 1$ always, with equality iff the surface is
+totally geodesic at the point.
+\end{lemma}
+
+\begin{proof}
+By the Gauss equation, $K = 1 + \sum_\alpha \det A_\alpha$ over an
+orthonormal normal frame. Minimality makes each shape operator
+$A_\alpha$ a traceless symmetric $2\times2$ matrix, for which
+$\det A_\alpha = -\tfrac12 |A_\alpha|^2$. Sum over $\alpha$.
+Numerical verification on the Clifford torus
+($|A|^2 = 2.000000$, $K = 0.000000$, $H = 0$ to $10^{-6}$ by direct
+finite differences): Appendix~\ref{app:repro}, check~2.
+\end{proof}
+
+\subsection{The trichotomy theorem}
+
+\begin{theorem}[The three efficient markets]\label{thm:trichotomy}
+Let $M \subset \Sph^3$ be a closed embedded minimal surface --- by
+Theorem~\ref{thm:minimal}, the manifold of an efficient two-factor
+market. Then exactly one of the following holds.
+\begin{enumerate}[label=\emph{(\Roman*)},itemsep=1pt]
+\item $M$ is an equatorial sphere: $K \equiv +1$, $\chi(M)=2$,
+$|A|^2 \equiv 0$, area $4\pi$.
+\item $M$ is the Clifford torus: $K \equiv 0$, $\chi(M)=0$,
+$|A|^2 \equiv 2$, area $2\pi^2$.
+\item $M$ has genus $\ge 2$: $\chi(M) \le -2$, the total curvature
+$\int_M K\,dA = 2\pi\chi(M)$ is strictly negative, $K<0$ on a set of
+positive area, and $|A|^2 > 2$ somewhere. Such markets exist for every
+genus $\geq 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$\Sph^3$ is simply connected, so a closed embedded surface in it is
+orientable (it separates, by Alexander duality, and a separating
+surface in an orientable $3$-manifold is orientable). A closed
+orientable surface has genus $g \in \{0, 1, 2, 3, \dots\}$: the list
+$g=0$, $g=1$, $g\ge2$ is \emph{exhaustive and mutually exclusive}.
+Case $g=0$ is Theorem~\ref{thm:almgren}; the equator is totally
+geodesic ($|A|^2\equiv0$) so \eqref{eq:gauss} gives $K\equiv1$, and
+Gauss--Bonnet gives $\int K = 4\pi = $ area. Case $g=1$ is
+Theorem~\ref{thm:brendle}; the Clifford torus has $|A|^2 \equiv 2$
+(Appendix~\ref{app:repro}, check 2), so $K \equiv 0$ by
+\eqref{eq:gauss}, and its area is $2\pi^2$ by direct integration.
+Case $g\ge2$: existence is Theorem~\ref{thm:lawson}; Gauss--Bonnet
+gives $\int_M K\,dA = 2\pi\chi = 4\pi(1-g) < 0$, so $K<0$ on a set of
+positive area, and at any such point \eqref{eq:gauss} forces
+$|A|^2 = 2(1-K) > 2$.
+\end{proof}
+
+The proof is short because the heavy lifting sits inside three named
+theorems that took a combined century --- Almgren's holomorphicity
+argument, Lawson's reflection construction, and Brendle's maximum
+principle for a two-point function --- and inside Gauss--Bonnet, which
+is what makes the list \emph{closed}. That is the answer to ``why only
+three?'': because $\{0\}$, $\{1\}$, $\{2,3,4,\dots\}$ is a partition of
+the possible topologies, and within the first two cells the efficient
+shape is not just constrained but \emph{unique}.
+
+\begin{figure}[t]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=5mm and 6mm,
+  box/.style={draw=inkgray, rounded corners=2pt, align=center,
+    inner sep=5pt, font=\small},
+  thm/.style={font=\scriptsize\itshape, text=inkgray},
+  arr/.style={-{Stealth[length=2.4mm]}, thick, draw=inkgray}
+]
+\node[box, thick] (root) {closed embedded surface $M \subset \Sph^{3}$
+  with $\Hvec \equiv 0$\\[1pt] \scriptsize (= an efficient two-factor market,
+  Theorem~\ref{thm:minimal})};
+\node[box, below=9mm of root, draw=inkgray!60]
+  (genus) {genus of $M$ \quad (exhaustive: $0$, $1$, or $\geq 2$)};
+\node[box, below left=10mm and 24mm of genus, draw=typei, thick,
+  text=typei] (t1) {\textbf{Type I}\\ equatorial sphere\\
+  $K\equiv+1$ · CAPM};
+\node[box, below=10mm of genus, draw=typeii, thick, text=typeii]
+  (t2) {\textbf{Type II}\\ Clifford torus\\ $K\equiv0$ · two-sector};
+\node[box, below right=10mm and 24mm of genus, draw=typeiii, thick,
+  text=typeiii] (t3) {\textbf{Type III}\\ Lawson surfaces\\
+  $K<0$ avg · chaotic};
+\draw[arr] (root) -- (genus);
+\draw[arr] (genus) -- node[thm, left=1mm, pos=0.45]
+  {$g=0$: Almgren 1966} (t1);
+\draw[arr] (genus) -- node[thm, right=1mm, pos=0.5]
+  {$g=1$: Brendle 2013} (t2);
+\draw[arr] (genus) -- node[thm, right=1mm, pos=0.45]
+  {$g\geq2$: Lawson 1970 + Gauss--Bonnet} (t3);
+\end{tikzpicture}%
+}
+\caption{The classification tree. The genus trichotomy is exhaustive by
+the classification of surfaces; each branch terminates in a named
+theorem. Nothing is left over.}
+\label{fig:tree}
+\end{figure}
+
+\subsection{No fourth type at the boundary: the gap theorem}
+
+Could a market be ``between'' Type~I and Type~II --- slightly bent,
+mildly curved, an interpolation? No. The bending of an efficient
+market is quantised.
+
+\begin{theorem}[Simons 1968; Chern--do Carmo--Kobayashi 1970]
+\label{thm:gap}
+Let $M$ be a closed minimal surface in $\Sph^3$ with
+$0 \le |A|^2 \le 2$ everywhere. Then either $|A|^2 \equiv 0$ ($M$ is an
+equator) or $|A|^2 \equiv 2$ ($M$ is a Clifford torus). The open
+interval $0<|A|^2<2$ is a forbidden gap: no closed efficient market
+lives there.
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig4_gauss_gap.pdf}
+\caption{The Gauss line \eqref{eq:gauss} organises the classification.
+Type~I sits at $(|A|^2,K)=(0,1)$; Type~II at $(2,0)$; every Type~III
+market crosses into $|A|^2>2$, $K<0$. By the Simons gap theorem the
+open segment between the two marked points contains no closed
+efficient market: efficiency does not interpolate. The open circle
+marks the Veronese surface, the analogous rigid point at
+$|A|^2=\tfrac43$ that appears in codimension $\geq 2$ ($d\ge5$); its
+curvature is positive, so it belongs to the spherical family
+(Objection~\ref{obj:dimension}).}
+\label{fig:gap}
+\end{figure}
+
+Economically: a market cannot be ``a little bit multi-sector''. Either
+its efficient structure is the fully symmetric one-factor sphere, or it
+snaps to the fully balanced two-sector torus; the configurations in
+between cannot hold the $\Hvec=0$ equilibrium. This quantisation is,
+to our knowledge, the first prediction of its kind in market
+microstructure: \emph{efficient factor structure is discrete, not
+continuous}.
+
+\subsection{Constant curvature and canonical representatives}
+
+The two rigid types are exactly the constant-curvature ones: a minimal
+surface in $\Sph^3$ with constant intrinsic curvature is the equator
+($K=1$) or the Clifford torus ($K=0$) --- there is no constant-$K<0$
+minimal surface in $\Sph^3$. Type~III is therefore forced to have
+\emph{variable} curvature: hyperbolic on average by Gauss--Bonnet, with
+positively curved patches allowed locally. A Type~III market is not
+merely ``negatively curved''; it is \emph{necessarily inhomogeneous}
+--- calm regions and unstable regions coexist on the same manifold.
+Practitioners will recognise the phenomenology.
+
+\section{The three types as markets}\label{sec:economics}
+
+We now read Table~\ref{tab:types} row by row, as economics.
+
+\subsection{Type I --- the CAPM family}
+
+The equator through the uniform portfolio is the set of allocations
+reachable by tilting along a single factor. Its diffusion is the
+classical Jacobi (Wright--Fisher) process of the companion notes:
+positive curvature focuses paths, shocks decay, allocations
+mean-revert around the log-optimal $b^{*}$
+(Figure~\ref{fig:hero}, top right). Everything prices off one factor
+--- the geometry's translation of the security market line. The
+$r$-factor CAPM generalisation is the great $r$-sphere, still totally
+geodesic, still $K>0$, still Type~I in kind: adding symmetric factors
+enlarges the sphere but never changes the type.
+
+\subsection{Type II --- the balanced two-sector rotation}
+
+The Clifford torus is the Riemannian product of two circles of equal
+radius $\tfrac1{\sqrt2}$: \emph{two} Type-I markets --- two sectors,
+each with its own factor cycle --- coupled at exactly equal
+information weight. Its intrinsic geometry is perfectly flat: a shock
+neither decays nor amplifies; the allocation winds quasi-periodically
+between the sectors (the golden-ratio winding of
+Figure~\ref{fig:hero}), never repeating, never diverging. Heat flow on
+this market is governed by theta functions; its equilibrium statistics
+sit at the boundary between order and chaos. And by the Marques--Neves
+theorem below it is not an arbitrary curiosity: it is the \emph{best
+possible} genuinely two-dimensional efficient market, the minimiser of
+information area among all non-spherical shapes.
+
+\subsection{Type III --- hyperbolic markets}
+
+Everything else. Lawson's surfaces $\xi_{g,1}$ realise every genus
+$g\ge2$; later constructions add more; all are hyperbolic on average.
+On a negatively curved market the Jacobi (geodesic deviation) equation
+$J'' + KJ = 0$ has growing solutions: two portfolios that differ today
+by $\varepsilon$ differ tomorrow by $\varepsilon\,e^{\lambda t}$
+(Figure~\ref{fig:dynamics}). The geodesic flow on a negatively curved
+surface is the textbook Anosov system --- positive entropy, sensitive
+dependence, mixing. A Type~III market can be perfectly efficient in
+the sense of Definition~\ref{def:efficient} --- \emph{no drift, no
+front-running, no free lunch} --- while being violently unpredictable
+at the path level. Efficiency and stability are different axes; that
+is perhaps the most practically important sentence in this paper, and
+Section~\ref{sec:stability} quantifies it.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig6_dynamics.pdf}
+\caption{One shock, three fates: the geodesic deviation equation
+$J''+KJ=0$ on the three geometries. Type~I re-converges (recurrence),
+Type~II preserves separations (neutrality), Type~III amplifies them
+exponentially (chaos). Verified numerically to $10^{-3}$
+(Appendix~\ref{app:repro}, check 7).}
+\label{fig:dynamics}
+\end{figure}
+
+\subsection{The area hierarchy: efficiency has a price of complexity}
+
+Minimal surfaces are critical points of area, and in the Fisher--Rao
+geometry area is \emph{information volume}: how much statistical
+distinguishability the market manifold spans. The three types are
+strictly ordered.
+
+\begin{theorem}[Marques--Neves 2014, with Almgren 1966]\label{thm:area}
+Among closed embedded minimal surfaces in $\Sph^3$, the equator
+uniquely minimises area $(4\pi)$; the Clifford torus uniquely achieves
+the second-smallest value $(2\pi^2)$, and every surface of genus
+$\geq1$ other than the Clifford torus has area strictly greater than
+$2\pi^2$.
+\end{theorem}
+
+The second statement is the celebrated resolution of the Willmore
+conjecture. The hierarchy $4\pi < 2\pi^2 < \text{(all Type III)}$ says:
+supporting a second sector costs a quantised increment of information
+area, and supporting chaos costs more again --- with the Lawson family
+accumulating toward $8\pi$, the area of two equators glued along a
+great circle, as $g\to\infty$ (Figure~\ref{fig:area}). A Type~III
+market of enormous genus is, in the area metric, indistinguishable
+from two overlapping CAPMs --- a suggestive picture of what a
+``maximally complex efficient market'' degenerates into.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig7_area.pdf}
+\caption{Efficient markets ranked by information area. The two exact
+values are theorems (equator $4\pi$; Clifford $2\pi^2$ by
+Marques--Neves); every Type~III market lies strictly above $2\pi^2$,
+with the Lawson family accumulating at $8\pi$.}
+\label{fig:area}
+\end{figure}
+
+\section{Stability: the ranking of the three types}\label{sec:stability}
+
+Minimal means \emph{critical} for area, not \emph{minimising} in the
+dynamic sense; a critical point can be a mountain pass. On a round
+sphere the ambient curvature is positive and a classical theorem of
+Simons implies that \emph{no} closed minimal submanifold is strictly
+stable --- every efficient market has at least one direction in which
+arbitrage pressure, once it displaces the market, initially amplifies
+the displacement. The economically meaningful question is therefore
+not ``stable or not'' but \emph{how many independent escape routes
+exist}. That number is the Morse index of the area functional: the
+number of negative directions of the second variation, computed from
+the Jacobi operator
+\begin{equation}\label{eq:jacobi}
+L f \;=\; \Delta_M f + \big(|A|^2 + \overline{\mathrm{Ric}}(\nu,\nu)\big) f
+\;=\; \Delta_M f + \big(|A|^2 + 2\big) f
+\quad\text{on } \Sph^3 .
+\end{equation}
+
+\begin{theorem}[Index of the equator; Urbano 1990]\label{thm:urbano}
+On $\Sph^3$: the equator has index $1$ (and nullity $3$); every closed
+minimal surface other than an equator has index $\geq 5$, with
+equality if and only if it is the Clifford torus. Consequently every
+Type~III market has index $\geq 6$, and the index grows with genus.
+\end{theorem}
+
+The two explicit spectra are elementary and worth seeing
+(Appendix~\ref{app:jacobi} and Figure~\ref{fig:jacobi}). For the
+equator, $L = \Delta + 2$ on the round $\Sph^2$ has eigenvalues
+$2 - k(k+1)$: exactly one positive mode ($k=0$, the constant), three
+zero modes ($k=1$, the rotations --- pure relabelling, no economics),
+everything else negative. For the Clifford torus, $L = \Delta + 4$ on
+the flat torus has eigenvalues $4 - 2(m^2+n^2)$: five positive modes.
+
+\emph{Economic reading.} The equator's single unstable mode is the
+constant function --- a uniform push of the whole manifold, a
+re-rating of the market in toto, which contains no relative-value
+trade at all. In this precise sense \textbf{the CAPM is as stable as
+mathematics permits an efficient market to be}: its only fragility is
+systemic, not internal. The Clifford torus adds four genuinely
+internal escape modes to the systemic one: the balance between the two
+sectors $(0,0)$, and the two phases of each sector's cycle
+$(\pm1,0),(0,\pm1)$. A balanced two-sector market can be arbitraged
+apart along five independent channels --- a market on this manifold
+that is perturbed does not, in general, come back.\footnote{The
+companion classification paper reads the five modes against the
+five simultaneous failure channels of a famously balanced relative-value
+portfolio (LTCM, 1998). We flag the reading as interpretation, not
+theorem.} And Type~III markets are strictly more fragile still, with
+fragility growing along with genus --- efficiency of complex markets
+is real but gossamer.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_jacobi.pdf}
+\caption{The Jacobi spectra \eqref{eq:jacobi} of the two rigid types
+(computed in Appendix~\ref{app:jacobi}; verified in
+Appendix~\ref{app:repro}, check 5). Positive stems are unstable
+directions. The equator has exactly one --- the uniform, systemic
+mode; the Clifford torus has exactly five; Urbano's theorem puts every
+Type~III at six or more.}
+\label{fig:jacobi}
+\end{figure}
+
+\section{Objections}\label{sec:objections}
+
+A controversial claim earns its keep by surviving its best objections
+in public. Here are the strongest we know.
+
+\begin{objection}[``Markets have hundreds of assets, not four.'']
+\label{obj:dimension}
+The classification was stated on $\Sph^3$ ($d=4$). Three replies, in
+increasing strength. \emph{First}, the relevant $d$ is not the number
+of listed securities but the number of \emph{independent} directions
+the allocation actually explores --- factor-portfolios, not tickers;
+decades of factor literature put that number in single digits.
+\emph{Second}, the type trichotomy itself is dimension-free: for a
+closed surface $M$ in \emph{any} $\Sph^{d-1}$, the sign of the Euler
+characteristic partitions all cases into $\chi>0$ (spherical family),
+$\chi=0$ (flat family), $\chi<0$ (hyperbolic family), by Gauss--Bonnet
+and the uniformisation theorem; Lemma~\ref{lem:gauss} holds in every
+codimension. What higher $d$ adds is more \emph{representatives}
+within the first family --- e.g.\ the Veronese surface in $\Sph^4$
+($|A|^2\equiv\tfrac43$, $K\equiv\tfrac13>0$, the rigid point of the
+Chern--do Carmo--Kobayashi gap in codimension two,
+Figure~\ref{fig:gap}) --- never a fourth family. \emph{Third}, what is
+genuinely open in high dimension is the full \emph{moduli} of each
+family and the boundary-value theory; we say so plainly rather than
+claiming it.
+\end{objection}
+
+\begin{objection}[``The simplex has a boundary; your surfaces don't.'']
+\label{obj:boundary}
+Correct, and this is the honest edge of the theorem. Markets that hold
+every weight strictly positive (index-plus-tilts regimes) sit in the
+interior, where the closed classification governs. Markets that pin
+weights to zero touch $\partial\simplex$, and the right statement
+there is a free-boundary version of the classification --- for which
+the analogous programme (Fraser--Li, Fraser--Schoen and successors) is
+active mathematics rather than settled. Two things do carry over
+unconditionally: the drift lemma (local, boundary-blind) and the Gauss
+equation trichotomy of interior curvature. What could change is the
+\emph{list of rigid representatives}. We state it as the paper's main
+open problem: classify free-boundary minimal surfaces in the spherical
+orthant meeting $\partial \Sph^{d-1}_{+}$ orthogonally.
+\end{objection}
+
+\begin{objection}[``Efficiency is about information, not geometry.'']
+The classical EMH is a statement about conditional expectations given
+information sets; Definition~\ref{def:efficient} is a statement about
+conditional expectations given the current state. They meet exactly at
+Lemma~\ref{lem:drift}: whatever the information story, the
+\emph{allocation process itself} is observable, and if its drift is
+predictable from public state then the market is beatable in the most
+pedestrian sense. Our claim is deliberately minimal: geometry is
+\emph{necessary} for efficiency ($\Hvec=0$), not a full theory of
+information. The classification needs only necessity.
+\end{objection}
+
+\begin{objection}[``Assumption 3 smuggles in the conclusion.'']
+No: Assumption~\ref{ass:isotropic} grants the market \emph{intrinsic}
+efficiency for free --- the strongest possible concession to the
+efficient-markets view --- and the theorem then shows the concession is
+insufficient: intrinsic fairness plus curvature still equals extrinsic
+predictability. The assumption does the opposite of smuggling; it
+stacks the deck \emph{for} efficiency and lets geometry defeat it
+anyway, except on minimal surfaces.
+\end{objection}
+
+\begin{objection}[``Which type is the real market, then?'']
+The theorem classifies; it does not adjudicate. But it generates
+falsifiable diagnostics, and the companion empirical work (99 years of
+S\&P~500 daily data) speaks to them: the Sharpe--curvature relation
+holds out of sample with slope $1.007\pm0.18$; the estimated intrinsic
+geometry of the U.S. equity market sits near Type~I in calm regimes,
+with excursions toward Type~III phenomenology (exponential divergence,
+correlation spikes) in crises --- transitions the classification
+interprets as the market leaving one efficient shape and being
+captured by another. What would kill the theorem: a closed efficient
+market manifold measured with $0<|A|^2<2$ uniformly (violating the
+gap theorem); a stable efficient market with more escape modes than
+Urbano allows; or a robustly estimated $\Hvec\neq0$ with no excess
+Sharpe.
+\end{objection}
+
+\section{Conclusion}
+
+One assumption that is forced (\v{C}encov), one assumption stated in
+the open (a closed embedded two-factor manifold), one axiom granted in
+the market's favour (intrinsic fairness) --- and geometry does the
+rest. The drift of an efficient market's allocation is half its mean
+curvature; efficiency therefore means minimality; and the minimal
+surfaces of the portfolio sphere are classified: the equator, the
+Clifford torus, and the hyperbolic remainder. Spherical, flat,
+hyperbolic. CAPM, two-sector rotation, chaos. As stable as mathematics
+allows, five ways fragile, and fragility without bound.
+
+There are only three efficient markets.
+
+\appendix
+
+\section{The drift lemma in coordinates}\label{app:drift}
+
+We prove $\Delta_M\,x^i = H^i$ for a submanifold $M^r\subset\R^n$,
+which combined with It\^{o}'s formula gives Lemma~\ref{lem:drift}. Fix
+$p \in M$ and choose normal coordinates $(u^1,\dots,u^r)$ on $M$ at
+$p$, so that the coordinate vector fields $\{\partial_a\}$ are
+orthonormal at $p$ with vanishing intrinsic covariant derivatives. Let
+$X: U \to \R^n$ be the embedding. Then at $p$,
+\[
+\Delta_M X \;=\; \sum_{a=1}^{r} \partial_a\partial_a X
+\;=\; \sum_{a=1}^{r}\Big(\underbrace{(\partial_a\partial_a X)^{\top}}_{=\;\nabla_{\partial_a}\partial_a\;=\;0}
++\;(\partial_a\partial_a X)^{\perp}\Big)
+\;=\; \sum_{a=1}^{r} \mathrm{II}(e_a,e_a) \;=\; \Hvec(p),
+\]
+componentwise $\Delta_M x^i = H^i$. For intrinsic Brownian motion
+$X_t$ (generator $\tfrac12\Delta_M$), Dynkin's formula applied to
+$x^i$ gives
+$\E[x^i(X_{t+h})-x^i(X_t)\mid X_t] =
+\tfrac12\E\big[\int_t^{t+h} H^i(X_s)ds\big] = \tfrac12 H^i(X_t)h+o(h)$
+by continuity. The three Monte Carlo experiments of
+Appendix~\ref{app:repro} (checks 6a--6c) verify the constant
+$\tfrac12$ as well as the direction.
+
+\section{The two Jacobi spectra}\label{app:jacobi}
+
+\textbf{Equator.} $|A|^2 = 0$ and
+$\overline{\mathrm{Ric}}(\nu,\nu)=2$ on the unit $\Sph^3$, so
+$L = \Delta_{\Sph^2} + 2$. The Laplacian's eigenvalues on the round
+$\Sph^2$ are $-k(k+1)$ with multiplicity $2k+1$, so
+$\lambda_k(L) = 2-k(k+1)$: positive only at $k=0$ (multiplicity $1$),
+zero at $k=1$ (multiplicity $3$: the ambient rotations), negative for
+$k\ge2$. Index $1$, nullity $3$.
+
+\textbf{Clifford torus.} Parametrise
+$X(u,v)=\tfrac1{\sqrt2}(\cos u,\sin u,\cos v,\sin v)$; the induced
+metric is $\tfrac12(du^2+dv^2)$, the shape operator has eigenvalues
+$\pm1$, so $|A|^2 = 2$ and $L = \Delta_{\mathbb T} + 4$. The flat
+Laplacian's eigenvalues are $-2(m^2+n^2)$, $(m,n)\in\mathbb{Z}^2$, so
+$\lambda_{mn}(L) = 4 - 2(m^2+n^2)$: positive exactly on
+$\{(0,0),(\pm1,0),(0,\pm1)\}$ --- five modes --- zero exactly on
+$(\pm1,\pm1)$ --- nullity four. Index $5$, matching Urbano's rigidity
+statement. Both spectra are enumerated numerically in
+Appendix~\ref{app:repro}, check~5.
+
+\section{Reproducibility}\label{app:repro}
+
+Everything checkable in this paper is checked by
+\texttt{three\_types\_checks.py} (numpy only), which prints twenty
+PASS lines covering: (1) the square-root isometry to machine
+precision; (2) the Clifford torus's $H=0$, $|A|^2=2$, $K=0$, area
+$2\pi^2$ by finite differences; (3) the equator's $\mathrm{II}=0$;
+(4) the Gauss equation \eqref{eq:gauss}; (5) both Jacobi spectra
+(index $1$ with nullity $3$; index $5$ with nullity $4$); (6) the
+drift lemma by Monte Carlo on three manifolds, confirming the constant
+$\tfrac12$ to three decimal places; and (7) the geodesic deviation
+solutions of Figure~\ref{fig:dynamics}. All figures are generated by
+\texttt{make\_figures.py}. Both scripts live beside this file in the
+\texttt{three\_types/} directory of the \emph{Geometry of Efficient
+Markets} repository.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{almgren} F.~J. Almgren, Jr. Some interior regularity theorems
+for minimal surfaces and an extension of Bernstein's theorem.
+\emph{Annals of Mathematics} 84 (1966), 277--292.
+
+\bibitem{amari} S.-i. Amari and H. Nagaoka. \emph{Methods of
+Information Geometry}. AMS, 2000.
+
+\bibitem{brendle} S. Brendle. Embedded minimal tori in $S^3$ and the
+Lawson conjecture. \emph{Acta Mathematica} 211 (2013), 177--190.
+
+\bibitem{campbell} L.~L. Campbell. An extended \v{C}encov
+characterization of the information metric. \emph{Proceedings of the
+AMS} 98 (1986), 135--141.
+
+\bibitem{cencov} N.~N. \v{C}encov. \emph{Statistical Decision Rules
+and Optimal Inference}. Nauka, 1972; AMS Translations 53, 1982.
+
+\bibitem{cdk} S.-S. Chern, M. do Carmo, S. Kobayashi. Minimal
+submanifolds of a sphere with second fundamental form of constant
+length. In \emph{Functional Analysis and Related Fields}, Springer,
+1970, 59--75.
+
+\bibitem{choischoen} H.~I. Choi and R. Schoen. The space of minimal
+embeddings of a surface into a three-dimensional manifold of positive
+Ricci curvature. \emph{Inventiones Mathematicae} 81 (1985), 387--394.
+
+\bibitem{cover} T.~M. Cover. Universal portfolios. \emph{Mathematical
+Finance} 1 (1991), 1--29.
+
+\bibitem{docarmo} M. do Carmo. \emph{Riemannian Geometry}.
+Birkh\"auser, 1992.
+
+\bibitem{fama} E.~F. Fama. Efficient capital markets: a review of
+theory and empirical work. \emph{Journal of Finance} 25 (1970),
+383--417.
+
+\bibitem{fernholz} E.~R. Fernholz. \emph{Stochastic Portfolio Theory}.
+Springer, 2002.
+
+\bibitem{fraserschoen} A. Fraser and R. Schoen. The first Steklov
+eigenvalue, conformal geometry, and minimal surfaces. \emph{Advances
+in Mathematics} 226 (2011), 4011--4030.
+
+\bibitem{hht} L. Heller, S. Heller, M. Traizet. Area estimates for
+high genus Lawson surfaces via DPW. \emph{Journal of Differential
+Geometry} 124 (2023), 1--35.
+
+\bibitem{kapouleasyang} N. Kapouleas and S.-D. Yang. Minimal surfaces
+in the three-sphere by doubling the Clifford torus. \emph{American
+Journal of Mathematics} 132 (2010), 257--295.
+
+\bibitem{lawson} H.~B. Lawson, Jr. Complete minimal surfaces in
+$S^3$. \emph{Annals of Mathematics} 92 (1970), 335--374.
+
+\bibitem{lawsonsimons} H.~B. Lawson, Jr.\ and J. Simons. On stable
+currents and their application to global problems in real and complex
+geometry. \emph{Annals of Mathematics} 98 (1973), 427--450.
+
+\bibitem{marquesneves} F.~C. Marques and A. Neves. Min-max theory and
+the Willmore conjecture. \emph{Annals of Mathematics} 179 (2014),
+683--782.
+
+\bibitem{sharpe} W.~F. Sharpe. Capital asset prices: a theory of
+market equilibrium under conditions of risk. \emph{Journal of Finance}
+19 (1964), 425--442.
+
+\bibitem{simons} J. Simons. Minimal varieties in riemannian
+manifolds. \emph{Annals of Mathematics} 88 (1968), 62--105.
+
+\bibitem{urbano} F. Urbano. Minimal surfaces with low index in the
+three-dimensional sphere. \emph{Proceedings of the AMS} 108 (1990),
+989--992.
+
+\bibitem{companion} S. Nicholls. \emph{The Geometry of Efficient
+Markets} (monograph repository), and the companion notes: \emph{The
+Geometry of Efficient Markets}; \emph{Calculus on the Probability
+Simplex}; \emph{Path Integrals and Feynman--Kac on the Simplex};
+\emph{Pricing an Option over a Portfolio}; \emph{Two Dualities:
+Legendre--Fenchel and the Sphere}. \texttt{saxonnicholls.com},
+\texttt{github.com/saxonnicholls/writings}, 2026.
+
+\end{thebibliography}
+
+\end{document}
