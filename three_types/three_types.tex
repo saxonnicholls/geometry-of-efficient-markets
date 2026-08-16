@@ -317,9 +317,90 @@ boundary --- portfolios with a zero weight --- and a market manifold
 may touch it. We classify the closed case for three reasons: it is the
 case in which the mathematics is complete; boundary effects are a
 refinement, not a rescue (a boundary does not create new interior
-curvature types); and the boundary-value version is stated as an open
-problem in Section~\ref{sec:objections}. Readers who want the honest
-edge of the theorem should read Objection~\ref{obj:boundary}.
+curvature types); and the boundary-value version is treated in
+Section~\ref{sec:objections}, where a reflection principle recovers
+much of it. Readers who want the honest edge of the theorem should
+read Objection~\ref{obj:boundary}.
+
+\begin{remark}[How little must we assume? Arbitrary sets, and three
+inductions]\label{rem:general}
+Neither smoothness nor the fixed dimension is truly an assumption;
+both can be earned, and the arguments that earn them are inductive.
+
+\emph{(i) From sets to manifolds.} Pose efficiency variationally on an
+\emph{arbitrary} closed subset of the sphere carrying locally finite
+information area: no first-order area-decreasing deformation exists
+--- the fixed-point condition of arbitrage pressure
+(Theorem~\ref{thm:minimal} read through mean curvature flow). The
+right weak objects are stationary integral varifolds, and regularity
+theory then returns the manifold: Allard's theorem makes a stationary
+varifold smooth on an open dense subset of its support, and for
+area-minimising or stable structures Federer's \emph{dimension
+reduction} --- an induction on dimension through blow-ups and tangent
+cones --- forces full smoothness in low dimensions. The induction has
+a famous base-case failure: the Simons cone, the cone over the
+balanced product
+$\Sph^3(\tfrac1{\sqrt2})\times\Sph^3(\tfrac1{\sqrt2})$, is a genuinely
+singular area-minimising structure (Bombieri--De Giorgi--Giusti), and
+it first exists at dimension seven. Translated: \emph{an efficient
+market with at most six effective factors cannot sustain a stable
+singularity --- efficiency forces smoothness; the first stable
+singular efficient structure appears at seven factors}, and it is the
+cone over a balanced two-sector product. Assumption~\ref{ass:manifold}
+is therefore a convenience for $r\leq 6$, not a restriction.
+
+\emph{(ii) Assembly induction.} Efficient markets compose: if
+$M_1^{r_1}$ and $M_2^{r_2}$ are minimal in their spheres, the scaled
+product $M_1(\sqrt{r_1/r})\times M_2(\sqrt{r_2/r})$ is minimal in the
+larger sphere, $r=r_1+r_2$. The Clifford torus \emph{is} this
+induction step applied to two circles, and the generalised Clifford
+ladder is its orbit. Economically: balanced multi-sector efficient
+markets are assembled from sector efficient markets at information
+weights $\sqrt{r_i/r}$. Classification thereby reduces to the
+\emph{irreducible} (non-product) efficient markets --- the primes of
+the theory. In dimension $\leq 2$ the primes are completely known
+(the circle; the sphere; Lawson's surfaces), which is exactly why the
+two-factor classification closes.
+
+\emph{(iii) Inclusion induction.} Totally geodesic inclusions
+$\Sph^{d-1}\subset\Sph^{d}$ make the list of types monotone in the
+number of assets: nothing disappears as $d$ grows, and new
+irreducibles appear only at specific thresholds (the Veronese surface
+at $d=5$ is the first). Growth in $d$ enriches the families; it never
+creates a fourth family.
+\end{remark}
+
+\begin{remark}[Short selling: the doubled simplex and the full sphere]
+\label{rem:short}
+The simplex appears to exclude short positions. It does not --- one
+treats a short sale as what it economically is, a \emph{distinct
+security} (it carries its own borrow fee, margin, recall risk, and
+payoff asymmetry). Give each name two legs, long and short, with
+weights $w_i^{+}, w_i^{-} \geq 0$ and
+$\sum_i (w_i^{+}+w_i^{-}) = 1$: the state space is the simplex
+$\Delta^{2d-1}$ of \emph{gross} exposures --- the normalisation risk
+managers already use --- and every theorem of this paper applies to it
+verbatim. Efficiency then nets the book by itself: a wash pair
+($w_i^{+}, w_i^{-}$ both positive) adds financing cost and no
+exposure, a strictly negative predictable drift, so efficient markets
+lie in the netted set $\{\,\min(w_i^{+},w_i^{-}) = 0 \ \forall i\,\}$.
+And on the netted set the signed square-root map
+$u_i = \sqrt{w_i^{+}} - \sqrt{w_i^{-}}$ satisfies
+$\sum_i u_i^2 = 1$ and is an isometry onto the \emph{full} round
+sphere $\Sph^{d-1}$: each orthant is a sign pattern of the book, the
+positive orthant is the long-only market, and crossing a face is a
+position passing through zero into a short --- which is exactly the
+reflection of Objection~\ref{obj:boundary}, now revealed as the
+geometry of short selling rather than a boundary trick. Consequently:
+\emph{for netted long-short markets the closed classification applies
+exactly, with no boundary caveat} --- the equator, the Clifford torus
+and the Lawson surfaces all genuinely fit --- and the long-only market
+of Assumption~\ref{ass:manifold} is simply its restriction to one
+orthant. (Financing asymmetries --- borrow spreads on the short
+sheets --- enter as a drift one-form on the shorted orthants and
+perturb efficiency in a quantifiable way; we leave this refinement to
+the companion programme.)
+\end{remark}
 
 \section{Step 2 --- efficiency is minimality}\label{sec:minimality}
 
@@ -887,7 +968,9 @@ where the free-boundary programme (Fraser--Schoen and successors) is
 active mathematics rather than settled, and where the \emph{list of
 rigid representatives} could change. The drift lemma and the Gauss
 trichotomy of interior curvature are boundary-blind and hold
-regardless.
+regardless. And for \emph{netted long-short} markets the boundary
+dissolves entirely: by Remark~\ref{rem:short} the state space is the
+full sphere and the closed classification applies with no caveat.
 \end{objection}
 
 \begin{objection}[``Efficiency is about information, not geometry.'']
