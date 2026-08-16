@@ -1,0 +1,817 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,width=0.92\textwidth}
+\usepackage{array}
+
+% let large floats live on text pages instead of drifting to the end
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.03}
+\renewcommand{\floatpagefraction}{0.80}
+
+\definecolor{inkgray}{HTML}{374151}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openq}[theorem]{Open Questions}
+\newtheorem{objection}{Objection}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\simplex}{\Delta^{d-1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hvec}{\vec{H}}
+\newcommand{\deff}{d_{\mathrm{eff}}}
+
+\title{\bfseries The Covariance Matrix Is a Chart\\
+\large What $\Sigma$ Is, What It Cannot See, and What Replaces It}
+\author{Saxon Nicholls\thanks{Basseterre LLC. Correspondence:
+\texttt{me@saxonnicholls.com}. This paper operationalises the
+classification of \emph{There Are Only Three Efficient Markets} and
+draws on the companion corpus at \texttt{saxonnicholls.com} and
+\texttt{github.com/saxonnicholls/writings}. Every measurement and
+every checkable formula in this paper is reproduced by the scripts
+described in Appendix~\ref{app:repro}.}}
+\date{August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+The covariance matrix is not one object. It holds down six different
+jobs in quantitative finance --- ruler, dependence summary, dimension
+counter, higher-moment bookkeeper, stability monitor, and its own
+dynamics --- and it performs each as the flat, symmetric,
+instantaneous shadow of a distinct geometric object. This paper makes
+that statement precise and demotes $\Sigma$ without discarding it:
+\emph{covariance is the symmetric, instantaneous, flat, second-order
+truncation of a four-part geometric object --- metric, shape, skew
+tensor, flux tensor --- and each adjective names a theorem about what
+it cannot see}. Two theorems anchor the demotion. The chart
+proposition: in coordinates, $\Sigma$ is exactly the Gram matrix of
+the market manifold --- legitimate, first-order, and silent on
+curvature. The no-go theorem: no functional of that chart data
+determines the second fundamental form --- exhibited by two simulated
+markets whose increment covariances agree to $5.5\times10^{-4}$ while
+one leaks a predictable, front-runnable drift equal to $29\%$ of its
+volatility and the other leaks none. Because the claim is
+confrontational we open with measurements rather than promises. The
+antisymmetric completion of covariance --- the L\'evy-area tensor,
+which vanishes in mean exactly for time-reversible processes --- is
+measured across two asset classes and three orders of magnitude of
+timescale and found to be \emph{zero everywhere} (max $|Z|=1.89$ over
+$36$ sector pairs; $1.94$ and $0.96$ over $91$ FX pairs at daily and
+minute resolution), while the same instrument fires at $|Z|=6.3$ on a
+synthetic rotation: the return layer of modern markets has been
+palindronised by arbitrage, and the market's documented
+irreversibility lives in the volatility layer. The effective dimension
+of the Fama--French panel is measured to be a \emph{flow}, not a
+number --- falling monotonically from $1.78$ at daily to $1.33$ at
+six-month aggregation across a century of data --- and its rolling
+century series turns crises into geometry. We then assemble the
+replacement stack (Fisher--Rao ruler; manifold and second fundamental
+form; Amari--Chentsov skew; L\'evy flux; the SPD cone for $\Sigma$'s
+own dynamics), give the estimators with their honesty clauses, state
+the falsifiable predictions --- including the bimodality of bending
+forced by Simons' gap --- and leave the century-scale drift of market
+dimensionality where the evidence currently leaves it: as an open set
+of questions.
+\end{abstract}
+
+\vspace{0.4em}
+\noindent\textbf{Keywords.} covariance; Fisher--Rao metric; second
+fundamental form; L\'evy area; time-reversibility; effective
+dimension; participation ratio; SPD geometry; market manifold.
+
+\section{Six jobs, one matrix}\label{sec:intro}
+
+Ask a practitioner what the covariance matrix \emph{is} and the answer
+depends on what they were doing when you asked. It is the quadratic
+form in the risk report ($w'\Sigma w$); the dependence summary in the
+correlation heat-map; the input to the PCA factor count; the
+second-moment stand-in that coskewness corrections apologise for; the
+thing whose sudden change \emph{is} the crisis; and, in its rolling
+versions, a dynamical object in its own right. Six jobs, one matrix
+--- and the thesis of this paper is that $\Sigma$ performs each job as
+the flattened shadow of a different geometric object, correctly to
+first order and blind beyond it.
+
+\begin{table}[h]
+\centering\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}p{0.5cm}p{3.2cm}p{3.6cm}p{4.6cm}p{2.6cm}@{}}
+\toprule
+\# & Job $\Sigma$ does today & Geometric owner & What the upgrade sees
+that $\Sigma$ cannot & Estimable how \\
+\midrule
+1 & \textbf{Ruler} for portfolio risk & Fisher--Rao metric; induced
+metric on the market manifold $M$ & Position-dependence: the same move
+costs $\sqrt{b'/b}$ times more information at small weight
+(\S\ref{sec:concentration}) & closed form; Gram in chart \\
+2 & \textbf{Pairwise dependence} & Level-2 path signature: symmetric
+part $\approx\Sigma$, antisymmetric part $=$ L\'evy area & Lead--lag
+and rotation --- the \emph{order} of events; $\E[A]=0$ iff
+time-reversible (\S\ref{sec:levy}) & directly from paths \\
+3 & \textbf{Dimension count} (PCA) & Spectral geometry of $M$;
+horizon-indexed spectra & A \emph{flow} $\deff(\tau)$, not a number
+(\S\ref{sec:horizon}) & per-horizon spectra \\
+4 & \textbf{Higher moments} (ad hoc coskewness) & Amari--Chentsov
+tensor: the third cumulant \emph{is} the dual-connection asymmetry &
+A principled home for skew --- the canonical tensor after the metric
+(\S\ref{sec:stack}) & third cross-moments \\
+5 & \textbf{Stability} / systemic risk & Second fundamental form and
+mean curvature of $M$ & The front-runnable drift $\tfrac12\Hvec$; the
+market's \emph{type}; fragility counts (\S\ref{sec:nogo},
+\S\ref{sec:stack}) & state-dependent betas \\
+6 & \textbf{Its own dynamics} (rolling $\Sigma$) & The SPD cone with
+its affine-invariant geometry & Straight-line averaging manufactures
+variance; geodesics do not (\S\ref{sec:spd}) & closed-form metrics \\
+\bottomrule
+\end{tabular}
+\caption{The six jobs of the covariance matrix and their geometric
+owners. Each row is developed in the section indicated; the anchor
+papers for each row are collected in \S\ref{sec:related}.}
+\label{tab:jobs}
+\end{table}
+
+The epistemic status of the six rows is not uniform, and the paper's
+critique splits accordingly. \textbf{Job 1 is illegitimate as
+performed.} Measuring portfolio space with the Euclidean inner product
+contradicts \v{C}encov's theorem: the only metric on allocations that
+is monotone under every aggregation of assets into composites is
+Fisher--Rao, and it is not Euclidean. Everything downstream of
+mean--variance algebra silently uses the wrong ruler; no data can fix
+a ruler. \textbf{Jobs 2--6 are legitimate but incomplete.} There
+$\Sigma$ really is the correct first-order coordinate expression of
+the owning object --- the chart proposition below --- and the failure
+is not error but silence: silence about order (row 2), scale (row 3),
+asymmetry (row 4), curvature (row 5), and its own geometry (row 6).
+
+Because the claim is confrontational, the paper leads with
+measurements. Section~\ref{sec:nogo} exhibits the counterexample that
+carries the whole argument --- identical covariance, different market
+--- with Monte Carlo numbers. Sections~\ref{sec:failures}
+and~\ref{sec:levy} measure, on a century of real data, two things a
+covariance matrix structurally cannot contain: the horizon flow of
+effective dimension, and the antisymmetric half of second-order
+dependence. Section~\ref{sec:stack} assembles the replacement stack
+and its estimators; Section~\ref{sec:ghost} compresses the pricing
+consequences; Section~\ref{sec:spd} treats the geometry of $\Sigma$'s
+own dynamics; Section~\ref{sec:predictions} states the falsifiable
+predictions and the open questions; Section~\ref{sec:objections}
+answers the objections we would raise against ourselves.
+
+\section{What $\Sigma$ is, and what it cannot be}\label{sec:nogo}
+
+\subsection{The chart proposition}
+
+Let the market's factor structure confine its allocation process to a
+smooth submanifold $M \subset \simplex$, per the companion
+classification paper, and let $X_t$ be the allocation diffusion on
+$M$, observed in ambient coordinates.
+
+\begin{proposition}[$\Sigma$ is the chart metric]\label{prop:chart}
+Let $\psi$ be a smooth embedding of factor space into $\R^d$ and let
+the factor state follow a standard diffusion. Then the instantaneous
+covariance of the observed increments at state $f$ is
+\begin{equation}
+\Sigma(f) \;=\; J_\psi(f)\, J_\psi(f)^{\!\top},
+\end{equation}
+the Gram matrix of the embedding --- the first fundamental form of
+$M$ expressed in the chart. In particular $\Sigma$ is a legitimate,
+complete description of the \emph{first-order} geometry of the market
+manifold along the observed motion.
+\end{proposition}
+
+\begin{proof}
+It\^o: $dX = J_\psi\,dW + O(dt)$, so
+$\E[dX\,dX^{\!\top}] = J_\psi J_\psi^{\!\top}dt + o(dt)$. Verified
+numerically for a nonlinear two-factor embedding into $\R^5$
+(Appendix~\ref{app:repro}, check 4).
+\end{proof}
+
+This is the sense in which the covariance matrix is a \emph{chart}:
+it is the coordinate expression of the metric that the market manifold
+induces. Nothing in this paper disputes it. The dispute is about what
+a chart can carry.
+
+\subsection{The no-go theorem}
+
+\begin{theorem}[Charts cannot see curvature]\label{thm:nogo}
+No functional of the chart data --- the first fundamental form along
+the motion, equivalently the instantaneous increment covariance ---
+determines the second fundamental form of $M$. Consequently every
+quantity of the companion classification that lives at second order
+--- the predictable drift $\tfrac12\Hvec$, the bending $|A|^2$, the
+market's type, the Morse index --- is invisible to every covariance
+estimator, however good.
+\end{theorem}
+
+\begin{proof}
+It suffices to exhibit two markets with identical chart data and
+different second fundamental form. Take the unit sphere and two
+one-factor markets: market $A$ confined to the latitude circle at
+polar angle $\theta_0 = 60^\circ$, market $B$ to a great circle, each
+carrying unit-speed intrinsic Brownian motion
+(Figure~\ref{fig:counter}). Both are circles carrying the same
+intrinsic process; their charts are isometric. Averaged over their
+stationary laws, their ambient increment covariances coincide
+exactly: in the Monte Carlo of Appendix~\ref{app:repro} (check 5,
+$3\times10^6$ increments each) the two $3\times3$ increment covariance
+matrices agree entrywise to $5.5\times10^{-4}$, with common diagonal
+$(0.4992,\,0.4992,\,0)$. But their second fundamental forms differ:
+the latitude has geodesic curvature $\cot\theta_0$ and, by the drift
+lemma of the companion paper
+($\E[X_{t+h}-X_t\,|\,X_t] = \tfrac12\Hvec\,h + o(h)$ for intrinsic
+Brownian motion), leaks a predictable poleward drift of magnitude
+$\tfrac12\cot 60^\circ = 0.2887$; the great circle is minimal and
+leaks none. Measured: $0.2886$ versus $0.0000$. Two markets, one
+covariance, and a predictable drift equal to $29\%$ of unit
+volatility separating them.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_counterexample.pdf}
+\caption{The no-go theorem as a measurement. \emph{Left:} market $A$
+(latitude, red) and market $B$ (great circle, blue), each carrying
+unit-speed intrinsic Brownian motion; the arrows are $A$'s predictable
+drift. \emph{Right:} the measured drifts against the closed form. The
+ambient increment covariance matrices of the two markets agree to
+$5.5\times10^{-4}$: no covariance estimator, at any sample size, can
+distinguish the market with a $29\%$-of-volatility front-runnable
+drift from the one with none.}
+\label{fig:counter}
+\end{figure}
+
+The theorem is elementary --- that is the point. The information that
+decides whether a market can be front-run is not deep in the tail of
+what covariance measures; it is \emph{orthogonal} to what covariance
+measures. A risk system built on $\Sigma$ alone certifies markets $A$
+and $B$ identically.
+
+\section{Three failure regimes, measured}\label{sec:failures}
+
+\subsection{Concentration: the ruler diverges where books
+concentrate}\label{sec:concentration}
+
+The Fisher--Rao length of the same Euclidean reallocation $\delta$
+applied to weight $b_i$ is $\delta/\sqrt{b_i}$: moving one percent of
+the book at a $1\%$ position is $\sqrt{0.51/0.01} \approx 7.1$ times
+longer in information distance than the same move at a $51\%$ position
+(Appendix~\ref{app:repro}, check 6). Euclidean $\Sigma$-mathematics
+prices these moves identically. Everything that concentrates near the
+simplex boundary --- small-cap sleeves, tail hedges, the short legs of
+the doubled simplex --- is systematically mismeasured by the flat
+ruler, and the mismeasurement grows without bound as weights approach
+zero. This is the one failure that needs no data at all: it is decided
+by \v{C}encov's theorem before the first return is observed.
+
+\subsection{Horizon: the dimension is a flow}\label{sec:horizon}
+
+A covariance matrix is a per-unit-time object; diversification is a
+statement about a horizon. The companion series proved that the
+terminal geometry of a multi-asset market collapses with horizon;
+here is the century-scale measurement. For the Fama--French $25$
+portfolio panel (daily, 1926--2026), we compute the participation
+ratio $\deff = (\tr C)^2/\tr C^2$ of the correlation matrix of
+$h$-day aggregated returns:
+\[
+\deff(1\mathrm{d}) = 1.78,\quad
+\deff(1\mathrm{w}) = 1.51,\quad
+\deff(1\mathrm{m}) = 1.39,\quad
+\deff(6\mathrm{m}) = 1.33,
+\]
+monotone in $h$ across the entire span
+(Figure~\ref{fig:dimension}, left). A portfolio that is diversified
+under today's $\Sigma$ is materially less diversified at the horizon
+the investor actually holds: the object that carries this fact is the
+\emph{family} $\Sigma(\tau)$, ordered by the renormalisation flow of
+the companion notes --- not any single matrix.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_dimension.pdf}
+\caption{The dimension is a flow, and crises are geometry.
+\emph{Left:} effective dimension of the FF25 panel versus aggregation
+horizon --- monotone collapse from $1.78$ to $1.33$ over a century of
+daily data. \emph{Right:} rolling one-year effective dimension,
+1926--2026, with major stress episodes shaded. The century minimum,
+$1.10$, occurs in February 2012 --- the peak of the risk-on/risk-off
+correlation regime, not 2008. The visible century-scale drift of the
+whole series is deliberately left as an open set of questions
+(Open Questions~\ref{oq:dimension}).}
+\label{fig:dimension}
+\end{figure}
+
+\subsection{Crisis: the event is geometric, the correlation spike is
+its shadow}\label{sec:crisis}
+
+The rolling one-year $\deff$ over the full century
+(Figure~\ref{fig:dimension}, right) reads market history as geometry:
+median $1.53$, sharp compressions at the recognised stress episodes,
+and a century minimum of $1.10$ dated February 2012 --- the
+risk-on/risk-off era, when the cross-section was more one-dimensional
+than at any point in the sample, 2008 included. ``Correlations go to
+one'' is the coordinate shadow of this compression; the geometric
+description --- the manifold degenerating toward a ray, in the
+companion classification the phenomenology of a Type~III excursion
+--- carries strictly more information: it is directional, it is
+localisable, and it distinguishes compressions that covariance
+reports identically.
+
+\begin{openq}[The century of dimension]\label{oq:dimension}
+Beyond the crisis dips, the series in Figure~\ref{fig:dimension}
+shows a visible century-scale drift: rolling $\deff$ ran between
+roughly $2.5$ and $4.3$ in the 1926--1945 sample and lives between
+roughly $1.1$ and $1.7$ in the post-1990 era. We deliberately do not
+promote this to a finding, because the candidate explanations are
+confounded and the right attribution is open:
+\emph{(i)} has the market genuinely become more one-dimensional ---
+consistent with the mean-curvature-flow picture in which arbitrage
+drives markets toward the single-factor attractor?
+\emph{(ii)} is it the rise of indexing, benchmarking and correlation
+trading mechanically coupling the cross-section?
+\emph{(iii)} is it construction --- the FF25 sorts, changing breadth
+and liquidity of the underlying universe, or the changing quality of
+early-sample data?
+\emph{(iv)} is it a change in the volatility regime rather than in
+the correlation structure, leaking into the correlation matrix
+through estimation?
+Distinguishing these requires dimension series on independent panels
+(sectors, single names, international markets), construction-invariant
+estimators, and the horizon-resolved flow $\deff(\tau, t)$ rather
+than the fixed-window slice; we flag it as the natural next
+measurement programme for the framework.
+\end{openq}
+
+\section{Covariance's missing half}\label{sec:levy}
+
+\subsection{The antisymmetric completion}
+
+The natural second-order object of a path is not the covariance
+matrix but the level-2 signature
+$\int_{s<t} dX_s \otimes dX_t$, whose symmetric part reproduces
+(cumulatively) the covariance and whose antisymmetric part is the
+L\'evy area
+\begin{equation}
+A_{ij} \;=\; \tfrac12 \int \bigl(X^i\,dX^j - X^j\,dX^i\bigr):
+\end{equation}
+the signed area swept between the two coordinates --- who moves
+first, and which way the pair rotates. Covariance is symmetric by
+construction: it \emph{cannot} represent order. The completion can,
+and it comes with a clean null.
+
+\begin{lemma}[Reversal]\label{lem:reversal}
+For a stationary time-reversible process, $\E[A] = 0$.
+\end{lemma}
+
+\begin{proof}
+$A$ is exactly odd under time reversal
+($A[\text{reversed path}] = -A[\text{path}]$; verified to
+$10^{-12}$, Appendix~\ref{app:repro}, check 1), while reversibility
+plus stationarity make the reversed path equal in law to the
+original; hence $\E[A] = -\E[A]$.
+\end{proof}
+
+A nonzero mean L\'evy area is therefore a \emph{per-pair arrow of
+time} --- the palindromic deficit of the companion programme,
+localised to asset pairs. It is also, as
+Section~\ref{sec:ghost} explains, the detector of the cyclic
+risk-neutral ambiguities that exist on multiply-connected market
+manifolds.
+
+\subsection{The measurement: a calibrated double null}
+
+We estimated the annualised mean L\'evy-area matrix with an
+iid-day-shuffle null (destroying temporal order, preserving same-day
+correlation; construction in Appendix~\ref{app:estimators}) on three
+panels: nine U.S. sector ETFs (daily, 1999--2024), and fourteen major
+FX pairs at daily (2015--2023) and minute (December 2023) resolution.
+The result (Figure~\ref{fig:levy}): \emph{nothing, anywhere}. Sectors:
+$0$ of $36$ pairs at $2\sigma$, max $|Z| = 1.89$. FX daily: $0$ of
+$91$, max $|Z| = 1.94$. FX minute: $0$ of $91$, max $|Z| = 0.96$. The
+instrument is not weak: on a synthetic rotational
+Ornstein--Uhlenbeck process --- a genuine cycle current --- the same
+estimator fires at $|Z| = 6.3$ (Appendix~\ref{app:repro}, check 2).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_levy.pdf}
+\caption{The calibrated double null. \emph{Left:} lead--lag
+$Z$-scores for all sector pairs over 24 years of daily data --- no
+entry approaches significance. \emph{Right:} maximum $|Z|$ by panel
+against the $2\sigma$ line, with the synthetic rotational benchmark
+the same instrument detects at $6.3$. The zero is a measurement, not
+a failure: the return layer has been symmetrised.}
+\label{fig:levy}
+\end{figure}
+
+We report the null as a finding, and read it in three steps.
+\emph{First}, the return layer of modern liquid markets is
+palindronised to below detection --- linear lead--lag has been
+arbitraged flat even at minute resolution in 2023 FX, the asset class
+where cycles are literal currency triangles. \emph{Second}, this
+locates the market's irreversibility: the monograph's rejection of
+geometric Brownian motion at $Z \approx 8.3$ rests on palindrome
+counts and volatility clustering, and the present measurement shows
+that arrow of time lives in the \emph{volatility} layer, not in
+return-level rotation --- precisely the division the companion note on
+the palindromic limit predicts (price a martingale; asymmetry in the
+variance). \emph{Third}, in the language of the classification, a
+vanishing flux tensor is what a $b_1 = 0$ (Type~I) regime looks like
+from the inside; where genuine rotational structure exists by
+construction --- designed two-sector systems, automated market makers
+--- the tensor must fire, which is a falsifiable prediction
+(\S\ref{sec:predictions}). One power caveat is owed: the minute panel
+spans a single month; small currents below its resolution are not
+excluded.
+
+\section{The replacement stack}\label{sec:stack}
+
+What replaces the covariance matrix is not another matrix but a
+four-part object, of which $\Sigma$ is the flat-symmetric-instant
+truncation:
+\[
+\underbrace{g}_{\text{metric (ruler)}} \;\oplus\;
+\underbrace{\mathrm{II}}_{\text{shape (curvature)}} \;\oplus\;
+\underbrace{T}_{\text{skew (Amari--Chentsov)}} \;\oplus\;
+\underbrace{A}_{\text{flux (L\'evy)}},
+\qquad \text{indexed by scale } \tau .
+\]
+The \emph{metric} is Fisher--Rao below $\Sigma$ (forced by
+\v{C}encov) and the induced Gram on the manifold at $\Sigma$'s own
+level (Proposition~\ref{prop:chart}). The \emph{shape} is the second
+fundamental form --- operationally, how betas change as the factor
+state moves --- and carries the invariants with no covariance
+counterpart: the mean curvature norm $\|\Hvec\|$ (the structural
+alpha budget; the companion Sharpe--curvature relation tests at slope
+$1.007\pm0.18$ out of sample), the Morse index (the count of
+independent escape modes: $1$, $5$, $\geq 6$ for the three types),
+the sign structure of intrinsic curvature (the type itself), and the
+Willmore energy (the integrated inefficiency budget). The \emph{skew}
+is the Amari--Chentsov tensor: the third cumulant of the score is
+identically the asymmetry between the exponential and mixture
+connections (Appendix~\ref{app:repro}, check 9), which gives
+coskewness a canonical geometric home rather than an ad hoc
+correction. The \emph{flux} is the L\'evy tensor of
+Section~\ref{sec:levy}. And the whole object is indexed by horizon,
+with the renormalisation flow of the companion notes ordering the
+scales.
+
+\subsection{Estimation honesty}\label{sec:honesty}
+
+The statistical cost must be stated as plainly as the geometric gain.
+The sample covariance is already noisy in high dimension
+(Mar\v{c}enko--Pastur), and nothing in this paper repeals that ---
+the noise \emph{transfers} to the geometric estimators, with
+interest: $\mathrm{II}$ is a second-derivative object, and second
+derivatives are statistically more expensive than the matrix they
+refine. Three disciplines keep the programme honest. \emph{Named
+estimators}: every quantity above has one (the L\'evy $Z$
+construction and the per-horizon participation ratio in
+Appendix~\ref{app:estimators}; state-dependent beta regression for
+$\mathrm{II}$; third cross-moments in exponential coordinates for
+$T$), each validated on ground truth in the verification suite before
+touching data. \emph{Named conventions}: ``effective dimension'' is
+the participation ratio $(\tr C)^2/\tr C^2$ throughout --- on the
+spectrum $(1.2, 1.0, 0.9, 0.9)$ it gives $3.94$ where the
+exponential-Shannon effective rank gives $3.97$; the two are
+different estimators and conflating them corrupts comparisons
+(Appendix~\ref{app:repro}, check 7). \emph{Cheap consistency checks}:
+the estimated drift must price (regress realised front-running P\&L
+on $\tfrac12\widehat{H}$; slope one), and the estimated bending must
+respect the gap (next section's bimodality prediction). An estimator
+that fails its consistency check is discarded, not explained.
+
+\section{Pricing: ghost rotations, compressed}\label{sec:ghost}
+
+The pricing consequences of the completed object are developed in a
+companion paper; the covariance-relevant core compresses to one
+decomposition. A Girsanov tilt of the allocation diffusion is a drift
+field, and on the market manifold every drift field splits (Hodge)
+into an \emph{exact} part --- a gradient, which is precisely a change
+of num\'eraire, economically innocuous --- a \emph{co-exact} part ---
+local circulation with visible curl, excluded by efficiency because
+it is locally detectable and exploitable --- and a \emph{harmonic}
+part: locally indistinguishable from a num\'eraire change, globally a
+permanent current around a non-contractible cycle. Harmonic tilts
+exist precisely when the manifold has handles --- $b_1 = 2g$ of them
+--- and they are \emph{ghost rotations}: pricing ambiguities no local
+observation can resolve, detectable only by cycle integrals. The
+L\'evy tensor is exactly that detector, which gives the double null
+of Section~\ref{sec:levy} a second reading: no measurable ghost
+current at daily scale is what simply-connected (Type~I) market
+topology predicts. On Type~II/III markets the ambiguity is
+$2g$-dimensional, local calibration cannot close the risk-neutral
+measure, and completeness requires $b_1$ cycle-spanning instruments
+beyond the usual hedges --- the topological-completeness conjecture,
+stated and pursued in the companion.
+
+\section{The geometry of $\Sigma$'s own dynamics}\label{sec:spd}
+
+Even a practitioner who keeps $\Sigma$ for all six jobs must, the
+moment they roll it, average it, or shrink it, choose a geometry on
+the \emph{space of covariance matrices} --- and the default choice is
+again silently flat. Flat is wrong in a quantifiable way: linear
+interpolation between two covariance matrices inflates the
+determinant --- the generalised variance --- above both endpoints
+(Figure~\ref{fig:swelling}); in the verification suite the midpoint
+of two random $4\times4$ covariances carries up to four times the
+generalised variance of the geodesic midpoint, whose determinant
+interpolates exactly
+($\det(\Sigma_0\,\#_t\,\Sigma_1)
+= \det\Sigma_0^{1-t}\det\Sigma_1^{t}$; Appendix~\ref{app:repro},
+check 8). Every linear average of covariance estimates --- rolling
+windows, ensemble combinations, linear shrinkage toward a target ---
+manufactures phantom variance by construction. The cure is the
+affine-invariant geometry of the SPD cone: geodesic shrinkage,
+Karcher means, and filtering as diffusion on a non-positively curved
+manifold, connecting to the manifold Kalman programme of the
+companion corpus. Geometry below $\Sigma$, inside $\Sigma$, and above
+$\Sigma$: the programme closes on itself.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/fig4_swelling.pdf}
+\caption{Job 6, measured: straight-line interpolation between two
+covariance matrices (red) inflates the generalised variance above
+both endpoints; the affine-invariant geodesic (blue) interpolates the
+determinant exactly. Linear shrinkage and rolling averages inherit
+the red curve's bias.}
+\label{fig:swelling}
+\end{figure}
+
+\section{Predictions and open questions}\label{sec:predictions}
+
+The stack is falsifiable, and we prefer to state the tests ourselves.
+\textbf{(P1) Bimodal bending.} Simons' gap theorem forbids efficient
+markets from holding bending levels strictly between the totally
+geodesic and Clifford values; if state-dependent-beta estimates of
+$|A|^2$ on near-efficient markets are reliable, their distribution
+should be \emph{bimodal} near the two rigid values --- a prediction
+no covariance-based model would ever produce. \textbf{(P2) The drift
+prices at slope one.} Regressing realised front-running P\&L on the
+estimated $\tfrac12\Hvec$ must give slope one; the companion
+Sharpe--curvature regression already sits at $1.007 \pm 0.18$.
+\textbf{(P3) The flux tensor fires where rotation is designed.} The
+double null must \emph{fail} on systems with rotation built in ---
+designed two-sector rotations, AMM pools with directed flow,
+stressed funding cycles --- and remain flat on Type~I regimes; a flux
+tensor that never fires anywhere is a dead instrument, and
+check~2's synthetic benchmark shows this one is alive. \textbf{(P4)
+The dimension flow is monotone.} $\deff(\tau)$ decreasing in horizon
+should hold on independent panels; a robust counterexample would
+break the collapse mechanism, not merely a measurement.
+\textbf{(Q)} And the century-scale drift of market dimensionality
+remains, deliberately, the open set of questions of
+Open Questions~\ref{oq:dimension} --- the framework supplies the
+instruments; the attribution belongs to future measurement.
+
+\section{Objections}\label{sec:objections}
+
+\begin{objection}[``The estimation cost sinks it.'']
+Partly conceded --- that is Section~\ref{sec:honesty} --- but the
+conclusion does not follow. Three of the paper's four measurements
+(the flux tensor, the dimension flow, the SPD swelling) are
+\emph{first-order-cheap}: no second derivatives anywhere, ordinary
+sample-size requirements, validated estimators. Only the shape tensor
+is expensive, and it comes with its own consistency check (P2). The
+stack degrades gracefully: each layer is useful without the ones
+above it.
+\end{objection}
+
+\begin{objection}[``This is just nonlinear factor modelling.'']
+Nonlinear factor models fit curves; this programme proves invariants.
+The content is not ``the manifold bends'' but the theorems on what
+the bending implies: the drift lemma, the classification into three
+types, the gap quantisation, the index counts --- and
+Theorem~\ref{thm:nogo}, which says no amount of covariance fitting,
+linear or nonlinear in the loadings, recovers that content from chart
+data alone.
+\end{objection}
+
+\begin{objection}[``Your headline empirics are nulls.'']
+They are \emph{calibrated} nulls, and they carry information: the
+same instrument that reads $0.96$--$1.94$ on real markets reads $6.3$
+on a real rotation. A vanishing flux tensor is the measurable
+signature of a palindronised return layer and simply-connected market
+topology --- both substantive claims of the framework --- and P3
+states exactly where the null must break for the framework to
+survive. A theory that predicts zeros, measures zeros, and names
+where non-zeros must appear is being tested, not evaded.
+\end{objection}
+
+\begin{objection}[``Why Fisher--Rao and not optimal transport?'']
+They answer different questions and both appear in the stack.
+Below $\Sigma$, the question is invariance of \emph{information}
+under aggregation of assets --- \v{C}encov's setting, where
+Fisher--Rao is forced and Wasserstein is not (mass transport has no
+aggregation-monotonicity mandate). Above $\Sigma$, on the space of
+covariance matrices, the Bures--Wasserstein and affine-invariant
+geometries are both legitimate and the affine-invariant one is used
+in Section~\ref{sec:spd} for its exact determinant interpolation.
+Choosing geometries by the invariance the problem actually demands is
+the discipline of the whole programme.
+\end{objection}
+
+\section{Conclusion}
+
+The covariance matrix survives this paper --- as a chart. It is the
+correct coordinate expression of the market manifold's first-order
+geometry, and no replacement is proposed for that job. What does not
+survive is its authority: the ruler underneath it is Fisher--Rao, not
+Euclidean; the order of events, the scale-dependence of dimension,
+the skew, the curvature, and the geometry of its own dynamics are all
+carried by objects it truncates away; and the economically decisive
+quantity --- whether the market leaks a front-runnable drift --- is
+provably invisible to it. The measurements are where this stops being
+rhetoric: a $29\%$-of-volatility drift hiding behind identical
+covariances; a dimension that is a monotone flow across a century; a
+flux tensor whose calibrated zero locates the market's arrow of time
+in the volatility layer; a determinant that inflates every time two
+covariance matrices are averaged on a straight line. Covariance is a
+chart. Charts are indispensable. And no one should navigate by a
+chart that cannot represent the current.
+
+\appendix
+
+\section{Proofs}\label{app:proofs}
+
+\textbf{Proposition~\ref{prop:chart}.} In the text; the numerical
+verification embeds a two-factor Brownian state by
+$\psi(f_1,f_2) = (f_1, f_2, \sin f_1, f_1 f_2, \cos f_2)$ and
+recovers $J_\psi J_\psi^{\!\top}$ from increment covariance to
+Monte Carlo accuracy.
+
+\textbf{Theorem~\ref{thm:nogo}.} The two circles carry the same
+intrinsic process (unit-speed Brownian motion on a circle), so every
+functional of chart data agrees; the stationary-averaged ambient
+increment covariance is computed in closed form to coincide at
+$\tfrac12\operatorname{diag}(1,1,0)\,dt$ for both and confirmed by
+Monte Carlo; the drift separation is the drift lemma applied to
+geodesic curvatures $\cot\theta_0$ versus $0$.
+
+\textbf{Lemma~\ref{lem:reversal}.} $A$ is a sum of terms
+$X_s\,dX_t - X_t\,dX_s$ with $s<t$; reversing time swaps the roles
+and flips the sign of every term (exact discrete identity, check 1).
+Stationary reversibility gives equality in law of the path and its
+reversal, hence $\E[A] = -\E[A] = 0$.
+
+\section{Estimators}\label{app:estimators}
+
+\textbf{L\'evy $Z$.} Within each panel, paths are cumulated per
+window (years for daily panels; equal splits for the minute panel),
+the antisymmetric matrix $A$ is computed per window and averaged; the
+null resamples days iid with replacement --- destroying temporal
+order, preserving the contemporaneous covariance --- and rebuilds the
+same statistic $B$ times; $Z$ is the observed mean over its null
+standard deviation. Power calibration: a rotational
+Ornstein--Uhlenbeck process with known current yields $|Z|=6.3$; a
+reversible one yields $|Z|=0.2$.
+
+\textbf{Dimension flow.} Non-overlapping $h$-day aggregation;
+correlation matrix per horizon; participation ratio of its spectrum.
+The rolling series uses one-year windows stepped monthly. The
+participation ratio is invariant under the long--short leg-doubling
+(check 7), so long-only and doubled-book measurements are comparable.
+
+\section{Reproducibility}\label{app:repro}
+
+\texttt{covariance\_chart\_checks.py} (numpy only) prints one PASS
+line per verified claim: (1) exact antisymmetry of the L\'evy
+functional under time reversal; (2) detector power ($|Z|=6.3$ on a
+rotational OU; $0.2$ on a reversible one); (3) the reversal lemma by
+Monte Carlo; (4) the chart proposition on a nonlinear embedding; (5)
+the no-go counterexample (covariances identical to $5.5\times10^{-4}$;
+drifts $0.2886$ vs $0.0000$ against theory $0.2887$); (6) the
+Fisher--Rao boundary ratio ($7.1\times$ at $1\%$ vs $51\%$); (7)
+participation ratio versus exponential-Shannon effective rank, and
+invariance under leg-doubling; (8) SPD swelling and the exact
+geodesic determinant; (9) the Amari--Chentsov/third-cumulant
+identity. \texttt{empirics.py} and \texttt{empirics2.py} produce
+every market number quoted (sector and FX L\'evy panels with
+bootstrap nulls; the FF25 dimension flow and century series; the
+counterexample Monte Carlo), writing \texttt{results.json} and
+\texttt{results2.json}; \texttt{make\_figures.py} generates all four
+figures. Data: the processed panels of the \emph{Geometry of
+Efficient Markets} repository (sector ETFs 1999--2024; FX spot
+2015--2023 daily and 2023-12 minute; Fama--French 25, 1926--2026).
+
+\section{Related work within the programme}\label{sec:related}
+
+Row-by-row anchors for Table~\ref{tab:jobs} in the companion corpus:
+the ruler --- \v{C}encov's theorem and the convex-information
+axioms; the geometry of efficient markets note (Sharpe--curvature,
+participation ratio). The shape --- the minimal-surface paper
+(efficiency $=$ minimality; the Willmore functional) and the
+classification paper (the three types; gap; index), which this paper
+operationalises. The dimension --- the effective-dimension series
+I--IV and the renormalisation note. The skew --- the two-dualities
+note (dually flat structure). The flux --- the palindromic-limit
+note (time-reversal asymmetry) and the market-structure programme.
+$\Sigma$-dynamics --- the stochastic-control/Kalman paper. The
+relative-covariance tensor of the composition-option paper is the
+important counterpoint: the market's \emph{realised} weight dynamics
+carry a covariance-built metric, while the \emph{prior} information
+geometry is Fisher--Rao; the two govern different questions (pricing
+dynamics versus information accounting), and the chart proposition is
+precisely the bridge between them.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{amari} S.-i. Amari and H. Nagaoka. \emph{Methods of
+Information Geometry}. AMS, 2000.
+
+\bibitem{bhatia} R. Bhatia. \emph{Positive Definite Matrices}.
+Princeton University Press, 2007.
+
+\bibitem{campbell} L.~L. Campbell. An extended \v{C}encov
+characterization of the information metric. \emph{Proceedings of the
+AMS} 98 (1986), 135--141.
+
+\bibitem{cencov} N.~N. \v{C}encov. \emph{Statistical Decision Rules
+and Optimal Inference}. Nauka, 1972; AMS Translations 53, 1982.
+
+\bibitem{chen} K.-T. Chen. Integration of paths --- a faithful
+representation of paths by noncommutative formal power series.
+\emph{Transactions of the AMS} 89 (1958), 395--407.
+
+\bibitem{coifman} R.~R. Coifman and S. Lafon. Diffusion maps.
+\emph{Applied and Computational Harmonic Analysis} 21 (2006), 5--30.
+
+\bibitem{cover} T.~M. Cover. Universal portfolios. \emph{Mathematical
+Finance} 1 (1991), 1--29.
+
+\bibitem{fama} E.~F. Fama. Efficient capital markets: a review of
+theory and empirical work. \emph{Journal of Finance} 25 (1970),
+383--417.
+
+\bibitem{fernholz} E.~R. Fernholz. \emph{Stochastic Portfolio
+Theory}. Springer, 2002.
+
+\bibitem{levy} P. L\'evy. Le mouvement brownien plan. \emph{American
+Journal of Mathematics} 62 (1940), 487--550.
+
+\bibitem{ledoitwolf} O. Ledoit and M. Wolf. A well-conditioned
+estimator for large-dimensional covariance matrices. \emph{Journal of
+Multivariate Analysis} 88 (2004), 365--411.
+
+\bibitem{lyons} T. Lyons. Differential equations driven by rough
+signals. \emph{Revista Matem\'atica Iberoamericana} 14 (1998),
+215--310.
+
+\bibitem{mp} V.~A. Mar\v{c}enko and L.~A. Pastur. Distribution of
+eigenvalues for some sets of random matrices. \emph{Mathematics of
+the USSR-Sbornik} 1 (1967), 457--483.
+
+\bibitem{markowitz} H. Markowitz. Portfolio selection. \emph{Journal
+of Finance} 7 (1952), 77--91.
+
+\bibitem{pennec} X. Pennec, P. Fillard, N. Ayache. A Riemannian
+framework for tensor computing. \emph{International Journal of
+Computer Vision} 66 (2006), 41--66.
+
+\bibitem{royvetterli} O. Roy and M. Vetterli. The effective rank: a
+measure of effective dimensionality. \emph{EUSIPCO} (2007),
+606--610.
+
+\bibitem{sandhu} R. Sandhu, T. Georgiou, A. Tannenbaum. Ricci
+curvature: an economic indicator for market fragility and systemic
+risk. \emph{Science Advances} 2 (2016), e1501495.
+
+\bibitem{simons} J. Simons. Minimal varieties in riemannian
+manifolds. \emph{Annals of Mathematics} 88 (1968), 62--105.
+
+\bibitem{companionthree} S. Nicholls. There are only three efficient
+markets: a classification theorem for market geometry. Preprint,
+2026. \texttt{saxonnicholls.com}.
+
+\bibitem{companioncorpus} S. Nicholls. \emph{The Geometry of
+Efficient Markets} (monograph repository) and the companion notes at
+\texttt{saxonnicholls.com} / \texttt{github.com/saxonnicholls/writings}:
+the simplex calculus and path-integral notes; the composition-option
+note; the two-dualities note; the palindromic-limit note; the
+integrals compendium and its long--short addendum. 2026.
+
+\end{thebibliography}
+
+\end{document}
