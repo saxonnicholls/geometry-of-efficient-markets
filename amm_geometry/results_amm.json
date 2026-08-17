@@ -1,0 +1,98 @@
+{
+  "BTC/USD [full]": {
+    "sigma_ann": 0.6982,
+    "lvr_per_year": 0.06093,
+    "n_days": 3651,
+    "breakeven_volume_over_tvl_daily_1bp": 1.6694,
+    "breakeven_volume_over_tvl_daily_5bp": 0.3339,
+    "breakeven_volume_over_tvl_daily_30bp": 0.0556
+  },
+  "BTC/USD [2020-2024]": {
+    "sigma_ann": 0.651,
+    "lvr_per_year": 0.05298,
+    "n_days": 1826,
+    "breakeven_volume_over_tvl_daily_1bp": 1.4515,
+    "breakeven_volume_over_tvl_daily_5bp": 0.2903,
+    "breakeven_volume_over_tvl_daily_30bp": 0.0484
+  },
+  "ETH/USD [full]": {
+    "sigma_ann": 0.8843,
+    "lvr_per_year": 0.09774,
+    "n_days": 3651,
+    "breakeven_volume_over_tvl_daily_1bp": 2.6777,
+    "breakeven_volume_over_tvl_daily_5bp": 0.5355,
+    "breakeven_volume_over_tvl_daily_30bp": 0.0893
+  },
+  "ETH/USD [2020-2024]": {
+    "sigma_ann": 0.8424,
+    "lvr_per_year": 0.08871,
+    "n_days": 1826,
+    "breakeven_volume_over_tvl_daily_1bp": 2.4305,
+    "breakeven_volume_over_tvl_daily_5bp": 0.4861,
+    "breakeven_volume_over_tvl_daily_30bp": 0.081
+  },
+  "SOL/USD [full]": {
+    "sigma_ann": 1.2862,
+    "lvr_per_year": 0.20679,
+    "n_days": 1725,
+    "breakeven_volume_over_tvl_daily_1bp": 5.6655,
+    "breakeven_volume_over_tvl_daily_5bp": 1.1331,
+    "breakeven_volume_over_tvl_daily_30bp": 0.1889
+  },
+  "SOL/USD [2020-2024]": {
+    "sigma_ann": 1.2862,
+    "lvr_per_year": 0.20679,
+    "n_days": 1725,
+    "breakeven_volume_over_tvl_daily_1bp": 5.6655,
+    "breakeven_volume_over_tvl_daily_5bp": 1.1331,
+    "breakeven_volume_over_tvl_daily_30bp": 0.1889
+  },
+  "DOGE/USD [full]": {
+    "sigma_ann": 1.3451,
+    "lvr_per_year": 0.22615,
+    "n_days": 3651,
+    "breakeven_volume_over_tvl_daily_1bp": 6.196,
+    "breakeven_volume_over_tvl_daily_5bp": 1.2392,
+    "breakeven_volume_over_tvl_daily_30bp": 0.2065
+  },
+  "DOGE/USD [2020-2024]": {
+    "sigma_ann": 1.408,
+    "lvr_per_year": 0.24779,
+    "n_days": 1826,
+    "breakeven_volume_over_tvl_daily_1bp": 6.7888,
+    "breakeven_volume_over_tvl_daily_5bp": 1.3578,
+    "breakeven_volume_over_tvl_daily_30bp": 0.2263
+  },
+  "ETH/BTC [full]": {
+    "sigma_ann": 0.5394,
+    "lvr_per_year": 0.03637,
+    "n_days": 2608,
+    "breakeven_volume_over_tvl_daily_1bp": 0.9965,
+    "breakeven_volume_over_tvl_daily_5bp": 0.1993,
+    "breakeven_volume_over_tvl_daily_30bp": 0.0332
+  },
+  "ETH/BTC [2020-2024]": {
+    "sigma_ann": 0.4704,
+    "lvr_per_year": 0.02766,
+    "n_days": 1826,
+    "breakeven_volume_over_tvl_daily_1bp": 0.7578,
+    "breakeven_volume_over_tvl_daily_5bp": 0.1516,
+    "breakeven_volume_over_tvl_daily_30bp": 0.0253
+  },
+  "EUR/USD [full]": {
+    "sigma_ann": 0.077,
+    "lvr_per_year": 0.00074,
+    "n_days": 2955,
+    "breakeven_volume_over_tvl_daily_1bp": 0.0203,
+    "breakeven_volume_over_tvl_daily_5bp": 0.0041,
+    "breakeven_volume_over_tvl_daily_30bp": 0.0007
+  },
+  "EUR/USD [2020-2024]": {
+    "sigma_ann": 0.0556,
+    "lvr_per_year": 0.00039,
+    "n_days": 1400,
+    "breakeven_volume_over_tvl_daily_1bp": 0.0106,
+    "breakeven_volume_over_tvl_daily_5bp": 0.0021,
+    "breakeven_volume_over_tvl_daily_30bp": 0.0004
+  }
+}

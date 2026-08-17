@@ -1,0 +1,890 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,width=0.92\textwidth}
+\usepackage{array}
+
+% let large floats live on text pages instead of drifting to the end
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.03}
+\renewcommand{\floatpagefraction}{0.80}
+
+\definecolor{inkgray}{HTML}{374151}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{principle}[theorem]{Design Principle}
+\newtheorem{objection}{Objection}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LVR}{\mathrm{LVR}}
+\newcommand{\Vlp}{V_{\mathrm{LP}}}
+\newcommand{\Vcrp}{V_{\mathrm{CRP}}}
+\newcommand{\gstar}{\gamma^{*}}
+
+\title{\bfseries The Geometry of Automated Market Making\\
+\large The Bonding Curve as a Designed Market Manifold, and
+Loss-Versus-Rebalancing as the Rebalancing Premium}
+\author{Saxon Nicholls\thanks{Basseterre LLC. Correspondence:
+\texttt{me@saxonnicholls.com}. This paper is the constructive companion
+to \emph{The Covariance Matrix Is a Chart} and \emph{There Are Only
+Three Efficient Markets}; the corpus is at \texttt{saxonnicholls.com}
+and \texttt{github.com/saxonnicholls/writings}. Every identity and
+every number in this paper is reproduced by the scripts described in
+Appendix~\ref{app:repro}.}}
+\date{August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+An automated market maker is the one place in finance where the market
+manifold is \emph{chosen} rather than inferred: the bonding curve is a
+designed submanifold of price--reserve space, and its curvature is a
+design parameter. This paper prices the curvature. Three exact results
+organise everything. \textbf{Anatomy}: the liquidity-provider position
+in a constant-function market maker is a static option position ---
+hold-the-assets minus a strip of calls and puts in density
+$|V''(K)|\,dK$ across all strikes; for the constant-product pool the
+density is $\sqrt{k}/(2K^{3/2})$, and discrete-strike replication
+reproduces the pool payoff to $4.3\times10^{-6}$. \textbf{The
+identity}: for every geometric-mean pool of weight $w$, the
+loss-versus-rebalancing rate of Milionis--Moallemi--Roughgarden--Zhang
+equals Fernholz's excess growth rate
+$\gstar=\tfrac12 w(1-w)\sigma^{2}$ --- exactly, and pathwise: the
+arbitraged pool value times $e^{\gstar t}$ \emph{is} the constant-mix
+portfolio, on every path. The AMM manufactures the rebalancing premium
+of stochastic portfolio theory and donates it to arbitrageurs;
+simulation confirms the donation rate to three decimals at two weights.
+\textbf{The flat direction}: a constant-product pool of a token and its
+exact inverse has identically constant value $2\sqrt{kc}$ --- zero
+impermanent loss, zero LVR, by construction --- and under an imperfect
+inverse with basis $\varepsilon$ the value is exactly
+$2\sqrt{kc}\,p^{-\varepsilon/2}$, so the entire residual risk is the
+basis and is priced in closed form. Realized 2020--2024 volatilities
+put budgets on the design: the LVR bill is $5.3\%$ of pool value per
+year for BTC/USD, $8.9\%$ for ETH/USD, $2.8\%$ for ETH/BTC, and
+$0.04\%$ at EUR/USD volatility --- which is why stable-pair pools
+clear at one-basis-point fees and volatile pools struggle at thirty.
+The closing sections give the design calculus (place curvature where
+flow is rich relative to volatility), three field lessons from
+operating production pools, and the regime question: providing
+liquidity is a bet that the pool's relative price is recurrent, and
+the companion papers supply the diagnostics for exactly that.
+\end{abstract}
+
+\section{Introduction: the designed manifold}
+\label{sec:intro}
+
+The companion paper \emph{The Covariance Matrix Is a Chart} ends in a
+no-go theorem: the covariance matrix is the Gram matrix of a chart ---
+first-order data --- and no amount of it determines the second
+fundamental form, the curvature object that decides drift, harvest,
+and hedging error. In ordinary markets this is a limit on
+\emph{inference}: the curvature is out there, and $\Sigma$ cannot see
+it.
+
+An automated market maker inverts the situation. The designer of a
+constant-function market maker (CFMM) writes down the manifold
+directly: the invariant $f(x,y)=k$ \emph{is} a curve in reserve space,
+the pool's value function $V(S)$ is determined by it, and the
+second-order object $V''$ --- the curvature the covariance matrix
+cannot see --- is chosen at deployment time. An AMM is applied
+differential geometry with a fee switch. That makes it the ideal
+laboratory for the geometric programme: every theorem about what
+curvature costs becomes a design rule, and every design rule can be
+checked against an exact simulation, because the manifold is known.
+
+This paper does three things, each an exact statement verified by
+computation.
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \textbf{C1 (Anatomy, \S\ref{sec:anatomy}).} The LP position is a
+static option book: long the assets, short a strip of calls and puts
+with strike density $|V''(K)|$. Impermanent loss is not a mystery; it
+is the payoff of the strip you sold, and it can be bought back on an
+options market, strike by strike.
+\item \textbf{C2 (The identity, \S\ref{sec:identity}).} For
+geometric-mean pools, the loss-versus-rebalancing rate of
+\cite{MMRZ2022} \emph{equals} Fernholz's excess growth rate
+\cite{Fernholz2002,FernholzShay1982}, exactly and at every weight ---
+and the integrated form is pathwise and deterministic:
+$\Vcrp(t)=\Vlp(t)\,e^{\int_0^t\gstar_s\,ds}$ on every realisation.
+LVR is not an anomaly of decentralised exchange; it is the
+rebalancing premium of stochastic portfolio theory, manufactured by
+the pool and handed to whoever does the rebalancing --- which, for a
+vanilla AMM, is the arbitrageur rather than the LP.
+\item \textbf{C3 (The flat direction, \S\ref{sec:inverse}).} There is
+a pool design whose value does not move at all: pair a token with its
+exact inverse and the constant-product value is pinned at
+$2\sqrt{kc}$ identically. Impermanent loss is a choice of direction
+in design space, and this is the direction in which it vanishes. The
+entire residual risk is the quality of the inverse, priced in closed
+form.
+\end{enumerate}
+
+Between the theorems sit the numbers (\S\ref{sec:budget}): realized
+volatilities from 2015--2024 turn $\gstar$ into an annual bill per
+pool, and the bill divided by the fee tier is a break-even turnover
+--- a one-line viability test for any proposed pool. \S\ref{sec:design}
+turns the results into a design calculus and records three lessons
+from operating production pools. \S\ref{sec:types} states the regime
+question --- when is providing liquidity a good trade at all --- in
+the language of the three-types classification. \S\ref{sec:objections}
+answers objections. Proofs are in Appendix~\ref{app:proofs}; the
+verification suite (8/8) and data are in
+Appendices~\ref{app:checks}--\ref{app:repro}.
+
+\paragraph{What is not claimed.} No claim is made about optimal fee
+policy under endogenous order flow, about concentrated-liquidity
+positions beyond the remarks of \S\ref{sec:design}, or about any pool
+whose invariant is not a smooth concave curve. The identity C2 is
+stated and proved for geometric-mean pools under an It\^o price with
+(possibly time-varying) volatility; what survives for a general curve
+is stated separately and honestly (Remark~\ref{rem:general}).
+
+\section{The anatomy of an LP position}
+\label{sec:anatomy}
+
+\subsection{Setup}
+
+A constant-function market maker on a risky asset (reserves $x$,
+external price $S$) and a num\'eraire (reserves $y$) quotes trades
+that preserve an invariant $f(x,y)=k$. We take throughout the
+\emph{geometric-mean} family (G3M, the Balancer family
+\cite{Balancer2019}; $w=\tfrac12$ is Uniswap v2 \cite{UniswapV2}):
+\[
+x^{\,w}\,y^{\,1-w}=k, \qquad w\in(0,1).
+\]
+Arbitrageurs trade against the pool until its marginal price equals
+$S$; the standard first-order condition gives the arbitraged reserves
+$xS=wV$, $y=(1-w)V$ where $V=xS+y$ is pool value: \emph{the pool
+holds value fraction $w$ in the risky asset at all times}. This is
+the first exact statement:
+
+\begin{proposition}[Value law]\label{prop:valuelaw}
+The arbitraged G3M pool value is
+\[
+V(S) \;=\; \frac{k}{(w/S)^{w}(1-w)^{1-w}} \;=\; V(S_0)\,
+\Bigl(\tfrac{S}{S_0}\Bigr)^{w}.
+\]
+In particular for $w=\tfrac12$: $V(S)=2\sqrt{kS}$.
+\end{proposition}
+
+The proof is three lines (Appendix~\ref{app:proofs}); the formula is
+verified to $10^{-12}$ (check~1). Two derivatives now carry all the
+economics:
+\[
+V'(S)=x \quad\text{(delta: the pool's holdings)}, \qquad
+V''(S)<0 \quad\text{(curvature: priced below)}.
+\]
+The delta layer is the AMM's \emph{chart data} in the sense of the
+companion paper --- first-order, and free. Everything the LP pays for
+lives in $V''$.
+
+Against the hold-the-initial-assets benchmark the concavity shows up
+as \emph{impermanent loss}: for $w=\tfrac12$ and price ratio
+$r=S/S_0$,
+\begin{equation}\label{eq:il}
+\mathrm{IL}(r)\;=\;\frac{V(S)}{\text{HODL}}-1
+\;=\;\frac{2\sqrt{r}}{1+r}-1\;\le\;0,
+\end{equation}
+with equality only at $r=1$ (check~5: $\mathrm{IL}(3.7)=-18.15\%$).
+Figure~\ref{fig:anatomy}(a) is the picture.
+
+\subsection{The LP is short a strip: static replication}
+
+Concave terminal payoffs decompose against the option market
+\cite{BreedenLitzenberger1978,CarrMadan1998}. Applied to $V$:
+
+\begin{theorem}[The strip]\label{thm:strip}
+Fix any reference price $F>0$. For all $S>0$,
+\[
+V(S)\;=\;\underbrace{V(F)+V'(F)\,(S-F)}_{\text{bond + forward}}
+\;-\;\int_{0}^{F}\!|V''(K)|\,(K-S)^{+}dK
+\;-\;\int_{F}^{\infty}\!|V''(K)|\,(S-K)^{+}dK .
+\]
+The LP position equals a bond-plus-forward portfolio \emph{minus} a
+strip of puts (strikes below $F$) and calls (strikes above $F$) held
+in density $|V''(K)|\,dK$. For the constant-product pool the density
+is
+\[
+|V''(K)| \;=\; \frac{\sqrt{k}}{2\,K^{3/2}} .
+\]
+\end{theorem}
+
+Check~4 replicates the pool payoff from discrete strikes across
+$S\in[0.1,8]$ with maximum error $4.3\times10^{-6}$. Three readings,
+in increasing order of usefulness:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \emph{Impermanent loss is the strip's payoff.} Nothing is
+impermanent about it; it is the exercise value of options you are
+short (Figure~\ref{fig:anatomy}).
+\item \emph{Index replication is a purchase.} An LP who buys back the
+strip holds bond-plus-forward exactly: LP $+$ strip $=$ HODL. The
+options market prices the buy-back at implied volatility; the pool
+pays for it (through LVR, next section) at realized volatility. An
+LP is therefore \emph{structurally short the implied--realized vol
+basis}, and LP yields should be compared to variance-swap rates, not
+to money-market rates.
+\item \emph{The density is a design choice.} Uniswap v2 sells gamma
+in density $K^{-3/2}$ across all strikes; a concentrated
+(v3-style~\cite{UniswapV3}) position sells the same total gamma in a
+band; a peg-defence wall sells it in a spike at par. Where you put
+$|V''|$ is where you have chosen to sell optionality
+(\S\ref{sec:design}).
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_anatomy.pdf}
+\caption{\textbf{The anatomy.} (a) The arbitraged constant-product
+pool value $V(S)=2\sqrt{kS}$ against the hold benchmark; the shaded
+gap is impermanent loss, equation~\eqref{eq:il}. (b) The same gap as
+an option position: the LP is short calls and puts at every strike in
+density $|V''(K)|=\sqrt{k}/(2K^{3/2})$ (Theorem~\ref{thm:strip};
+replicated numerically to $4.3\times10^{-6}$, check~4).}
+\label{fig:anatomy}
+\end{figure}
+
+\section{The identity: LVR is the rebalancing premium}
+\label{sec:identity}
+
+\subsection{Two literatures, one number}
+
+Two quantities were defined twenty years apart, in different fields,
+for different purposes.
+
+\textbf{Loss-versus-rebalancing} \cite{MMRZ2022}. Milionis,
+Moallemi, Roughgarden and Zhang benchmark the pool against a
+self-financing portfolio that always holds the pool's instantaneous
+delta $V'(S_t)$, and show the pool underperforms it at the
+deterministic rate
+\begin{equation}\label{eq:mmrt}
+\text{LVR rate} \;=\; \tfrac12\,\sigma_t^{2}S_t^{2}\,\bigl|V''(S_t)\bigr|
+\qquad\text{per unit time}
+\end{equation}
+--- the dollar-gamma cost of the curve, extracted by arbitrageurs who
+trade the pool back to the price. This is the Black--Scholes theta of
+the short strip of Theorem~\ref{thm:strip}, realized rather than
+implied.
+
+\textbf{The excess growth rate}
+\cite{FernholzShay1982,Fernholz2002}. Stochastic portfolio theory
+attaches to a constant-mix portfolio (weight $w$ held in the risky
+asset by continual rebalancing) the growth advantage
+\[
+\gstar \;=\; \tfrac12\,w(1-w)\,\sigma^{2}
+\]
+over the buy-and-hold geometric mean: rebalancing into a fluctuating
+asset harvests its variance. This is the \emph{rebalancing premium},
+volatility pumping, the engine of functionally generated portfolios.
+
+\begin{theorem}[LVR $\equiv\gstar$]\label{thm:identity}
+Let $S_t$ be a positive It\^o process with volatility $\sigma_t$, and
+let $\Vlp$ be the arbitraged G3M pool of weight $w$, $\Vcrp$ the
+self-financing constant-mix portfolio of the same weight and initial
+value. Then:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+\item[(i)] \emph{(Rate form.)} The instantaneous LVR
+rate~\eqref{eq:mmrt} equals $\gstar_t\,\Vlp$ with
+$\gstar_t=\tfrac12 w(1-w)\sigma_t^{2}$ --- exactly, for every $w$ and
+every $S$.
+\item[(ii)] \emph{(Pathwise form.)} On every path,
+\[
+\Vcrp(t) \;=\; \Vlp(t)\;
+\exp\!\Bigl(\int_0^{t}\gstar_s\,ds\Bigr).
+\]
+The gap between the pool and the constant-mix portfolio is not merely
+equal in expectation to accumulated LVR --- the \emph{ratio} of the
+two values is deterministic given the volatility path.
+\end{enumerate}
+\end{theorem}
+
+The proof (Appendix~\ref{app:proofs}) is short because
+Proposition~\ref{prop:valuelaw} does the work: the pool value is the
+monomial $S^{w}$, the constant-mix value is the same monomial times
+the exponential correction $e^{\int\gstar}$ --- a classical identity
+--- and subtracting logarithms leaves $\int\gstar$. Simulation
+confirms the slope to three decimals at two weights (check~2:
+$0.04492$ vs.\ $\gstar=0.045$ per year at $w=\tfrac12,\sigma=60\%$;
+$0.02876$ vs.\ $0.0288$ at $w=0.2$), and the rate identity to
+$10^{-6}$ by finite differences (check~3).
+Figure~\ref{fig:identity} shows both faces: on a single path the
+curve $\Vlp e^{\gstar t}$ is indistinguishable from $\Vcrp$; across
+forty paths the log-gap is the deterministic line $\gstar t$ with no
+dispersion beyond discretisation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_identity.pdf}
+\caption{\textbf{The identity, simulated} ($w=\tfrac12$,
+$\sigma=80\%$, daily steps). (a) One path: the constant-mix
+portfolio (teal), the pool (blue), and the pool value multiplied by
+$e^{\gstar t}$ (red, dashed) --- the dashed curve plots on top of the
+teal one, as Theorem~\ref{thm:identity}(ii) requires. (b) Forty
+paths of $\log\Vcrp-\log\Vlp$: the gap is the deterministic line
+$\gstar t=\sigma^2 t/8$, path by path.}
+\label{fig:identity}
+\end{figure}
+
+\subsection{What the identity means}
+
+\emph{The AMM is a constant-mix portfolio that leaks its premium.} A
+G3M pool performs precisely the continual rebalancing that stochastic
+portfolio theory rewards with $\gstar$ --- but the rebalancing trades
+are executed \emph{by arbitrageurs at the pool's stale price}, so the
+premium leaves through the front door. LVR is not a defect
+discovered in 2022; it is the rebalancing premium discovered in 1982,
+with the sign flipped by the market microstructure. One object, two
+ledgers:
+\[
+\underbrace{\text{LP P\&L}}_{\text{pool}} \;=\;
+\underbrace{\text{constant-mix P\&L}}_{\text{index}+\gstar}
+\;-\;\underbrace{\gstar}_{\text{donated}}
+\;+\;\underbrace{\text{fees}}_{\text{recaptured}} .
+\]
+Three corollaries follow immediately.
+
+\begin{corollary}[Break-even fees]\label{cor:breakeven}
+An LP is whole against the constant-mix benchmark if and only if fee
+income covers the donation: fee revenue per unit time
+$\ge\gstar\,V$. At $w=\tfrac12$ the bill is $\sigma^{2}/8$ of pool
+value per year.
+\end{corollary}
+
+\begin{corollary}[Self-capture]\label{cor:capture}
+An operator who internalises its own arbitrage (routes the
+rebalancing flow to itself rather than the open market) holds the
+constant-mix portfolio outright: index plus $\gstar$, the full
+Fernholz premium. The economics of running a pool \emph{with} a
+rebalancing keeper and of running one without differ by exactly
+$\gstar V$ per year.
+\end{corollary}
+
+\begin{corollary}[Maximal donation at balance]\label{cor:balance}
+$w(1-w)$ is maximised at $w=\tfrac12$: the balanced pool --- the most
+symmetric design --- pays the largest curvature bill. (Its geometric
+cousin in the classification paper is the Clifford torus: the
+balanced minimal surface with the maximal bending among its
+competitors. Symmetry is expensive.)
+\end{corollary}
+
+\begin{remark}[General curves]\label{rem:general}
+For an arbitrary concave value function the rate
+identity holds with a state-dependent weight: writing
+$w(S)=SV'(S)/V(S)$ for the pool's local value fraction, the LVR
+rate~\eqref{eq:mmrt} defines an effective excess-growth density
+$\gstar_{\mathrm{eff}}(S)=\tfrac12\sigma^{2}\,S^{2}|V''(S)|/V(S)$,
+and $\gstar_{\mathrm{eff}}=\tfrac12 w(1-w)\sigma^2$ with $w$
+\emph{constant} exactly on the power-law family --- the G3M pools are
+the constant-curvature designs, and they are the only designs for
+which the Fernholz weight is state-independent. The pathwise form
+(ii) uses the power law and is special to G3M.
+\end{remark}
+
+\section{What the curvature costs: real volatilities}
+\label{sec:budget}
+
+Theorem~\ref{thm:identity} turns one historical estimate ---
+the volatility of the pool's \emph{relative price} --- into an annual
+bill. Table~\ref{tab:budget} estimates it on the 2020--2024 window
+of daily data; the full histories (crypto 2015--2024, $n=3{,}651$
+days, SOL from 2020; FX spot 2015--2023, so the EUR/USD window is
+2020--2023) are reported alongside in the artefact. EUR/USD stands
+in for a stable pair: a pool of two fiat-backed stablecoins in
+different currencies has exactly this relative-price volatility. The break-even column divides the daily
+bill by the fee tier (Corollary~\ref{cor:breakeven}): it is the
+daily volume, as a fraction of pool TVL, at which fees exactly pay
+for the donated premium.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+& & & \multicolumn{3}{c}{break-even daily volume / TVL}\\
+\cmidrule(lr){4-6}
+pool pair & $\sigma$ (ann.) & LVR per year & at 1\,bp & at 5\,bp & at 30\,bp\\
+\midrule
+BTC/USD   & $65.1\%$ & $5.30\%$ & $1.45$ & $0.29$ & $4.8\%$\\
+ETH/USD   & $84.2\%$ & $8.87\%$ & $2.43$ & $0.49$ & $8.1\%$\\
+SOL/USD   & $128.6\%$ & $20.68\%$ & $5.67$ & $1.13$ & $18.9\%$\\
+DOGE/USD  & $140.8\%$ & $24.78\%$ & $6.79$ & $1.36$ & $22.6\%$\\
+ETH/BTC   & $47.0\%$ & $2.77\%$ & $0.76$ & $0.15$ & $2.5\%$\\
+EUR/USD (stable proxy) & $5.6\%$ & $0.04\%$ & $1.1\%$ & $0.2\%$ & $0.04\%$\\
+\bottomrule
+\end{tabular}
+\caption{\textbf{The LVR budget}, 2020--2024 realized volatilities
+(daily data; crypto annualized on 365 days, FX on 252 with history
+through 2023), $w=\tfrac12$ pools. LVR per year $=\sigma^{2}/8$ of pool value
+(Theorem~\ref{thm:identity}); break-even $=$ (LVR per
+day)$/$(fee tier). Entries above $1$ mean the pool must turn over
+more than its own TVL daily to break even. Full-sample values and
+the exact numbers are in \texttt{results\_amm.json}.}
+\label{tab:budget}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig4_budget.pdf}
+\caption{\textbf{The parabola every pool sits on.} LVR per year
+$=\sigma^{2}/8$ against the realized 2020--2024 volatility of each
+pair's relative price. The quadratic is merciless: DOGE at
+$141\%$ vol owes a quarter of the pool per year; a stable pair at FX
+volatility owes four basis points.}
+\label{fig:budget}
+\end{figure}
+
+Three readings.
+
+\emph{Why stable pools work at one basis point.} At EUR/USD
+volatility the annual bill is $0.04\%$ of TVL; a 1\,bp fee tier
+covers it at $1.1\%$ daily turnover --- routine for a busy pair. The
+same tier on ETH/USD would require turning the pool over $2.4$ times
+per day, which is why no serious venue prices ETH liquidity at
+1\,bp. The fee-tier menu that emerged empirically (1/5/30\,bp) is a
+discretisation of the $\sigma^{2}/8$ parabola
+(Figure~\ref{fig:budget}).
+
+\emph{Token--token beats token--cash.} The cross pair ETH/BTC
+carries $47\%$ volatility against ETH/USD's $84\%$: correlated assets shrink
+the \emph{relative} price volatility, and the LVR bill falls with its
+square ($2.8\%$ vs.\ $8.9\%$ per year). A pool pair should be chosen
+the way a pairs trader chooses a spread: for cointegration, not brand
+recognition. The limit of this logic is
+\S\ref{sec:inverse}: a pair whose relative price is \emph{constant}
+owes nothing.
+
+\emph{The bill is paid in all states.} $\gstar$ is deterministic
+given the vol path: unlike directional losses it cannot be waited
+out. A pool that does not meet its break-even turnover is not
+``early''; it is underwater at a knowable rate.
+
+\emph{Honesty.} Realized $\sigma$ is backward-looking; the
+2020--2024 window is reported alongside the full sample in the
+artefact, and the two differ (SOL's history \emph{is} the 2020--2024
+window). Equation~\eqref{eq:mmrt} is the continuous-arbitrage upper
+bound: discrete blocks and arbitrageurs' own fees reduce the transfer
+\cite{MMRZ2023}, so the table is the worst-case bill, not a forecast.
+
+\section{Designing the curvature}
+\label{sec:design}
+
+Theorem~\ref{thm:strip} says $|V''(K)|$ is a density you choose;
+Theorem~\ref{thm:identity} says you pay $\tfrac12\sigma^{2}K^{2}
+|V''(K)|$ wherever the price actually visits; fees pay you where
+traded flow crosses your curvature. The design problem is therefore a
+matching problem:
+
+\begin{principle}\label{prin:matching}
+Place curvature where expected fee flow is rich relative to expected
+variance: a liquidity profile $|V''(K)|$ earns, per unit time and
+per strike,
+\[
+\phi\cdot\text{(flow density at }K)
+\;-\;\tfrac12\,\sigma^{2}K^{2}\,|V''(K)|\cdot\text{(occupation
+density at }K),
+\]
+and the profile should be supported where the first term dominates.
+Uniswap v2 spreads $|V''|\propto K^{-3/2}$ everywhere --- maximally
+agnostic; a v3 range order concentrates it where the designer
+believes flow/variance is highest; a peg-defence wall is the extreme
+case: nearly all curvature at one strike, defensible only where an
+anchor (a redemption mechanism) pins the occupation density to that
+strike.
+\end{principle}
+
+This is the constructive face of the companion paper's no-go theorem.
+There, no covariance functional could recover the second fundamental
+form; here, the designer simply \emph{writes it down} --- and the
+market bills for it at $\gstar$. First-order data is free; curvature
+is rented, at $\sigma^2/8$ for the balanced book.
+
+\paragraph{Three field lessons.} The author operates a multi-pool
+stablecoin AMM deployment in production across two networks; three
+lessons from that operation belong next to the theorems, because each
+is the field form of one.
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \emph{Liquidity is measured in-range, not in tokens.} A
+concentrated position whose range does not straddle the live price
+contributes exactly zero to $|V''|$ at the price --- the pool can
+hold millions in book value and quote nothing. Token balances are
+chart data; only curvature at the live tick is liquidity. Every
+depth-monitoring system should alarm on in-range liquidity, never on
+balances.
+\item \emph{A wall must straddle its strike.} A single-sided
+peg-defence order placed with its range entirely on one side of par
+is inert until crossed --- the marginal price can read arbitrarily
+far from the intended peg while the wall sits full. The
+Principle~\ref{prin:matching} spike must be \emph{at} the strike,
+including the boundary tick, and verified by reading the live
+marginal price back after placement, not by confirming the deposit.
+\item \emph{Run the keeper} (Corollary~\ref{cor:capture} in
+production). Routing the pool's own rebalancing arbitrage through an
+operator keeper converts the donated $\gstar V$ into retained P\&L.
+At stable-pair volatility the amounts are small; at $2.8\%$--$8.9\%$
+per year (Table~\ref{tab:budget}) a keeper is the difference between
+a pool that compounds and a pool that bleeds.
+\end{enumerate}
+
+\section{The flat direction: a pool with zero impermanent loss}
+\label{sec:inverse}
+
+Impermanent loss is a function of the design, and the design space
+contains a flat direction.
+
+\begin{theorem}[The inverse pair]\label{thm:inverse}
+Let a constant-product pool ($xy=k$) hold a token with price $p$ and
+a second token whose price is exactly $c/p$ for a constant $c$.
+Then the arbitraged pool value is
+\[
+V \;=\; 2\sqrt{kc} \qquad\text{identically in }p .
+\]
+Zero impermanent loss, zero LVR, for every path of $p$. More
+generally, if the second asset carries a \emph{basis}
+$\varepsilon$ --- price $c\,p^{-(1+\varepsilon)}$ --- then
+\[
+V(p) \;=\; 2\sqrt{kc}\;p^{-\varepsilon/2},
+\]
+so the pool's entire log-price exposure is $-\varepsilon/2$: the
+residual risk is the quality of the inverse, and nothing else.
+\end{theorem}
+
+The proof is four lines (Appendix~\ref{app:proofs}): the arbitraged
+reserve values are each $\sqrt{k\,p\,p^{*}}$, and $p\,p^{*}=c$ is
+constant precisely when the second asset is the exact inverse.
+Check~6 verifies the pin to $10^{-9}$ across a $10\times$ price
+sweep, and the closed-form basis sensitivity to the simulated
+deviation ($\varepsilon=5\%$ gives a maximal $3.9\%$ value deviation
+over the sweep, $=1-5^{-0.025}$ exactly).
+Figure~\ref{fig:inverse} shows an ordinary pool and the pinned pool
+driven by the same $80\%$-volatility path.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig3_inverse.pdf}
+\caption{\textbf{The flat direction.} One $80\%$-vol price path
+drives both designs. The ordinary token/cash pool (blue) wanders
+with the price and pays LVR continuously; the pool holding the token
+against its \emph{exact inverse} (teal) is pinned at $2\sqrt{kc}$ to
+machine precision (Theorem~\ref{thm:inverse}, check~6). An
+imperfect inverse with a $6\%$ basis (gold, dashed) drifts by
+$p^{-\varepsilon/2}$ --- the entire residual risk, in closed form.}
+\label{fig:inverse}
+\end{figure}
+
+Why it works, in the language of the programme: the pool's relative
+price $p/p^{*}=p^{2}/c$ has \emph{maximal} volatility, but the value
+function along the inverse-pair constraint is constant --- the design
+sits in a direction of the ambient space along which the concave
+value surface is flat. It is the AMM incarnation of the netting
+construction in the long--short companion paper: there, pairing every
+exposure with its exact negative collapsed the doubled simplex onto a
+sphere with the financing drag netted out; here, pairing a token with
+its exact inverse nets the curvature bill to zero. The Clifford-like
+balance of Corollary~\ref{cor:balance} maximised the bill; the
+inverse pair is the opposite extreme, and both are the symmetric
+points of their families.
+
+\emph{Where does one find an exact inverse?} Rarely, and the theorem
+prices the failure. Inverse-leveraged tokens rebalance daily and
+accrete exactly the variance drag this paper studies --- their
+$\varepsilon$ is a \emph{drift}, not a constant, and the pool value
+decays accordingly. A synthetic inverse (short position via a
+lending market, rebalanced) carries funding as its $\varepsilon$.
+The honest statement is: the flat direction exists, its residual
+risk is exactly the funding basis of the inverse leg, and
+$2\sqrt{kc}\,p^{-\varepsilon/2}$ converts any basis model directly
+into a pool value model. For currency families the natural
+application is a pool of $A/B$ against $B/A$ claims inside one
+netting venue, where $p\,p^{*}=1$ holds by bookkeeping rather than
+by market grace.
+
+\section{When to provide at all: the three regimes}
+\label{sec:types}
+
+Everything above prices the pool given the volatility of its relative
+price; the classification paper says volatility is not one regime.
+The capstone theorem admits exactly three efficient-market
+geometries, and each gives providing liquidity a different character:
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item \textbf{Recurrent (Type I).} The relative price oscillates in a
+bounded band and revisits it: realized $\sigma$ is real harvest ---
+rebalancing buys low and sells high \emph{repeatedly}. Here
+$\gstar$ is genuinely collectable (by whoever does the rebalancing:
+Corollary~\ref{cor:capture}), impermanent loss is genuinely
+impermanent, and stable pairs, cointegrated crosses, and
+mean-reverting commodity ratios live here. This is the regime in
+which LP-with-keeper is a good trade.
+\item \textbf{Balanced two-cycle (Type II).} Two sectors trade
+market share in a persistent cycle. The inverse-pair and
+balanced-product designs of \S\ref{sec:inverse} are this regime's
+natural pools: value pinned, flows netted through the cycle.
+\item \textbf{Trending / chaotic (Type III).} The relative price
+leaves and does not come back. Concavity is then a pure tax: the LP
+sold calls the trend exercises, IL converges to its terminal value,
+and no fee tier on Table~\ref{tab:budget}'s right-hand side is
+plausibly met (DOGE at 30\,bp needs $23\%$ of TVL daily,
+indefinitely). Providing liquidity on a Type III pair is writing
+cheap insurance against a fire already burning.
+\end{itemize}
+
+The practical question ``should this pair have a pool?'' therefore
+reduces to the diagnostic question the companion papers equip:
+estimate the effective dimension and recurrence of the pair
+(covariance paper, \S8) before quoting its curvature. The AMM
+does not change the classification; it prices admission to it.
+
+\section{Objections}
+\label{sec:objections}
+
+\begin{objection}
+\emph{LVR assumes continuous, frictionless arbitrage; real blocks
+are discrete and arbitrageurs pay fees.} Correct, and stated in
+\S\ref{sec:budget}: equation~\eqref{eq:mmrt} is the upper envelope;
+discreteness and arbitrageur costs reduce the transfer
+\cite{MMRZ2023}. Theorem~\ref{thm:identity} is unaffected --- it
+identifies what the transfer \emph{is} (the Fernholz premium),
+whatever fraction of it leaks.
+\end{objection}
+
+\begin{objection}
+\emph{The break-even table treats volume as exogenous, but fees
+change flow.} Yes. Table~\ref{tab:budget} is a requirement, not a
+forecast: whatever the microstructure, fee revenue must cover
+$\gstar V$ for the LP to beat its own constant-mix shadow. How much
+volume a tier attracts is an empirical question the table does not
+answer and does not need to.
+\end{objection}
+
+\begin{objection}
+\emph{Impermanent loss disappears if the price returns.} That
+sentence is a Type I assumption wearing a reassuring name. Whether
+the relative price is recurrent is a property of the pair
+(\S\ref{sec:types}), not of hope; on a trending pair the loss is
+permanent and Table~\ref{tab:budget} is its rate.
+\end{objection}
+
+\begin{objection}
+\emph{This is all just options theory.} Just so ---
+Theorem~\ref{thm:strip} makes the LP an options book, and that is a
+feature: it means LP returns must be consistent with the volatility
+surface, and an LP position whose fee yield exceeds the
+carry of the replicating strip is an arbitrage against the options
+market, tradable in both directions. AMMs did not escape derivatives
+pricing; they industrialised the short-gamma trade and, by
+Theorem~\ref{thm:identity}, they pay for it at exactly the rate
+stochastic portfolio theory predicted in 1982.
+\end{objection}
+
+\begin{objection}
+\emph{Exact inverse assets barely exist, so
+Theorem~\ref{thm:inverse} is a curiosity.} The theorem's second half
+is the answer: $V=2\sqrt{kc}\,p^{-\varepsilon/2}$ prices the
+imperfection, so ``barely exists'' becomes a measurable basis
+$\varepsilon$, and the design question becomes whether the basis is
+cheaper than the $\gstar$ bill of the conventional pool --- a
+comparison of two closed forms.
+\end{objection}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+The bonding curve is the one market manifold anyone gets to choose.
+Its first-order data --- the delta, the chart, the Gram matrix ---
+is free. Its second-order data is rented: at
+$\tfrac12 w(1-w)\sigma^{2}$ per year for the geometric-mean family,
+which is Fernholz's excess growth rate to the letter, donated to
+whoever performs the rebalancing. The LP position is a short option
+strip whose density the designer writes down; the bill can be
+covered by fees (Table~\ref{tab:budget} says when), recaptured by a
+keeper (Corollary~\ref{cor:capture}), or engineered away entirely
+along the flat direction (Theorem~\ref{thm:inverse}) at the price of
+a funding basis. And whether any of it is a good trade is the
+regime question --- recurrent, two-cycle, or trending --- that the
+classification programme answers.
+
+Curvature is the product. The market charges rent for it. Design
+accordingly.
+
+\appendix
+
+\section{Proofs}
+\label{app:proofs}
+
+\begin{proof}[Proof of Proposition~\ref{prop:valuelaw}]
+Arbitrage equalises the pool's marginal price with $S$. For
+$x^{w}y^{1-w}=k$ the marginal price of the risky asset in
+num\'eraire is $\frac{w}{1-w}\cdot\frac{y}{x}$; setting it to $S$
+gives $xS=\frac{w}{1-w}\,y$, i.e.\ the value split $xS=wV$,
+$y=(1-w)V$. Substituting into the invariant:
+$(wV/S)^{w}((1-w)V)^{1-w}=k$, hence
+$V=k\,(S/w)^{w}(1-w)^{-(1-w)}\propto S^{w}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:strip}]
+For any twice-differentiable $V$ and any $F>0$, the Taylor formula
+with integral remainder gives, for all $S>0$,
+$V(S)=V(F)+V'(F)(S-F)+\int_{F}^{S}(S-K)V''(K)\,dK$, and the
+remainder splits into the put and call integrals stated
+\cite{CarrMadan1998,BreedenLitzenberger1978}. Concavity makes
+$V''=-|V''|$. For $V=2\sqrt{kS}$,
+$V''(K)=-\tfrac{\sqrt{k}}{2}K^{-3/2}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:identity}]
+(ii) By Proposition~\ref{prop:valuelaw},
+$\log\Vlp(t)=\log\Vlp(0)+w\log(S_t/S_0)$. For the self-financing
+constant-mix portfolio, It\^o's formula gives
+$d\log\Vcrp=w\,d\log S+\tfrac12 w(1-w)\sigma_t^{2}\,dt$ (the
+classical constant-mix growth identity: the portfolio return is
+$w\,dS/S$, and the concavity correction between arithmetic and
+logarithmic returns contributes
+$\tfrac12(w\sigma^2 - w^{2}\sigma^{2})$). Subtracting,
+$\log\Vcrp(t)-\log\Vlp(t)=\int_0^t \tfrac12 w(1-w)\sigma_s^2\,ds$,
+which is (ii). (i) Differentiate (ii), or compute directly:
+$V(S)\propto S^{w}$ gives $S^{2}|V''(S)|=w(1-w)V(S)$, so
+$\tfrac12\sigma^{2}S^{2}|V''|=\tfrac12 w(1-w)\sigma^{2}V
+=\gstar V$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:inverse}]
+Let the second token's price be $p^{*}$. Arbitrage of the $xy=k$
+pool sets $y/x=p/p^{*}$, so
+$x=\sqrt{k\,p^{*}/p}$, $y=\sqrt{k\,p/p^{*}}$, and
+\[
+V=xp+yp^{*}=2\sqrt{k\,p\,p^{*}} .
+\]
+If $p^{*}=c/p$ then $p\,p^{*}=c$ and $V=2\sqrt{kc}$, constant. If
+$p^{*}=c\,p^{-(1+\varepsilon)}$ then $p\,p^{*}=c\,p^{-\varepsilon}$
+and $V=2\sqrt{kc}\,p^{-\varepsilon/2}$.
+\end{proof}
+
+\section{The verification suite}
+\label{app:checks}
+
+\texttt{amm\_checks.py} runs eight checks; all pass.
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+\item Value law $V\propto S^{w}$ against the invariant, to
+$10^{-12}$.
+\item The pathwise identity at $w=\tfrac12$ and $w=0.2$
+($\sigma=60\%$, thirty $2$-year paths of $20{,}000$ steps): measured
+slopes $0.04492$ and $0.02876$ per year against
+$\gstar=0.045$ and $0.0288$.
+\item Rate form: $-\tfrac12\sigma^{2}S^{2}V''$ vs.\ $\gstar V$ by
+finite differences, relative error $<10^{-6}$.
+\item Strip replication at seven prices from discrete strikes:
+maximum error $4.3\times10^{-6}$.
+\item Impermanent-loss closed form~\eqref{eq:il} to $10^{-12}$.
+\item The inverse pair: value pinned at $2\sqrt{kc}$ to $10^{-9}$
+across a $10\times$ sweep; a $5\%$ basis produces the closed-form
+$3.9\%$ maximal deviation.
+\end{enumerate}
+
+\section{Reproducibility and related work}
+\label{app:repro}
+
+\paragraph{Artefacts.} \texttt{amm\_checks.py} (the suite above,
+NumPy only); \texttt{empirics\_amm.py} (Table~\ref{tab:budget} from
+daily closes: crypto 2015--2024, FX spot majors;
+writes \texttt{results\_amm.json} with full-sample and 2020--2024
+windows at three fee tiers); \texttt{make\_figures.py}
+(Figures~\ref{fig:anatomy}--\ref{fig:budget});
+\texttt{amm\_geometry.tex} (this paper). Volatilities are sample
+standard deviations of daily log returns, annualized on 365 days
+(crypto) and 252 days (FX); no exponential weighting, no outlier
+treatment.
+
+\paragraph{Related work.} LVR and the rebalancing benchmark are
+\cite{MMRZ2022}, with fees and discrete blocks in \cite{MMRZ2023}.
+The excess growth rate and constant-mix analysis are
+\cite{FernholzShay1982,Fernholz2002}; universal-portfolio context in
+\cite{Cover1991}. Static replication of path-independent payoffs is
+\cite{BreedenLitzenberger1978,CarrMadan1998}; the replicating
+portfolio of the constant-product market specifically appears in
+\cite{Clark2020}, and G3M LP returns in \cite{Evans2020}. CFMM
+microstructure and curvature analysis: \cite{AngerisChitra2020}.
+Pool designs: \cite{UniswapV2,UniswapV3,Balancer2019}. The geometric
+programme this paper extends: the three-type classification, the
+covariance no-go theorem, and the long--short netting construction
+are the companion papers at the repositories on the title page. The
+identification of LVR with the excess growth rate, its pathwise
+multiplicative form, and the inverse-pair flat direction are, to the
+author's knowledge, stated in this form here first --- though the
+mathematical ingredients are all classical, which is rather the
+point.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{MMRZ2022} J.~Milionis, C.~C.~Moallemi, T.~Roughgarden,
+A.~L.~Zhang. Automated market making and loss-versus-rebalancing.
+arXiv:2208.06046, 2022.
+
+\bibitem{MMRZ2023} J.~Milionis, C.~C.~Moallemi, T.~Roughgarden.
+Automated market making and arbitrage profits in the presence of
+fees. arXiv:2305.14604, 2023.
+
+\bibitem{FernholzShay1982} R.~Fernholz, B.~Shay. Stochastic
+portfolio theory and stock market equilibrium. \emph{Journal of
+Finance} 37(2):615--624, 1982.
+
+\bibitem{Fernholz2002} E.~R.~Fernholz. \emph{Stochastic Portfolio
+Theory}. Springer, 2002.
+
+\bibitem{Cover1991} T.~M.~Cover. Universal portfolios.
+\emph{Mathematical Finance} 1(1):1--29, 1991.
+
+\bibitem{BreedenLitzenberger1978} D.~T.~Breeden,
+R.~H.~Litzenberger. Prices of state-contingent claims implicit in
+option prices. \emph{Journal of Business} 51(4):621--651, 1978.
+
+\bibitem{CarrMadan1998} P.~Carr, D.~Madan. Towards a theory of
+volatility trading. In \emph{Volatility: New Estimation Techniques
+for Pricing Derivatives}, Risk Books, 1998.
+
+\bibitem{Clark2020} J.~Clark. The replicating portfolio of a
+constant product market. SSRN 3550601, 2020.
+
+\bibitem{Evans2020} A.~Evans. Liquidity provider returns in
+geometric mean markets. arXiv:2006.08806, 2020.
+
+\bibitem{AngerisChitra2020} G.~Angeris, T.~Chitra. Improved price
+oracles: constant function market makers. \emph{Proceedings of the
+2nd ACM Conference on Advances in Financial Technologies}, 2020.
+
+\bibitem{UniswapV2} H.~Adams, N.~Zinsmeister, D.~Robinson. Uniswap
+v2 core. Whitepaper, 2020.
+
+\bibitem{UniswapV3} H.~Adams, N.~Zinsmeister, M.~Salem, R.~Keefer,
+D.~Robinson. Uniswap v3 core. Whitepaper, 2021.
+
+\bibitem{Balancer2019} F.~Martinelli, N.~Mushegian. Balancer: a
+non-custodial portfolio manager, liquidity provider, and price
+sensor. Whitepaper, 2019.
+
+\end{thebibliography}
+
+\end{document}
