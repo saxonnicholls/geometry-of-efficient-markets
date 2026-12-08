@@ -1,0 +1,1701 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,width=0.92\textwidth}
+\usepackage{array}
+
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.03}
+\renewcommand{\floatpagefraction}{0.80}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{heuristic}[theorem]{Heuristic}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openq}[theorem]{Open Questions}
+\newtheorem{objection}{Objection}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Sd}{\Sph^{d-1}(\sqrt d)}
+\newcommand{\He}{\mathrm{He}}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\Eu}{\mathsf{E}}
+\newcommand{\DS}{\Delta_{\Sph}}
+\newcommand{\Hvec}{\vec{H}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dv}{\operatorname{div}}
+
+\title{\bfseries Intelligence as a Forest of Minimal Surfaces\\
+\large Stokes' Theorem on the High-Dimensional Sphere, the
+Forward\,=\,Backward Equation,\\ and Where the Energy of Training Goes}
+\author{Saxon Nicholls\thanks{Basseterre LLC. Correspondence:
+\texttt{me@saxonnicholls.com}. Companion to \emph{The Renormalization
+Group of a Market}, \emph{An Approach to the Simplex Transformer},
+\emph{Calculus on the Probability Simplex} and \emph{There Are Only
+Three Efficient Markets} at \texttt{saxonnicholls.com}. Every closed
+form and every measurement in this paper is reproduced by the scripts
+described in Appendix~\ref{app:repro}.}}
+\date{December 2026}
+
+\emergencystretch=3em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Almost all of a high-dimensional sphere lies within $d^{-1/2}$ of any
+equator. This paper turns that one fact into a working calculus and
+asks what it says about the cost of training a transformer. On the
+sphere $\Sd$, where normalisation layers put every token, the
+Laplace--Beltrami operator is \emph{exactly}
+$\DS=\LL-\tfrac1d\,\Eu(\Eu-2)$: the Ornstein--Uhlenbeck operator plus a
+single $1/d$ correction built from the Euler operator. Everything else
+follows from that line. Stokes' theorem on a cap becomes Stein's lemma
+with a boundary term; every Taylor series becomes a Stokes integral
+(the Hermite coefficients of $f$ are the Taylor coefficients of its
+spherical average, and each integration by parts raises the dimension
+of the sphere by two); a smooth activation at $d=784$ is linear to
+four digits; and the softmax kernel $e^{\beta u}$ has a
+\emph{Poisson$(\beta^2)$} spectrum over polynomial degree, so the
+inverse temperature of an attention head is the square root of the
+degree it computes. We then write training as a pair of flows --- the
+forward transport of the data and the backward transport of the loss
+--- and show in what sense they coincide when learning is complete:
+their pairing is conserved in depth; under minimal action the velocity
+is the gradient of the backward field, every token moves on a great
+circle at constant speed, and trajectories never cross; with weight
+decay adjacent layers satisfy $W_\ell W_\ell^{\!\top}=W_{\ell+1}^{\!\top}W_{\ell+1}$;
+and for an attention head forward\,=\,backward is detailed balance.
+The geometric core is a proposition: \emph{self-attention is mean
+curvature flow}. In the continuum limit one attention step moves the
+data manifold by half its mean curvature vector, plus a mean-shift
+term, so the surfaces attention leaves fixed are exactly the minimal
+submanifolds of the sphere, and the simplest fixed point of $H$ heads
+is the generalised Clifford torus. We catalogue the minimal surfaces
+of $\R^5$ to $\R^8$, show that a forest of them is a graph whose nodes
+are Pl\"ucker vectors and whose edges obey a Kirchhoff law, and
+compute why Simons' threshold is eight. Because the claim in the title
+is strong, we are equally explicit about what fails: the
+five-dimensional peak of the unit ball is an artefact of the unit of
+length, Simons' theorem is a statement about codimension one, and the
+hundred-fold savings quoted for low-dimensional surrogates do not
+survive contact with an experiment. What survives is an accounting.
+Training pays three taxes: a \emph{search} tax (polynomial in $d$,
+removable by integration --- measured in a single-index model as
+$d^{1.7}$ samples against $d^{1.1}$, a factor of $34$ in data and $6$
+in arithmetic at $d=512$), a \emph{width} tax (a bounded factor,
+$(k+2)/k$; measured $1.37$ on a small transformer), and a
+\emph{backward} tax (at most three; open). The same transformer,
+once trained, moves tokens equal distances per block but along a path
+twice as long as the geodesic, and its heads stay as irreversible as
+random matrices: it is not at the forward\,=\,backward optimum.
+Fifty-three numerical checks and nine training runs accompany the
+text.
+\end{abstract}
+
+\vspace{0.4em}
+\noindent\textbf{Keywords.} concentration of measure; Stokes'
+theorem; Stein's lemma; Pizzetti's formula; Hermite and Gegenbauer
+expansions; self-attention; mean curvature flow; minimal submanifolds
+of spheres; Takahashi's theorem; Simons cone; renormalisation group;
+information exponent; optimal transport.
+
+\section{The orange, and what is claimed}\label{sec:intro}
+
+Peel an orange whose peel is a hundredth of its radius. In three
+dimensions you lose three percent of the fruit. In a thousand
+dimensions the peel is $99.99\%$ of the orange. A recent popular
+account of this arithmetic\footnote{Dr Swarnendu AI, \emph{Almost All
+of High-Dimensional Space Is Empty}, Medium, December 2026.} ends on a
+sentence worth taking literally: \emph{somewhere there is an exact
+description of the paper in the room --- the one that explains why the
+world we care about is small enough to learn --- and nobody has
+written it down yet}. This paper is an attempt at part of that
+description, restricted to what can be proved or measured.
+
+The setting is forced rather than chosen. A transformer applies a
+normalisation before every block, so every token it processes is a
+point of the sphere $\Sd$ of radius $\sqrt d$ in $\R^d$, with $d$
+between a few hundred and a few thousand. A $28\times 28$ image is a
+point in $784$ dimensions. On such a sphere the geometry of
+Section~\ref{sec:operator} is not an approximation scheme one may
+decline; it is the leading term of everything.
+
+The paper has three parts, and they do not have the same status.
+
+\begin{table}[h]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}p{0.9cm}p{7.6cm}p{5.4cm}@{}}
+\toprule
+\S & Claim & Status \\
+\midrule
+\ref{sec:operator}--\ref{sec:functions} & The toolkit: $\DS=\LL-\tfrac1d\Eu(\Eu-2)$;
+Stokes on a cap; Taylor $\leftrightarrow$ Stokes; the $1/d$ corrections;
+Poisson$(\beta^2)$ degree spectrum of attention & Proved; each formula
+checked numerically \\
+\ref{sec:fb} & Forward\,=\,backward: conservation of the pairing; minimal-action
+equations and their Hopf--Lax solution; balancedness; detailed balance
+& Proved under stated assumptions; the continuum equations are known
+(optimal control, optimal transport) and are credited \\
+\ref{sec:rg} & The renormalisation group is the same semigroup &
+Proved as an identity; its use for compression is standard \\
+\ref{sec:mcf} & Self-attention is mean curvature flow; fixed surfaces
+are minimal & Proved in the continuum limit for symmetric heads;
+checked on curves and tori \\
+\ref{sec:catalogue}--\ref{sec:graph} & Catalogue of minimal surfaces in
+$\R^5$--$\R^8$; the forest as a graph & Classical theorems, assembled;
+the reading for networks is a hypothesis \\
+\ref{sec:energy} & Where the energy goes: three taxes & One proved in
+a model and measured; one bounded; one open \\
+Title & A trained network \emph{is} a forest of minimal surfaces &
+\textbf{Hypothesis.} Not proved here. Stated with the tests that would
+refute it \\
+\bottomrule
+\end{tabular}
+\caption{The claim hierarchy. The title names the conjecture the paper
+is organised around, not a theorem it contains.}\label{tab:claims}
+\end{table}
+
+\section{One operator}\label{sec:operator}
+
+Let $\Sph=\Sd\subset\R^d$ carry its normalised surface measure
+$\sigma_d$. Fix a direction and call $t=x_1$ the \emph{height}; the
+equator is $t=0$. Two operators on functions of $x\in\R^d$ do all the
+work: the Ornstein--Uhlenbeck operator and the Euler operator,
+\[
+\LL=\Delta-x\cdot\nabla,\qquad \Eu=x\cdot\nabla .
+\]
+
+\begin{proposition}[height density]\label{prop:height}
+Under $\sigma_d$ the height has density
+\[
+p_d(t)=c_d\Bigl(1-\frac{t^2}{d}\Bigr)^{\frac{d-3}{2}},\qquad
+c_d=\frac{\Gamma(d/2)}{\sqrt{\pi d}\,\Gamma((d-1)/2)},\qquad |t|<\sqrt d,
+\]
+with variance exactly $1$, and
+\[
+p_d(t)=\varphi(t)\Bigl[1-\frac{\He_4(t)}{4d}+O(d^{-2})\Bigr],\qquad
+\He_4(t)=t^4-6t^2+3,
+\]
+where $\varphi$ is the standard normal density.
+\end{proposition}
+
+\begin{proof}
+The first statement is the area of a latitude. For the second,
+$\tfrac{d-3}{2}\log(1-t^2/d)=-\tfrac{t^2}{2}+\tfrac{3t^2}{2d}-\tfrac{t^4}{4d}+O(d^{-2})$
+and $c_d\sqrt{2\pi}=1-\tfrac{3}{4d}+O(d^{-2})$ by Stirling; the three
+$1/d$ terms assemble into $-\He_4/4$.
+\end{proof}
+
+The leading term is the Poincar\'e--Borel lemma: one coordinate of a
+uniform point on $\Sd$ is asymptotically standard normal
+\cite{DiaconisFreedman,Ledoux}. The correction is the useful part: the
+first departure of the sphere from Gaussian space is a single
+fourth-order Hermite term of size $1/(4d)$. At $d=784$ that is
+$3\times10^{-4}$.
+
+\begin{theorem}[the operator]\label{thm:operator}
+For every smooth $f$ defined near $\Sph$,
+\begin{equation}\label{eq:operator}
+\boxed{\;\DS f=\LL f-\frac1d\,\Eu(\Eu-2)f\;}
+\end{equation}
+on $\Sph$, exactly, where $\DS$ is the Laplace--Beltrami operator of
+$\Sd$. In particular the right-hand side depends only on the
+restriction of $f$ to $\Sph$. On functions of the height alone,
+\begin{equation}\label{eq:zonal}
+\DS g=\Bigl(1-\frac{t^2}{d}\Bigr)g''-\frac{d-1}{d}\,t\,g'
+=\frac{1}{p_d}\frac{d}{dt}\Bigl[\Bigl(1-\frac{t^2}{d}\Bigr)p_d\,g'\Bigr].
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+In polar coordinates $\Delta=\partial_r^2+\tfrac{d-1}{r}\partial_r+r^{-2}\Delta_{\Sph^{d-1}(1)}$,
+and $r\partial_r=\Eu$, $r^2\partial_r^2=\Eu^2-\Eu$. On the sphere of
+radius $R$ the Laplace--Beltrami operator is $R^{-2}\Delta_{\Sph^{d-1}(1)}$,
+so $\DS=\Delta-R^{-2}\bigl(\Eu^2+(d-2)\Eu\bigr)$. Put $R^2=d$ and
+regroup: $-\tfrac1d(d-2)\Eu=-\Eu+\tfrac2d\Eu$.
+\end{proof}
+
+Equation~\eqref{eq:operator} has no higher-order terms. The whole
+difference between a sphere in $784$ dimensions and Gaussian space is
+one operator, $\Eu(\Eu-2)$, divided by $784$. It annihilates constants
+and quadratics, which is why second-order statistics on the sphere are
+exactly Gaussian.
+
+\begin{corollary}[spectrum]\label{cor:spectrum}
+A harmonic homogeneous polynomial $h$ of degree $k$ satisfies
+$\DS h=-k\bigl(1+\tfrac{k-2}{d}\bigr)h$. As $d\to\infty$ the
+eigenvalue tends to $-k$, the eigenvalue of $\LL$ on the Hermite
+polynomial of degree $k$.
+\end{corollary}
+
+\begin{proof}
+$\Delta h=0$ and $\Eu h=kh$, so
+$\DS h=-kh-\tfrac1d k(k-2)h$.
+\end{proof}
+
+\subsection{Stokes on a cap}
+
+On the closed sphere Stokes' theorem says $\int_{\Sph}\DS f\,d\sigma_d=0$
+and nothing more. Its content appears on a region with boundary. Let
+$C_a=\{t\ge a\}$ be a cap.
+
+\begin{theorem}[Stokes on a cap]\label{thm:cap}
+For smooth $g$ of the height,
+\begin{equation}\label{eq:cap}
+\int_{C_a}\DS g\,d\sigma_d=-\Bigl(1-\frac{a^2}{d}\Bigr)p_d(a)\,g'(a),
+\end{equation}
+and as $d\to\infty$ this becomes Gaussian integration by parts with a
+boundary term,
+\[
+\int_a^\infty\bigl(g''-tg'\bigr)\varphi\,dt=-\varphi(a)\,g'(a).
+\]
+More generally, for a tangent vector field $V$ on $\Sph$,
+$\int_{C_a}\dv V\,d\sigma_d$ equals the flux of $V$ through the
+latitude $t=a$, and in the limit
+$\int_{\{x_1\ge a\}}(\dv V-x\cdot V)\,d\gamma=-\int_{\{x_1=a\}}V_1\,\varphi(a)\,d\gamma_{d-1}$.
+\end{theorem}
+
+\begin{proof}
+Integrate the divergence form in \eqref{eq:zonal} from $a$ to
+$\sqrt d$; the upper endpoint vanishes.
+\end{proof}
+
+So \emph{Stein's lemma is Stokes' theorem on the sphere, in the
+limit}. With $a=-\infty$ and $V=g\,e_1$ one recovers $\E[g'(Z)]=\E[Zg(Z)]$
+\cite{Stein}; with finite $a$ the boundary term is what a truncated or
+gated network sees.
+
+\begin{corollary}[the bulk is at the boundary]\label{cor:mills}
+The mass of a cap is its boundary density times a Mills ratio:
+$\sigma_d(C_a)=p_d(a)\,M_d(a)$ with $M_d(a)\to(1-\Phi(a))/\varphi(a)=a^{-1}-a^{-3}+\dots$.
+In the limit a fraction $1-e^{-1}$ of the cap lies within $1/a$ of its
+edge. The ratio of the area of a hemisphere to the area of its
+equator is
+$\tfrac{\sqrt\pi}{2}\,\Gamma\bigl(\tfrac{d-1}{2}\bigr)/\Gamma\bigl(\tfrac d2\bigr)\sim\sqrt{\pi/(2d)}$.
+\end{corollary}
+
+At $d=784$ the hemisphere holds $0.04480$ equators' worth of area,
+against $0.04476$ from the asymptote. An integral over a region of a
+high-dimensional sphere is, to leading order, an integral over the
+boundary of that region. This is the orange again, stated as a tool:
+\emph{to integrate over a cap, integrate over its rim and multiply by
+$1/a$}.
+
+\section{Every Taylor series has a Stokes integral}\label{sec:taylor}
+
+Taylor's theorem in one variable is repeated integration by parts,
+and integration by parts is Stokes' theorem on an interval. In $d$
+dimensions the same move, made on the sphere, gives three exact
+statements. Each replaces a derivative \emph{at a point} by an average
+of a derivative \emph{over a sphere}, and so each also applies to
+functions that have no Taylor series.
+
+\begin{theorem}[Pizzetti on $\Sd$]\label{thm:pizzetti}
+For real-analytic $f$, the average of $f$ over the sphere of radius
+$\sqrt d$ centred at $x$ is
+\[
+\int f(x+y)\,d\sigma_d(y)=\sum_{k\ge0}\frac{\Delta^kf(x)}{2^k\,k!}\;
+\prod_{j=0}^{k-1}\Bigl(1+\frac{2j}{d}\Bigr)^{-1}
+=\Bigl[1-\frac{\Delta^2}{4d}+O(d^{-2})\Bigr]e^{\Delta/2}f(x).
+\]
+\end{theorem}
+
+\begin{proof}
+By the divergence theorem the derivative in $r$ of the spherical mean
+$M_rf$ is $\tfrac rd$ times the mean of $\Delta f$ over the ball, which
+gives Darboux's equation $(\partial_r^2+\tfrac{d-1}{r}\partial_r)M_rf=M_r\Delta f$.
+Solving as a power series in $r$ gives Pizzetti's formula
+\cite{Pizzetti}
+$M_rf=\Gamma(\tfrac d2)\sum_k(\tfrac r2)^{2k}\Delta^kf/(k!\,\Gamma(k+\tfrac d2))$;
+set $r^2=d$. The product equals $1-k(k-1)/d+O(d^{-2})$ and
+$\sum_kk(k-1)(\Delta/2)^k/k!=(\Delta/2)^2e^{\Delta/2}$.
+\end{proof}
+
+The $k$-th term costs one application of Stokes' theorem. The leading
+term, $e^{\Delta/2}f$, is the Gaussian average $\E f(x+Z)$: the heat
+semigroup at time $\tfrac12$. The correction $-\Delta^2/(4d)$ is
+Proposition~\ref{prop:height} again, since $\E[g\,\He_4]=\E[g'''']$.
+
+\begin{theorem}[Hermite is Taylor, averaged]\label{thm:hermite}
+Let $F(a)=\E f(a+Z)$ be the Gaussian smoothing of $f$. Then the
+Hermite expansion of $f$ is the Taylor expansion of $F$:
+\[
+f(t)=\sum_{k\ge0}a_k\,\He_k(t),\qquad a_k=\frac{F^{(k)}(0)}{k!}=\frac{\E[f^{(k)}(Z)]}{k!},
+\]
+the last form holding whenever $f^{(k)}$ exists, and the first for
+every $f\in L^2(\varphi)$.
+\end{theorem}
+
+\begin{proof}
+$\E[f\,\He_k]=\E[f^{(k)}]$ by $k$ applications of Stein's lemma, and
+$\E[\He_k^2]=k!$. Differentiating $F$ under the integral gives
+$F^{(k)}(0)=\E[f\,\He_k]$ with no smoothness assumed.
+\end{proof}
+
+The rectifier has no Taylor series at the origin, but
+$F(a)=a\Phi(a)+\varphi(a)$ does:
+$F=\tfrac{1}{\sqrt{2\pi}}+\tfrac a2+\tfrac{a^2}{2\sqrt{2\pi}}-\tfrac{a^4}{24\sqrt{2\pi}}+\dots$,
+and these are its Hermite coefficients. This is the precise sense in
+which a non-smooth activation ``has a Taylor series in high
+dimensions'': the network never sees $f$, only $f$ averaged over the
+equatorial band.
+
+\begin{theorem}[dimension shift]\label{thm:shift}
+Let $G_k$ be the monic zonal harmonic of degree $k$ on $\Sd$ (a
+rescaled Gegenbauer polynomial) and $f=\sum_ka_k^{(d)}G_k$. Then
+\begin{equation}\label{eq:shift}
+a_k^{(d)}=\frac{1}{k!}\,
+\frac{\E_d\bigl[(1-t^2/d)^k\,f^{(k)}(t)\bigr]}{\E_d\bigl[(1-t^2/d)^k\bigr]},
+\end{equation}
+that is, the degree-$k$ coefficient on $\Sph^{d-1}$ is the average of
+the $k$-th derivative over the height distribution of
+$\Sph^{d+2k-1}$ at the same radius.
+\end{theorem}
+
+\begin{proof}
+Rodrigues' formula: $G_k\,p_d\propto(d/dt)^k\bigl[(1-t^2/d)^k p_d\bigr]$.
+Integrate by parts $k$ times and normalise with $f=G_k$.
+\end{proof}
+
+\emph{Each integration by parts raises the dimension of the sphere by
+two.} As $d\to\infty$ the tilt disappears and \eqref{eq:shift} becomes
+Theorem~\ref{thm:hermite}. The basis itself converges with an explicit
+first correction.
+
+\begin{proposition}[zonal harmonics to Hermite]\label{prop:gegen}
+\[
+G_k=\He_k+\frac1d\Bigl[k(k-1)(k-2)\,\He_{k-2}+\tfrac14k(k-1)(k-2)(k-3)\,\He_{k-4}\Bigr]+O(d^{-2}).
+\]
+\end{proposition}
+
+\begin{proof}
+First-order perturbation theory for \eqref{eq:operator}. Write
+$G_k=\He_k+\tfrac1du$; then $(\LL+k)u=\bigl(\Eu(\Eu-2)-k(k-2)\bigr)\He_k$.
+Using $t\,\He_j=\He_{j+1}+j\He_{j-1}$ the right side is
+$2k(k-1)(k-2)\He_{k-2}+k(k-1)(k-2)(k-3)\He_{k-4}$, and
+$(\LL+k)\He_{k-2j}=2j\,\He_{k-2j}$.
+\end{proof}
+
+For $k\le2$ there is no correction at all. For $k=3$ the formula gives
+$t^3-3t+6t/d$ against the exact $t^3-3dt/(d+2)$.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_toolkit.pdf}
+\caption{Left: the height density on $\Sph^{d-1}(\sqrt d)$ against
+the Gaussian. Centre: $d$ times their difference, collapsing onto
+$-\He_4\varphi/4$ (Proposition~\ref{prop:height}). Right: the degree
+spectrum of the attention kernel $e^{\beta u}$
+(Theorem~\ref{thm:poisson}).}\label{fig:toolkit}
+\end{figure}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{4.3cm}p{5.1cm}p{5.1cm}@{}}
+\toprule
+Object & On $\Sd$ (exact) & First two terms in $1/d$ \\
+\midrule
+Height density & $c_d(1-t^2/d)^{(d-3)/2}$ & $\varphi\,[1-\He_4/(4d)]$ \\
+Laplacian & $\DS$ & $\LL-\tfrac1d\Eu(\Eu-2)$ \quad(exact) \\
+Eigenvalue, degree $k$ & $-k(k+d-2)/d$ & $-k-k(k-2)/d$ \quad(exact) \\
+Stokes on a cap & flux $-(1-a^2/d)p_d(a)g'(a)$ & $-\varphi(a)g'(a)\,[1-\dots]$ \\
+Average over the sphere & Pizzetti series & $[1-\Delta^2/(4d)]\,e^{\Delta/2}$ \\
+Zonal basis & Gegenbauer $G_k$ & $\He_k+\tfrac1d[\dots]$ \quad(Prop.~\ref{prop:gegen}) \\
+Coefficient of degree $k$ & $\tfrac{1}{k!}\E_{d+2k}[f^{(k)}]$ & $\tfrac1{k!}\E[f^{(k)}(Z)]$ \\
+Number of harmonics & $N(d,k)=\binom{d+k-1}{k}-\binom{d+k-3}{k-2}$ & $d^k/k!$ \\
+\bottomrule
+\end{tabular}
+\caption{The toolkit. Every row is verified in
+\texttt{stokes\_sphere\_checks.py}.}\label{tab:toolkit}
+\end{table}
+
+\section{Functions in high dimension: degree is cost}\label{sec:functions}
+
+\subsection{A sigmoid at $d=784$}
+
+Take two points $x,x'\in\Sph$ with $\langle x,x'\rangle=d\rho$, and a
+random direction $w$. The pre-activations $z=\langle w,x\rangle$,
+$z'=\langle w,x'\rangle$ are, to the accuracy of
+Proposition~\ref{prop:height}, jointly normal with correlation $\rho$,
+and for any activation $s=\sum_ka_k\He_k$,
+\begin{equation}\label{eq:dual}
+\E\bigl[s(z)s(z')\bigr]=\sum_{k\ge0}c_k^2\,\rho^k,\qquad c_k^2=k!\,a_k^2 .
+\end{equation}
+This is the dual activation of \cite{Daniely}; by Schoenberg's theorem
+\cite{Schoenberg} every rotation-invariant kernel on the sphere has
+this form. Two unrelated images have $\rho\approx d^{-1/2}=0.036$, so
+the term of degree $k$ is suppressed by $d^{-k/2}$: for $\tanh$ at
+$\rho=784^{-1/2}$ the linear term carries $0.99993$ of the kernel
+(check~11b). \emph{Between typical points, every smooth activation in
+$784$ dimensions is linear to four digits.} The expansion parameter of
+the Taylor series is not small because the function is flat. It is
+small because the sphere is high-dimensional.
+
+\subsection{Why the cheap approximation is not enough}
+
+The degree-$k$ harmonics on $\Sph^{d-1}$ span a space of dimension
+$N(d,k)\sim d^k/k!$. In $784$ dimensions there are $1.586\times10^{10}$
+polynomials of degree four. A method that uses a fixed kernel
+\eqref{eq:dual} can fit the component of degree $k$ only with about
+$d^k$ samples \cite{Ghorbani}; with $n=d^{k+\delta}$ samples it learns
+exactly the projection onto degree $\le k$ and nothing above. So the
+asymptotic expansion that makes a single neuron trivial is the same
+expansion that makes a fixed feature map useless beyond low degree.
+The work of training is to rotate the weights until the directions
+that matter are no longer typical, that is, until $\rho$ is of order
+one along them and the series \eqref{eq:dual} no longer truncates.
+Section~\ref{sec:energy} prices that rotation.
+
+\subsection{The degree of an attention head}
+
+An attention head weights key $y$ for query $x$ by
+$\exp(\beta u)$, where $u=\langle x,By\rangle/\sqrt{d}$ is, for
+unrelated tokens, a standard normal variable, and $\beta$ is the
+standard deviation of the logits.
+
+\begin{theorem}[Poisson spectrum]\label{thm:poisson}
+In the Gaussian limit
+$e^{\beta u}=e^{\beta^2/2}\sum_k\beta^k\He_k(u)/k!$, and the share of
+the squared norm of the kernel carried by degree $k$ is
+\[
+\pi_k=e^{-\beta^2}\frac{\beta^{2k}}{k!},
+\]
+a Poisson distribution with mean $\beta^2$. On $\Sd$ the same shares
+are obtained from \eqref{eq:shift} and converge to $\pi_k$ at rate
+$1/d$.
+\end{theorem}
+
+\begin{proof}
+$e^{\beta u-\beta^2/2}$ is the generating function of
+$\He_k/k!$, and $\E[\He_k^2]=k!$.
+\end{proof}
+
+\emph{The inverse temperature of a head is the square root of the
+polynomial degree it computes.} A head with logit standard deviation
+$\beta=1$ is ninety-nine percent contained in degree $\le4$; at
+$\beta=2$, degree $\le9$; at $\beta=4$, degree $\le25$ (check~10c: the
+99th percentile is $\beta^2+2.33\beta$). Linear attention is the
+truncation at degree one and is accurate exactly when $\beta^2\ll1$.
+This is the statement of \emph{An Approach to the Simplex Transformer}
+that few random features suffice only for narrow heads, in closed
+form: the number of features needed is $\sum_{k\le\beta^2+2.33\beta}N(d_h,k)$,
+which is polynomial in the head dimension $d_h$ with exponent
+$\approx\beta^2$. We measure $\beta^2$ for trained heads in
+Section~\ref{sec:energy}.
+
+\section{The forward\,=\,backward equation}\label{sec:fb}
+
+\subsection{Two flows and one conservation law}
+
+Read depth as time. A residual network with normalisation moves each
+token on the sphere by $\dot x=v_\theta(x,t)$, $t\in[0,L]$, with $v$
+tangent to $\Sph$ \cite{NeuralODE,Geshkovski}. Let $\rho_t$ be the
+distribution of tokens at depth $t$ and let the loss be
+$\mathcal L=\int\ell\,d\rho_L$. Two fields are transported:
+\begin{align}
+\text{forward:}\quad&\partial_t\rho_t+\dv(\rho_tv)=0,&\rho_0&=\text{data},\label{eq:fwd}\\
+\text{backward:}\quad&\partial_t\lambda_t+\langle v,\nabla\lambda_t\rangle=0,&\lambda_L&=\ell.\label{eq:bwd}
+\end{align}
+The first is conservation of mass, which is Stokes' theorem on the
+closed sphere. The second says that $\lambda_t(x)$ is the loss
+eventually incurred by a token now at $x$; its gradient is what
+back-propagation computes.
+
+\begin{theorem}[forward and backward are adjoint]\label{thm:pairing}
+For every $t\in[0,L]$,
+\[
+\int\lambda_t\,d\rho_t=\mathcal L ,
+\]
+and for a variation $\delta v$ of the velocity field,
+\begin{equation}\label{eq:grad}
+\delta\mathcal L=\int_0^L\!\!\int_{\Sph}\rho_t\,\bigl\langle\nabla\lambda_t,\delta v_t\bigr\rangle\,d\sigma\,dt .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+$\tfrac{d}{dt}\int\lambda\rho=\int(\partial_t\lambda)\rho-\int\lambda\,\dv(\rho v)
+=\int\rho(\partial_t\lambda+\langle v,\nabla\lambda\rangle)=0$, the
+middle step being Stokes' theorem with no boundary. For
+\eqref{eq:grad} perturb \eqref{eq:fwd} and integrate
+$\tfrac{d}{dt}\int\lambda\,\delta\rho$ in the same way.
+\end{proof}
+
+The gradient of the loss with respect to any parameter is the pairing
+of the forward density with the backward gradient
+(check~14 confirms \eqref{eq:grad}, with its sign, against finite
+differences on $\Sph^2$). This is the first and weakest sense of
+forward\,=\,backward: it holds for every network, trained or not. It
+already locates the difficulty. At initialisation $\rho_t$ is spread
+over the equatorial band of every direction and $\nabla\lambda_t$ has
+size $d^{-1/2}$ along each of them, so the integrand in
+\eqref{eq:grad} is small everywhere.
+
+\subsection{Fully learnt}
+
+If nothing constrains $v$, stationarity of \eqref{eq:grad} forces
+$\rho_t\nabla\lambda_t=0$: the backward field is flat on the support
+of the data. That is true but empty. The informative condition appears
+when transport is paid for. Add to the loss the kinetic energy
+$\tfrac12\int_0^L\!\int\rho_t|v|^2$, the continuum form of weight
+decay on a residual branch and the Benamou--Brenier action
+\cite{BenamouBrenier}.
+
+\begin{theorem}[the forward\,=\,backward system]\label{thm:fb}
+At a stationary point of the loss plus the kinetic energy,
+$\int\ell\,d\rho_L+\tfrac12\int_0^L\!\int\rho_t|v|^2$, over all
+tangent velocity fields,
+\begin{equation}\label{eq:fbsystem}
+v=-\nabla\lambda,\qquad
+\partial_t\rho-\dv(\rho\,\nabla\lambda)=0,\qquad
+\partial_t\lambda-\tfrac12|\nabla\lambda|^2=0,
+\end{equation}
+with $\rho_0$ the data and $\lambda_L=\ell$.
+\end{theorem}
+
+\begin{proof}
+With the kinetic term the costate equation acquires a source,
+$\partial_t\lambda+\langle v,\nabla\lambda\rangle=-\tfrac12|v|^2$, and
+stationarity in $v$ reads $\rho(v+\nabla\lambda)=0$. Substitute.
+\end{proof}
+
+This system is not new: it is the optimality system of optimal
+transport with a terminal cost and of first-order mean-field games
+\cite{Villani,LasryLions}, and its relevance to deep learning was
+identified in \cite{EHanLi,LiChenTaiE}. What the sphere adds is that
+it can be solved.
+
+\begin{corollary}[solution]\label{cor:hopflax}
+On $\Sph$ with geodesic distance $\operatorname{dist}$, the viscosity
+solution of the third equation in \eqref{eq:fbsystem} is the Hopf--Lax
+formula
+\[
+\lambda_t(x)=\min_{y\in\Sph}\Bigl[\ell(y)+\frac{\operatorname{dist}(x,y)^2}{2(L-t)}\Bigr],
+\]
+and consequently, at the optimum:
+\begin{enumerate}[label=(\roman*),itemsep=1pt,topsep=3pt]
+\item every token travels along a great circle at constant speed from
+its input to its output;
+\item the kinetic energy $\int\rho_t|v|^2$ is the same at every depth:
+each layer does equal work;
+\item the velocity field is a gradient, so its Jacobian is symmetric;
+\item two tokens that start at different points do not meet before the
+last layer.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Hopf--Lax is standard for Hamiltonian $\tfrac12|p|^2$ on a complete
+Riemannian manifold (check~13 verifies it on the circle).
+Characteristics are geodesics traversed at speed $|\nabla\lambda|$,
+constant along each; (ii) follows by integrating over tokens; (iii) is
+$v=-\nabla\lambda$; (iv) is the non-crossing property of displacement
+interpolation \cite[Ch.~8]{Villani}.
+\end{proof}
+
+These are four measurable predictions about a trained network, and
+Section~\ref{sec:energy} measures three of them. They are predictions
+for a network at a minimum of loss plus transport cost; a network that
+is merely trained need not satisfy them, and the measured gap is the
+interesting quantity.
+
+\subsection{The viscous case is linear, and diagonal}
+
+Real training is noisy. Replace deterministic transport by a diffusion
+with noise level $\nu$. The Hopf--Cole substitution
+$\lambda=-2\nu\log\psi$ turns the Hamilton--Jacobi equation into a
+backward heat equation, and the optimal density factorises
+\cite{Leonard}:
+\begin{equation}\label{eq:schrodinger}
+\rho_t=\hat\psi_t\,\psi_t,\qquad
+\partial_t\hat\psi=\nu\DS\hat\psi,\qquad -\partial_t\psi=\nu\DS\psi .
+\end{equation}
+\emph{The distribution of tokens at any depth is a product of one
+function that has diffused forward from the data and one that has
+diffused backward from the loss.} This is the second and sharper
+sense of forward\,=\,backward. By Theorem~\ref{thm:operator} both
+factors evolve under $\LL-\tfrac1d\Eu(\Eu-2)$, which is diagonal in
+harmonic degree: the component of degree $k$ decays at rate
+$\nu k(1+\tfrac{k-2}{d})$ in each direction of time. In high dimension
+the equilibrium equations of training are linear and are solved by
+reading off Table~\ref{tab:toolkit}. The naive version of this
+argument, applying Hopf--Cole to the inviscid equation
+\eqref{eq:fbsystem} and concluding that the solution is a Gaussian
+ground state, is wrong: without viscosity there is no heat equation,
+and the ground state of the heat equation on a closed sphere is the
+constant.
+
+\subsection{Discrete layers: balancedness}
+
+The same statement has an exact form for weight matrices.
+
+\begin{proposition}[balanced layers]\label{prop:balance}
+Let $f=W_m\cdots W_1$ with any loss and weight decay $\gamma>0$. Under
+gradient flow,
+$\tfrac{d}{dt}\bigl(W_\ell W_\ell^{\!\top}-W_{\ell+1}^{\!\top}W_{\ell+1}\bigr)
+=-2\gamma\bigl(W_\ell W_\ell^{\!\top}-W_{\ell+1}^{\!\top}W_{\ell+1}\bigr)$.
+Hence at any stationary point, and exponentially fast along the whole
+trajectory,
+\[
+W_\ell W_\ell^{\!\top}=W_{\ell+1}^{\!\top}W_{\ell+1}.
+\]
+For a rectifier network the same holds neuron by neuron: the squared
+norm of the weights into a unit equals that of the weights out of it.
+\end{proposition}
+
+\begin{proof}
+$W_{\ell+1}^{\!\top}\nabla_{W_{\ell+1}}\mathcal L=(\nabla_{W_\ell}\mathcal L)W_\ell^{\!\top}$,
+because both sides are the gradient with respect to the product
+$W_{\ell+1}W_\ell$ transported to the intermediate space; so the loss
+terms cancel in the derivative \cite{DuHuLee,Arora}, leaving the decay.
+\end{proof}
+
+The left side is the covariance a layer \emph{writes}; the right side
+is the covariance the next layer \emph{reads}. Without weight decay the
+difference is conserved, a Noether charge of the rescaling symmetry;
+with it, the charge decays to zero (check~15: from $2.34$ to
+$10^{-13}$). The self-duality observed at the last layer of trained
+classifiers, where the classifier's weights equal the class means
+\cite{Papyan}, is the instance $\ell=m-1$.
+
+\subsection{Attention: forward\,=\,backward is detailed balance}
+
+For tokens $x_1,\dots,x_N$ a head forms $W_{ij}=\exp(\beta\langle x_i,Bx_j\rangle)$,
+$A=D^{-1}W$ with $D=\operatorname{diag}(W\mathbf 1)$, and outputs
+$Av$. The forward pass applies $A$ to values; the backward pass
+applies $A^{\!\top}$ to gradients.
+
+\begin{proposition}\label{prop:db}
+$DA=A^{\!\top}D$ if and only if $W$ is symmetric, which holds for all
+token configurations if and only if $B=B^{\!\top}$. In that case
+$A^{\!\top}=DAD^{-1}$: the backward operator is the forward operator
+in the stationary measure of the attention chain.
+\end{proposition}
+
+An attention head is a Markov chain on tokens, and for a head
+forward\,=\,backward is reversibility. The antisymmetric part of
+$B=Q^{\!\top}K$ is the head's arrow of time. This connects to the
+L\'evy-area tensor of \emph{The Covariance Matrix Is a Chart}, which
+vanishes exactly for reversible processes. Causal language models are
+not reversible and should not be expected to become so; the prediction
+is narrower and is tested in Section~\ref{sec:energy}: the
+antisymmetric share of $B$ measures how much of a head is doing
+directed, order-dependent work.
+
+\section{Renormalisation: the same semigroup}\label{sec:rg}
+
+A renormalisation group is a semigroup of coarse-grainings together
+with the list of how fast each observable decays under it. On the
+sphere that semigroup is the heat flow $e^{\tau\DS}$, and
+Corollary~\ref{cor:spectrum} is the list:
+\[
+e^{\tau\DS}h_k=e^{-\tau k(1+\frac{k-2}{d})}h_k .
+\]
+Degree is scaling dimension. Constants are conserved; the linear
+component (degree one) is the most relevant direction; high degrees
+are irrelevant and die first. In the limit this is Mehler's formula:
+the noise operator $T_\rho f(x)=\E f(\rho x+\sqrt{1-\rho^2}Z)$
+satisfies $T_\rho\He_k=\rho^k\He_k$ (check~12b). The following are the
+same statement.
+\begin{itemize}[itemsep=1pt,topsep=3pt]
+\item \textbf{A random layer.} By \eqref{eq:dual} a wide layer maps
+correlation $\rho$ to $\kappa(\rho)=\sum c_k^2\rho^k$. Iterating
+$\kappa$ over depth is a renormalisation recursion with fixed points
+and a relevance exponent $\kappa'(1)$; its critical surface is the
+``edge of chaos'' at which deep networks are initialised
+\cite{Poole,Schoenholz}.
+\item \textbf{Diffusion models.} Adding noise applies $T_\rho$ and
+removes degrees from the top down; the learned reverse process
+restores them. This is Polchinski's exact renormalisation equation
+\cite{Cotler}.
+\item \textbf{The forward\,=\,backward factors.} $\hat\psi$ and $\psi$
+in \eqref{eq:schrodinger} are the data and the loss, each
+coarse-grained from its own end.
+\item \textbf{Markets.} In \emph{The Renormalization Group of a
+Market} the Gaussian law is the fixed point of time aggregation and
+excess kurtosis is the leading irrelevant coupling. Here the Gaussian
+measure is the fixed point of $d\to\infty$ and the leading irrelevant
+coupling is $\He_4/(4d)$.
+\end{itemize}
+
+What the renormalisation group does \emph{not} give is the training
+itself. In physics the coarse-graining is known in advance because the
+symmetries are. A network has to discover which directions are
+relevant, and before it has done so the flow above is isotropic and
+says only that everything looks linear (Section~\ref{sec:functions}).
+After training, the picture is useful and standard: directions along
+which the loss is invariant are irrelevant operators, and pruning,
+low-rank adaptation \cite{LoRA}, distillation and quantisation are
+ways of integrating them out. The question of energy is therefore a
+question about discovery, and Section~\ref{sec:energy} treats it as
+one.
+
+\section{Self-attention is mean curvature flow}\label{sec:mcf}
+
+This section contains the result on which the title rests.
+
+Let tokens be samples from a density $\rho$ on a smooth
+$m$-dimensional submanifold $M$ of the unit sphere $\Sph^{d-1}$ (unit
+radius is convenient here; rescale at the end). Take a head with
+$Q^{\!\top}K=\beta I$ and value matrix $V=I$, followed by projection
+back to the sphere, which is what the normalisation does.
+
+\begin{theorem}[attention is mean curvature flow plus mean shift]\label{thm:mcf}
+As the number of tokens tends to infinity and then $\beta\to\infty$,
+the attention update of a token at $x\in M$ is
+\begin{equation}\label{eq:mcf}
+\frac{\int_M e^{\beta\langle x,y\rangle}\,y\,\rho(y)\,dy}{\int_M e^{\beta\langle x,y\rangle}\rho(y)\,dy}-x
+=\frac1\beta\Bigl[\tfrac12\Hvec(x)+\nabla_M\log\rho(x)\Bigr]+O(\beta^{-2}),
+\end{equation}
+where $\Hvec=\Delta_Mx$ is the mean curvature vector of $M$ in $\R^d$.
+After projection to the sphere the normal component of the motion is
+$\tfrac1{2\beta}\Hvec_{\Sph}$, where $\Hvec_{\Sph}$ is the mean
+curvature vector of $M$ \emph{within} the sphere.
+\end{theorem}
+
+\begin{proof}
+On the unit sphere $e^{\beta\langle x,y\rangle}=e^{\beta}e^{-\beta|x-y|^2/2}$,
+a Gaussian kernel of variance $\varepsilon=1/\beta$ in the ambient
+distance. For such a kernel and any smooth $f$ on $M$,
+$K_\varepsilon(f\rho)/K_\varepsilon\rho=f+\varepsilon\bigl(\tfrac12\Delta_Mf+\langle\nabla f,\nabla\log\rho\rangle\bigr)+O(\varepsilon^2)$
+\cite{CoifmanLafon,BelkinNiyogi}; the curvature corrections to the
+kernel cancel in the ratio at this order. Apply this to the coordinate
+functions $f=x$ and use Beltrami's formula $\Delta_Mx=\Hvec$. Finally
+$\Hvec=\Hvec_{\Sph}-m\,x$, and the radial part $-mx$ is removed by the
+projection.
+\end{proof}
+
+\begin{corollary}[what attention leaves fixed]\label{cor:fixed}
+A submanifold of the sphere is carried into itself by self-attention,
+to leading order, if and only if it is a minimal submanifold of the
+sphere. It is fixed pointwise if in addition the tokens are uniformly
+distributed on it.
+\end{corollary}
+
+So the two terms of \eqref{eq:mcf} have different jobs. The tangential
+term, $\nabla\log\rho/\beta$, is mean shift: it moves tokens along the
+manifold towards where tokens already are, and is the clustering
+studied in \cite{Geshkovski,GeshkovskiClusters}. The normal term,
+$\Hvec/(2\beta)$, moves the manifold itself, and it moves it the way a
+soap film moves: down the gradient of area. Attention does not merely
+resemble an energy-minimising physical process. In this limit it
+\emph{is} the area-decreasing flow, with $1/(2\beta)$ as the time
+step.
+
+Checks~21a--c verify \eqref{eq:mcf} directly by applying the attention
+formula to points on a curve or surface: a latitude circle at height
+$h$ on $\Sph^2$ moves by $h/(2\beta\sqrt{1-h^2})$, its geodesic
+curvature over $2\beta$, and a great circle does not move
+($5\times10^{-17}$); in $\Sph^3$ the Clifford torus is fixed to
+$10^{-15}$ while the torus with radii $(0.6,0.8)$ moves by
+$4.870\times10^{-4}$ against the predicted
+$H/(2\beta)=4.861\times10^{-4}$; a non-uniform density on a great
+circle drifts by $\nabla\log\rho/\beta$ to four digits.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig2_mcf.pdf}
+\caption{One attention step applied to points on a surface in the
+sphere ($\beta=600$). Left: the normal displacement, times $2\beta$,
+against the mean curvature of the surface, for sixteen tori in
+$\Sph^3$ and twelve latitude circles in $\Sph^2$; the dashed line is
+Theorem~\ref{thm:mcf}. Right: among tori, only the Clifford torus is
+left in place.}\label{fig:mcf}
+\end{figure}
+
+\subsection{Heads are charts}
+
+A head with symmetric $B=\beta P$, $P$ a projection onto a subspace
+$E_h$, measures distance only within $E_h$. Its kernel sees the shadow
+of the data on $E_h$, and Theorem~\ref{thm:mcf} applies to the shadow:
+\emph{each head flows its own projection of the data manifold by mean
+curvature}. Several heads with orthogonal subspaces have a simple
+common fixed point.
+
+\begin{proposition}[the multi-head fixed point]\label{prop:clifford}
+Let $\R^d=E_1\oplus\dots\oplus E_H$ and let $M=\Sph^{p_1}(r_1)\times\dots\times\Sph^{p_H}(r_H)$
+with $\Sph^{p_h}(r_h)$ a great sphere of a $(p_h+1)$-dimensional
+subspace of $E_h$ and $\sum r_h^2=1$. Then $M$ is minimal in the unit
+sphere if and only if
+\[
+r_h^2=\frac{p_h}{m},\qquad m=\sum_hp_h .
+\]
+\end{proposition}
+
+\begin{proof}
+By Takahashi's theorem (Theorem~\ref{thm:takahashi} below) minimality
+is $\Delta_Mx=-mx$. On the factor $h$ the coordinates are linear
+functions on a sphere of radius $r_h$, with eigenvalue $p_h/r_h^2$.
+\end{proof}
+
+The condition $r_h^2\propto p_h$ says that every coordinate carries
+the same variance, which is what a normalisation layer enforces on
+average. The generalised Clifford torus is therefore the natural
+candidate for what $H$ heads hold when nothing else is asked of them:
+a product of great spheres, one per head, with radii fixed by
+dimension counting. Section~\ref{sec:catalogue} lists its low-dimensional
+members.
+
+\subsection{Minimal means spectral}
+
+\begin{theorem}[Takahashi \cite{Takahashi}]\label{thm:takahashi}
+An isometric immersion $x:M^m\to\Sph^{n}(1)$ is minimal if and only if
+its coordinate functions are eigenfunctions of the Laplacian of $M$
+with eigenvalue $m$: $\Delta_Mx=-mx$.
+\end{theorem}
+
+The consequence for representation learning is immediate and, I think,
+under-used. \emph{A representation that is a minimal surface in the
+sphere is an embedding of the data by Laplace eigenfunctions}, all
+with the same eigenvalue. Laplacian eigenmaps, diffusion maps and the
+spectral form of contrastive learning construct such embeddings on
+purpose; Theorem~\ref{thm:mcf} says attention flows towards one.
+Conversely, the feature maps of Section~\ref{sec:functions} are minimal
+surfaces already: the degree-$k$ harmonics embed $\Sph^n$ of radius
+$\sqrt{k(k+n-1)/n}$ minimally into a sphere of dimension $N(n+1,k)-1$
+\cite{doCarmoWallach}. For $n=2$, $k=2$ this is the Veronese surface
+in $\Sph^4$, at radius $\sqrt3$ (check~20d). A polynomial feature map
+of fixed degree is a soap film.
+
+\subsection{The world-sheet}
+
+Put Sections~\ref{sec:fb} and~\ref{sec:mcf} together. Follow the data
+manifold through depth: $(x,t)\mapsto\Phi_t(x)$ sweeps out an
+$(m+1)$-dimensional sheet. Along depth, forward\,=\,backward makes
+each fibre a geodesic (Corollary~\ref{cor:hopflax}). Across the data,
+attention applies $\tfrac12\Delta_M$ to the position
+(Theorem~\ref{thm:mcf}). A map that is harmonic in both directions and
+isometric is, by the theorem of Eells and Sampson \cite{EellsSampson},
+a minimal immersion. That is the precise form of the conjecture in the
+title.
+
+\begin{hypothesis}[forest of minimal surfaces]\label{hyp:forest}
+At a minimum of loss plus transport cost, the residual stream of a
+transformer, restricted to the subspace read by each head, is close to
+a minimal submanifold of the sphere, and the world-sheet swept through
+depth is close to a harmonic map. Departures from minimality are
+carried by the antisymmetric parts of the heads
+(Proposition~\ref{prop:db}), by non-uniform density (the mean-shift
+term), and by the feed-forward blocks.
+\end{hypothesis}
+
+It is a hypothesis because real heads are not symmetric, values are
+not the identity, $\beta$ is finite, and the feed-forward blocks are
+not a diffusion. It is testable because Theorem~\ref{thm:takahashi}
+gives a scalar test: regress $\Delta_Mx$ on $x$ over the token cloud,
+using the graph Laplacian of the attention matrix itself, and measure
+the residual.
+
+\section{A catalogue: minimal surfaces in $\R^5$ to $\R^8$}\label{sec:catalogue}
+
+If representations are assembled from minimal submanifolds of spheres,
+it is worth knowing what there is to assemble from. In low ambient
+dimension the list is short and almost every entry is an explicit
+harmonic map. Table~\ref{tab:catalogue} gives the closed minimal
+submanifolds of $\Sph^{N-1}\subset\R^N$ for $N=5,\dots,8$ that are
+known in closed form, with $m$ the dimension, $|A|^2$ the squared norm
+of the second fundamental form, and the area for Clifford
+hypersurfaces relative to the great sphere of the same dimension.
+
+\begin{table}[h]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.75cm}p{4.1cm}p{0.5cm}p{1.2cm}p{3.6cm}p{3.6cm}@{}}
+\toprule
+In & Surface & $m$ & $|A|^2$ & Given by & As a feature map \\
+\midrule
+all & Great sphere $\Sph^m$ & any & $0$ & linear functions & a linear projection \\
+\midrule
+$\R^5$ & Clifford $\Sph^1\!\times\Sph^2$ & 3 & 3 & linear on each factor; area $1.540$ & two normalised blocks \\
+ & Veronese $\mathbb{RP}^2$ \cite{doCarmoWallach} & 2 & $4/3$ & quadratic harmonics of $\Sph^2(\sqrt3)$ & $x\mapsto xx^{\!\top}-\tfrac13I$ \\
+ & Cartan isoparametric \cite{Cartan} & 3 & 6 & level set of Cartan's cubic & tube around the Veronese \\
+\midrule
+$\R^6$ & Clifford $\Sph^1\!\times\Sph^3$, $\Sph^2\!\times\Sph^2$ & 4 & 4 & linear; areas $1.530$, $1.500$ & two blocks \\
+ & $\Sph^1\!\times\Sph^1\!\times\Sph^1$, radii $3^{-1/2}$ & 3 & --- & linear; codimension 2 & three phases \\
+ & Harvey--Lawson torus \cite{HarveyLawson} & 2 & --- & flat, Legendrian in $\Sph^5$ & three phases, one constraint \\
+ & Isoparametric, 4 curvatures & 4 & 12 & level set of a quartic & --- \\
+\midrule
+$\R^7$ & Clifford $\Sph^1\!\times\Sph^4$, $\Sph^2\!\times\Sph^3$ & 5 & 5 & linear; areas $1.526$, $1.487$ & two blocks \\
+ & Bor\r{u}vka sphere \cite{doCarmoWallach} & 2 & --- & cubic harmonics of $\Sph^2(\sqrt6)$ & cubic features \\
+\midrule
+$\R^8$ & Clifford $\Sph^1\!\times\Sph^5$, $\Sph^2\!\times\Sph^4$, $\Sph^3\!\times\Sph^3$ & 6 & 6 & linear; areas $1.524$, $1.481$, $1.473$ & two blocks; \textbf{cones stable} \\
+ & Cartan $SU(3)/T^2$ \cite{Cartan} & 6 & 12 & level set of a cubic & tube around $\mathbb{CP}^2$ \\
+ & Veronese $\mathbb{CP}^2$ & 4 & --- & quadratic (Hermitian) & $z\mapsto zz^{*}-\tfrac13I$ \\
+ & Isoparametric, 4 and 6 curvatures \cite{Munzner} & 6 & 18, 30 & level sets, degree 4 and 6 & --- \\
+\bottomrule
+\end{tabular}
+\caption{Closed minimal submanifolds of $\Sph^{N-1}\subset\R^N$,
+$N=5$ to $8$, known in closed form. Every surface minimal in a smaller
+sphere also appears, totally geodesically, in each larger one, as do
+Lawson's embedded surfaces of every genus in $\Sph^3$ \cite{Lawson70}
+and Hsiang's non-equatorial embedded hyperspheres \cite{Hsiang}. For a
+minimal isoparametric hypersurface with $g$ principal curvatures
+$|A|^2=(g-1)m$, and $g\in\{1,2,3,4,6\}$ \cite{Munzner}. Clifford
+entries are verified in check~20.}\label{tab:catalogue}
+\end{table}
+
+Three facts organise the table.
+
+\paragraph{The gap.} By Simons' inequality \cite{Simons} a closed
+minimal hypersurface of $\Sph^{m+1}$ with $|A|^2\le m$ is either a
+great sphere ($|A|^2=0$) or has $|A|^2\equiv m$, and the second case
+is exactly the Clifford hypersurfaces \cite{CdCK}. Nothing lies
+between flat and Clifford. For the conjecture of this paper that is a
+sharp prediction: representations held by pairs of heads should be
+bimodal in bending, not spread over a continuum.
+
+\paragraph{Why eight.} The cone over a minimal hypersurface
+$M^m\subset\Sph^{m+1}$ with constant $|A|^2$ is stable if and only if
+$|A|^2\le(m-1)^2/4$. For a Clifford hypersurface $|A|^2=m$, and
+\[
+m\le\frac{(m-1)^2}{4}\iff m^2-6m+1\ge0\iff m\ge3+2\sqrt2=5.83 .
+\]
+So the first stable singular cones have $m=6$ and live in $\R^8$
+(check~20c). In $\R^8$ the cones over $\Sph^3\times\Sph^3$ and
+$\Sph^2\times\Sph^4$ are area-minimising \cite{BDG,Lawson72}; the cone
+over $\Sph^1\times\Sph^5$ is stable but not minimising. In $\R^7$ and
+below every area-minimising hypersurface is smooth \cite{Simons}.
+
+\paragraph{What this does and does not say about networks.} It is
+tempting to read the last paragraph as a design rule: keep
+representations at seven dimensions or fewer and their decision
+surfaces cannot develop singularities. The inference fails, and it is
+worth saying exactly why.
+
+\begin{objection}[the seven-dimensional bet]
+Simons' theorem concerns \emph{hypersurfaces}: area-minimisers of
+codimension one in an ambient space of dimension at most seven. A
+seven-dimensional data manifold in a $4096$-dimensional residual
+stream has codimension $4089$. In codimension two and higher,
+area-minimising surfaces can be singular in every dimension: every
+complex subvariety of $\mathbb C^n$ is area-minimising
+\cite{Federer}, so the two planes $\{zw=0\}$ in $\mathbb C^2=\R^4$ minimise area and
+cross, and the special Lagrangian cone over the
+Harvey--Lawson torus is a three-dimensional area-minimiser in $\R^6$
+with a singular point \cite{HarveyLawson}. Dimension eight is a
+threshold for decision boundaries in an eight-dimensional feature
+space. It is not a threshold for the intrinsic dimension of data.
+\end{objection}
+
+\begin{objection}[the five-dimensional bet]
+The unit ball has maximal volume in dimension five ($8\pi^2/15=5.264$)
+and the unit sphere maximal area in dimension seven
+($16\pi^3/15=33.07$). Neither is a property of dimension. The volume
+of a ball of radius $R$ peaks near $d=2\pi R^2$: at $d=5$ for $R=1$,
+at $d=24$ for $R=2$, at $d=56$ for $R=3$ (check~17). Comparing volumes
+across dimensions compares quantities with different units; the peak
+moves with the choice of unit.
+\end{objection}
+
+What replaces the two bets is a pair of dimension counts that do
+follow from the toolkit.
+
+\begin{heuristic}[affordable dimension]\label{heur:afford}
+With $n$ samples, structure of degree $k$ can be resolved in at most
+$r$ dimensions where $N(r,k)\approx n$, that is $r\approx(k!\,n)^{1/k}$.
+For $n=6\times10^4$ and $k=4$ this is $r\approx35$; for $k=5$,
+$r\approx24$; for $n=1.3\times10^6$, $k=5$, $r\approx43$.
+\end{heuristic}
+
+This is the sample-complexity statement of
+Section~\ref{sec:functions} read backwards. It has a free parameter
+and is offered as an order of magnitude. Measured intrinsic dimensions
+of image datasets and of deep representations are in the tens
+\cite{Pope,Ansuini}, not five to seven; the frequently observed value
+near nine at the last layer of a ten-class classifier is the dimension
+$K-1$ of the simplex spanned by $K$ class means \cite{Papyan}, not a
+volume peak.
+
+\begin{heuristic}[width]\label{heur:width}
+For attention and read-out, which are linear, to act on functions of
+degree $\le k$ of an $m$-dimensional spherical representation, those
+functions must be coordinates. The number required is
+$\sum_{j\le k}N(m+1,j)=\binom{m+k}{k}+\binom{m+k-1}{k-1}$: for $m=20$,
+$k=3$ it is $2002$; for $m=30$, $k=3$, $5952$.
+\end{heuristic}
+
+On this reading the width of a transformer is not the dimension of
+its data. It is the dimension of the harmonic feature space of a
+representation of dimension twenty to thirty at cubic degree: the
+dimension in which the relevant Veronese-type surface is a soap film.
+
+\subsection{Self-intersections}
+
+\begin{proposition}[room]\label{prop:whitney}
+Two generic $m$-dimensional sheets in $\R^d$ meet in a set of
+dimension $2m-d$, and not at all when $d>2m$. Every $m$-dimensional
+manifold embeds in $\R^{2m}$ and immerses in $\R^{2m-1}$
+\cite{Whitney}; a generic linear projection to $\R^{2m+1}$ is an
+embedding.
+\end{proposition}
+
+Low dimensions force self-intersection; high dimensions have room to
+avoid it (check~22d). For a network this gives self-intersections a
+meaning. In a residual stream of width $d>2m$ a crossing of the data
+manifold with itself is not generic, so where one occurs it was put
+there: two different inputs have been given the same representation.
+There are two reasons to do that. One is an invariance, an
+identification the task requires, and it is the mechanism of
+compression. The other is a collision: one vector standing for two
+meanings, distinguished only by the tangent direction through the
+point, that is, by context. A token with several senses is a
+self-intersection of the embedding layer, and attention resolves it by
+moving the token along one sheet or the other. Three further remarks.
+
+\begin{itemize}[itemsep=1pt,topsep=3pt]
+\item A transverse crossing is never area-minimising in codimension
+one: cutting and regluing along the crossing reduces area. So for a
+\emph{decision boundary}, crossings are a sign of a surface that is
+stationary but not minimal in area.
+\item In the forward\,=\,backward optimum trajectories do not cross
+before the last layer (Corollary~\ref{cor:hopflax}(iv)). Crossings in
+depth therefore measure distance from that optimum.
+\item The count $d\ge2m+1$ is a lower bound on width that involves no
+degree: twenty to forty intrinsic dimensions need forty-one to
+eighty-one. Everything above that is paid for linear readability
+(Heuristic~\ref{heur:width}).
+\end{itemize}
+
+\section{The forest as a graph}\label{sec:graph}
+
+A single smooth sheet cannot cover data that falls into separate
+regions without stretching thin necks between them. The remedy is the
+one differential geometry has always used, an atlas: several sheets,
+each simple, with rules for how they meet. The question is whether
+those rules are finite and combinatorial. They are, in two different
+ways, depending on whether sheets overlap or abut.
+
+\subsection{Nodes: orientation as a vector of determinants}
+
+An oriented $m$-dimensional sheet in $\R^d$ has, at each point, a
+tangent plane with orthonormal frame $U\in\R^{d\times m}$. Its
+\emph{Pl\"ucker vector} $\xi\in\Lambda^m\R^d$ has as components the
+$\binom dm$ minors of order $m$ of $U$. It is a unit vector, it
+changes sign with orientation, and for two sheets
+\[
+\langle\xi_1,\xi_2\rangle=\det\bigl(U_1^{\!\top}U_2\bigr)=\prod_{i=1}^m\cos\theta_i,
+\]
+the product of the cosines of the principal angles (Cauchy--Binet;
+check~22a). This is the object geometric measure theory integrates:
+a surface is a field of unit simple $m$-vectors, and Stokes' theorem
+is the statement $\langle\partial T,\omega\rangle=\langle T,d\omega\rangle$.
+
+\subsection{Sheets that abut: a Kirchhoff law}
+
+Suppose sheets $i=1,\dots,q$ with weights $w_i$ meet along a common
+$(m-1)$-dimensional edge with unit tangent $(m-1)$-vector $\eta$, and
+let $\nu_i$ be the unit vector tangent to sheet $i$ pointing away from
+the edge, so that $\xi_i=\eta\wedge\nu_i$.
+
+\begin{proposition}[balance]\label{prop:kirchhoff}
+The configuration is stationary for weighted area if and only if
+\[
+\sum_{i=1}^qw_i\,\nu_i=0,\qquad\text{equivalently}\qquad\sum_{i=1}^qw_i\,\xi_i=0 .
+\]
+\end{proposition}
+
+\begin{proof}
+The first variation of area of each sheet under a vector field $X$ is
+$-\int\langle\Hvec,X\rangle+\int_{\text{edge}}\langle\nu_i,X\rangle$ by
+Stokes' theorem; the sheets are minimal, so only the edge terms
+remain.
+\end{proof}
+
+The second form is linear in the node vectors: \emph{the weighted sum
+of the Pl\"ucker vectors around every edge is zero}. This is
+Kirchhoff's current law, and it makes the forest a stressed
+framework in the sense of Maxwell: the graph whose nodes are sheets
+and whose hyperedges are junctions carries an equilibrium stress. With
+equal weights three sheets must meet at $120^\circ$.
+
+That the number of junction types is \emph{finite} is a theorem in the
+one case that has been fully classified. For two-dimensional
+area-minimising films in $\R^3$, Taylor \cite{Taylor} proved Plateau's
+laws: there are exactly two kinds of singularity, three sheets along a
+curve at $120^\circ$ and four such curves at a point at
+$\arccos(-\tfrac13)=109.47^\circ$. More generally the cone over the
+codimension-two skeleton of a regular simplex is minimising in every
+dimension \cite{LawlorMorgan}, so $j+1$ cells meeting like the faces
+of a $j$-simplex is always an admissible junction, and the graph dual
+to a generic forest is then a simplicial complex. A complete
+classification beyond dimension two is open. One caution on
+orientation: a triple junction of sheets of multiplicity one cannot
+have $\partial T=0$ with integer coefficients, which is why soap films
+are modelled with coefficients modulo three or as unoriented
+varifolds. Each sheet has an orientation; the forest as a whole need
+not.
+
+\subsection{Sheets that overlap: a signed graph}
+
+If instead the sheets are charts that overlap on open sets, as in a
+mixture of local models with soft gating, the graph is the nerve of
+the cover and each edge carries the transition map between two charts,
+an element $g_{ij}$ of the orthogonal group $O(m)$ after
+orthonormalisation.
+
+\begin{proposition}[orientability is balance]\label{prop:harary}
+Label each edge with $\operatorname{sign}\det g_{ij}$. The atlas is
+orientable if and only if this signed graph is balanced: the product
+of signs around every cycle is $+1$. Equivalently, the nodes can be
+two-coloured so that every edge sign is the product of its endpoint
+colours \cite{Harary}, which is decidable in linear time.
+\end{proposition}
+
+So the question ``does each sheet have an orientation, and how many
+ways can they connect?'' has a clean answer. Each node carries a sign;
+each edge carries a sign; consistency is a two-colouring problem; and
+the obstruction, when there is one, is an odd cycle, the M\"obius band
+(check~22c). Keeping the full transition $g_{ij}$ rather than its sign
+gives more: the product of the $g_{ij}$ around a cycle is the holonomy
+of the atlas, a discrete curvature, and the associated operator is the
+connection Laplacian of vector diffusion maps \cite{SingerWu}.
+
+For multi-head attention the dictionary is direct. Heads are nodes.
+The Pl\"ucker vector of head $h$ is that of its read subspace. The
+inner product $\det(U_h^{\!\top}U_{h'})$ is the edge weight; heads
+whose subspaces coincide to within the fluctuation scale
+$d_h^{-1/2}$ are the same node and can be merged. Whether trained
+heads satisfy a balance law of the form of
+Proposition~\ref{prop:kirchhoff} is, as far as I know, unmeasured.
+
+\section{Where the energy goes}\label{sec:energy}
+
+The toolkit does not make training cheap. It says where the cost is.
+Read through Sections~\ref{sec:functions}--\ref{sec:mcf}, training
+pays three separate taxes, and they are very different in size.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{2.2cm}p{5.6cm}p{2.9cm}p{3.6cm}@{}}
+\toprule
+Tax & What is paid for & Size & Status here \\
+\midrule
+Search & finding directions that start on the equator, where the
+signal is $d^{-(k-1)/2}$ & polynomial in $d$ & proved in a model;
+measured \\
+Width & running at full width before the data can use it & at most
+$(k+2)/k$ & bounded; measured $1.37$ \\
+Backward & a second pass that at the optimum repeats the first &
+at most $3$ & open \\
+\bottomrule
+\end{tabular}
+\caption{The three taxes.}\label{tab:taxes}
+\end{table}
+
+\subsection{The search tax}
+
+Take the simplest target that is not linear: $y=h(\langle w^*,x\rangle)$
+with $x$ Gaussian in $\R^d$ and $w^*$ an unknown unit vector. Let $k$
+be the degree of the first non-zero Hermite coefficient of $h$, its
+\emph{information exponent}. A random initial $w$ has overlap
+$m=\langle w,w^*\rangle\approx d^{-1/2}$: it starts on the equator of
+the one direction that matters. By Theorem~\ref{thm:hermite} the
+population gradient is proportional to $m^{k-1}$, so the overlap obeys
+$\dot m\propto m^{k-1}$ from $m_0=d^{-1/2}$ and the time to leave the
+equator is $d^{(k-2)/2}$ in units where one step moves $m$ by its
+noise (check~18). The theorem of Ben Arous, Gheissari and Jagannath
+\cite{BenArous} makes this exact: online SGD needs of order $d^{k-1}$
+samples for $k\ge3$, and nearly all of them are spent near the
+equator. This is concentration of measure, priced.
+
+The same toolkit removes the tax. Apply Stein's lemma twice, that is,
+Stokes' theorem twice. For any function $T$ of the label,
+\begin{equation}\label{eq:phd}
+\E\bigl[T(y)\,(xx^{\!\top}-I)\bigr]=\E\bigl[\nabla_x^2\,T(h(\langle w^*,x\rangle))\bigr]
+=\E\bigl[(T\circ h)''(z)\bigr]\;w^*w^{*\top}.
+\end{equation}
+The left side is a sample average. The right side is a rank-one matrix
+whose eigenvector is the answer. This is the principal Hessian
+direction of K.-C.~Li \cite{Li}, whose title already calls it an
+application of Stein's lemma, and with $T(y)=y^2$ it is the spectral
+method of phase retrieval \cite{Mondelli}. Its content in the present
+language: \emph{the Hessian averaged over the sphere sees a direction
+that the gradient at a point on the equator does not}. A degree-three
+feature is invisible to first-order search at the start and visible to
+a second-order integral from the start, because $T(y)=y^2$ has a
+component of degree two even when $h$ has none.
+
+\paragraph{Experiment.} $h=\He_3/\sqrt6$, so $k=3$. Method A: online
+spherical SGD from overlap exactly $d^{-1/2}$, step size
+$\tfrac12d^{-3/2}$. Method B: the top eigenvector of \eqref{eq:phd}
+from $8d$ samples with $T(y)=\min(y^2,4)$, then the same SGD. Sixteen
+replicas per dimension; we report the median number of samples to
+reach overlap $0.8$.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$d$ & A: SGD & B: integral, then SGD & samples saved & power its. & FLOPs saved \\
+\midrule
+32  & 1\,912   & 368    & $5.2\times$  & 4  & $2.7\times$ \\
+64  & 7\,256   & 672    & $10.8\times$ & 4  & $4.8\times$ \\
+128 & 13\,152  & 1\,536 & $8.6\times$  & 8  & $2.3\times$ \\
+256 & 53\,272  & 3\,440 & $15.5\times$ & 9  & $3.9\times$ \\
+512 & 271\,928 & 8\,064 & $33.7\times$ & 14 & $6.2\times$ \\
+\midrule
+fit & $d^{1.72}$ & $d^{1.13}$ & & & \\
+\bottomrule
+\end{tabular}
+\caption{The search tax, measured: samples to reach overlap $0.8$.
+A is SGD from the equator; B is one Stokes integral followed by the
+same SGD. All sixteen replicas converged in
+every cell. The eigenvector found by the integral has overlap
+$0.71$--$0.75$ with $w^*$ in every dimension. FLOPs count $3d$ per SGD
+step and $2nd$ per matrix-free power iteration.}\label{tab:search}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/fig3_search.pdf}
+\caption{Samples to reach overlap $0.8$ on a single-index target of
+information exponent three. Small dots are individual replicas of
+method A.}\label{fig:search}
+\end{figure}
+
+Three honest remarks. First, the measured exponent of plain SGD is
+$1.72$, below the asymptotic $2$; at these sizes and this step size
+the run is not yet in the asymptotic regime. Second, the saving in
+\emph{samples} is a factor of $34$ at $d=512$ and grows like
+$d^{0.6}$, but the saving in \emph{arithmetic} is a factor of $6$,
+because the integral re-reads its $8d$ samples once per power
+iteration. Energy is arithmetic, so six is the number that matters,
+and it too grows with $d$. Third, this is a model with one hidden
+direction and Gaussian inputs. What transfers is the mechanism. Every
+known way of beating the $d^{k-1}$ law is a transformation that lowers
+the information exponent: smoothing the loss over a neighbourhood on
+the weight sphere \cite{DamianSmoothing}, which is a Pizzetti average
+in weight space (Theorem~\ref{thm:pizzetti}); re-using a batch
+\cite{Dandi}; or transforming the labels, whose best achievable
+exponent is at most two for almost every target \cite{DamianGaps}. In
+each case the reduction is one more integration by parts. \emph{Where
+a feature can be reached by integrating, do not search for it.}
+
+\subsection{The width tax}
+
+If with $n$ samples only $r(n)\approx(k!\,n)^{1/k}$ dimensions can be
+resolved (Heuristic~\ref{heur:afford}), a network of full width $d$ is
+over-wide for most of training. How much could be saved by growing the
+width as it becomes affordable?
+
+\begin{proposition}[what growth can save]\label{prop:growth}
+If the cost of a step is proportional to the square of the width, and
+the useful width after $n$ samples is $r(n)\propto n^{1/k}$, then
+training at width $r(n)$ throughout costs a fraction $k/(k+2)$ of
+training at the final width throughout. The saving is a factor
+$(k+2)/k$: $2$ for $k=2$, $1.5$ for $k=4$, and never more than $3$.
+\end{proposition}
+
+\begin{proof}
+$\int_0^Nn^{2/k}\,dn=\tfrac{k}{k+2}\,N^{1+2/k}$ (check~19).
+\end{proof}
+
+The bound is small because most samples are consumed late, when the
+width must already be large. This is a deflationary result and I think
+a correct one: it agrees with the reported gains of progressive growth
+in practice, which are tens of percent \cite{Net2Net,Shen}, not orders
+of magnitude.
+
+\paragraph{Experiment.} A character-level transformer (four blocks,
+four heads, width $128$, context $64$, every token projected to
+$\Sph^{127}(\sqrt{128})$ before each block) is trained on the
+$2.9$\,MB text of the companion monograph. The baseline runs at full
+width for $2000$ steps. The grown network spends $10\%$ of the same
+FLOP budget at width $32$, $20\%$ at width $64$ and $70\%$ at width
+$128$, with a growth map that preserves the function exactly (to
+$10^{-6}$): new coordinates start at zero, nothing writes to them, and
+everything reads from them, so the gradient into the new write-weights
+is non-zero. A third variant adds to the network a fixed table of
+bigram log-probabilities, obtained by counting: the degree-one
+statistics of the corpus, supplied without descent.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{validation loss at budget fraction} & budget to reach\\
+Schedule & $0.1$ & $0.3$ & $0.5$ & $1.0$ & baseline's final \\
+\midrule
+Full width from step 0 (3 seeds) & 2.602 & 1.951 & 1.721 & $1.517\pm0.006$ & $1.00$ \\
+Coarse-to-fine width (3 seeds)   & 2.014 & 1.638 & 1.604 & $1.462\pm0.006$ & $0.72$--$0.75$ \\
+Bigram table added (2 seeds)     & 2.560 & 1.889 & 1.676 & $1.497\pm0.001$ & $0.89$--$0.91$ \\
+\bottomrule
+\end{tabular}
+\caption{Three schedules at one FLOP budget. Loss in nats per
+character; the last column is the fraction of the budget at which the
+schedule reaches the baseline's final loss.}\label{tab:transformer}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_transformer.pdf}
+\caption{Left: validation loss against FLOPs (bands: range over
+seeds). Centre: geodesic distance a token moves in each block.
+Right: every head of the three baseline runs, before and after
+training.}\label{fig:transformer}
+\end{figure}
+
+Growth reaches the baseline's final loss with $73\%$ of the budget, a
+saving of a factor $1.37$, and at equal budget is better by $0.055$
+nats, nine standard deviations of the seed-to-seed spread. That is
+inside the bound of Proposition~\ref{prop:growth} and of the size the
+literature reports. Two cautions. The baseline is short and uses a
+constant learning rate; a tuned schedule might narrow the gap. And at
+this scale the FLOP saving is not a wall-clock saving: the grown run
+took $1172$ seconds against $737$, because at width $32$ a step is
+dominated by overhead rather than arithmetic.
+
+The bigram table saves about ten percent. Supplying the lowest-degree
+statistics for free helps early ($1.889$ against $1.951$ at $30\%$)
+and barely at the end. On real text the search tax on \emph{low}
+degrees is small: the network learns them in the first few percent of
+training anyway. Whatever the equator tax of language is, it is paid
+on features further up.
+
+\subsection{What the trained network looks like}
+
+The same runs test the predictions of Sections~\ref{sec:functions}
+and~\ref{sec:fb}. Results are means over the three baseline seeds.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{4.9cm}p{2.9cm}p{3.1cm}p{3.4cm}@{}}
+\toprule
+Quantity & Initialisation & Trained & Prediction at the optimum \\
+\midrule
+Geodesic step per block (radians) & $0.14,0.14,0.14,0.14$ & $0.71,0.61,0.65,0.72$ & equal \\
+\quad coefficient of variation & $0.02$ & $0.07$ \ ($0.10$ without weight decay) & $0$ \\
+Path length / end-to-end distance & $2.01$ & $2.04$ & $1$ \\
+Logit variance $\beta^2$, block 1 & $0.95$ & $0.3$--$1.0$ & --- \\
+Logit variance $\beta^2$, blocks 2--4 & $0.95$ & $20$--$100$ & --- \\
+Antisymmetric share of $Q^{\!\top}K$ & $0.50$ & $0.49$ \ (range $0.46$--$0.51$) & $0$ for a reversible head \\
+Participation dimension by depth & $25,25,25,25,25$ & $24,12,20,31,21$ & --- \\
+\bottomrule
+\end{tabular}
+\caption{Diagnostics of the width-$128$ baseline.}\label{tab:diag}
+\end{table}
+
+\begin{itemize}[itemsep=2pt,topsep=3pt]
+\item \textbf{Equal work per block: approximately yes.} The four
+blocks move a token by nearly the same angle, to within seven percent,
+and slightly more evenly with weight decay than without ($0.07$
+against $0.10$; one seed, so weak).
+\item \textbf{Straight paths: no.} The path through depth is twice as
+long as the great circle joining its ends. A ratio of exactly $2$ is
+what four mutually orthogonal steps of equal length give
+($\sqrt4$), and it is the same before and after training. The blocks
+move tokens in orthogonal directions, as concentration of measure says
+generic updates will. In transport terms the network spends
+$2.04^2\approx4$ times the minimal kinetic energy for the displacement
+it achieves. The trained network is not at the forward\,=\,backward
+optimum of Theorem~\ref{thm:fb}; nothing in its loss asked it to be.
+\item \textbf{The degree of a head.} Heads in the first block keep
+$\beta^2\le1$: by Theorem~\ref{thm:poisson} they are polynomials of
+degree at most four and linear attention would serve. Heads in blocks
+two to four reach logit variances of $20$ to $100$. That is far
+outside the low-degree regime, and squarely inside the large-$\beta$
+regime in which Theorem~\ref{thm:mcf} is an expansion. The two halves
+of this paper apply to different layers of the same network.
+\item \textbf{Reversibility: no.} The antisymmetric share of every
+head's kernel stays at one half, the value for a random matrix. In a
+causal model the heads do not drift towards detailed balance. By
+Proposition~\ref{prop:db} the forward and backward operators of these
+heads are genuinely different, and Theorem~\ref{thm:mcf} describes
+only the symmetric half of each.
+\item \textbf{Dimension.} The participation dimension of the residual
+stream is in the tens: it halves in the first block and peaks before
+the last. It is neither five to seven nor the width.
+\end{itemize}
+
+\subsection{The backward tax}
+
+The backward pass costs about twice the forward pass, so it is two
+thirds of training. Section~\ref{sec:fb} says that at the optimum it
+carries no new information: the velocity is the gradient of the
+backward field, the Jacobian is symmetric, and adjacent layers are
+balanced. Local learning rules built on this idea exist
+\cite{Scellier,Hinton}. They have not matched back-propagation at
+scale, and the measurements above explain part of why: a trained
+causal transformer is far from the symmetric, reversible state those
+rules assume. A factor of three is the most that could be won here,
+and this paper does not win it.
+
+\subsection{What is not claimed}
+
+One can replace a transformer block by a small number of
+low-dimensional autoencoding charts and count parameters and FLOPs.
+The count comes out twenty times smaller in parameters and, with
+sparse routing, hundreds of times smaller in FLOPs. That is arithmetic
+about a different and much smaller model. It says nothing about
+whether the small model computes the same function, and I know of no
+measurement that it does. The dimension usually proposed for the
+charts, seven, rests on the two arguments dismissed in
+Section~\ref{sec:catalogue}. No such figure is reported here.
+
+\subsection{A programme}
+
+Ranked by how much evidence stands behind each.
+
+\begin{enumerate}[itemsep=2pt,topsep=3pt]
+\item \textbf{Integrate before descending.} Before any gradient step,
+compute the second-order Stein statistics of the corpus that are
+available in closed form or by power iteration, and initialise the
+embedding and the read subspace of each head from their leading
+eigenvectors. Proved in the single-index model; a factor of six in
+arithmetic at $d=512$ there; untested on a language model beyond the
+bigram result above, which is discouraging for the lowest degree.
+\item \textbf{Grow the width with the data.} Measured here at $1.37$;
+bounded by $(k+2)/k$.
+\item \textbf{Schedule the degree.} A head's degree is $\beta^2$.
+Train early blocks with linear attention (they stay at
+$\beta^2\le1$ anyway) and let $\beta$ rise only where logit variance
+grows. Untested.
+\item \textbf{Merge heads by Pl\"ucker overlap.} When
+$\det(U_h^{\!\top}U_{h'})$ for two heads' read subspaces exceeds the
+fluctuation level, they are one node of the graph of
+Section~\ref{sec:graph}. Untested.
+\item \textbf{Pay for transport.} Add the kinetic energy of
+Theorem~\ref{thm:fb} to the loss. The measured path is twice the
+geodesic; a network trained to shorten it would need fewer blocks for
+the same displacement. Untested, and the most direct test of the
+forward\,=\,backward equation.
+\end{enumerate}
+
+None of these is a hundred-fold saving. On the evidence in this paper
+the honest estimate for the total is a small integer factor, obtained
+by stacking the three taxes, with the search tax the only one that can
+grow with scale.
+
+
+\section{Objections, predictions, open questions}\label{sec:objections}
+
+The claim in the title is stronger than what has been proved, so this
+section attacks it.
+
+\begin{objection}[real heads are not symmetric]
+Theorem~\ref{thm:mcf} assumes $Q^{\!\top}K$ symmetric and $V=I$.
+Trained heads in a causal model are neither (Section~\ref{sec:energy}
+measures an antisymmetric share of one half, unchanged by training).
+\emph{Reply.} Conceded, and it limits the theorem to the symmetric
+part of a head. A general head with kernel $e^{\beta\langle x,By\rangle}$
+decomposes as a reversible chain plus a rotation; the theorem
+describes the first and Proposition~\ref{prop:db} names the second.
+The right statement for a causal model is that the symmetric part of
+each head is an area-decreasing flow, and the antisymmetric part is
+where direction in the sequence lives. That is a weaker claim than the
+title.
+\end{objection}
+
+\begin{objection}[the limit $\beta\to\infty$ is the wrong one]
+Theorem~\ref{thm:poisson} treats $\beta^2$ of order one, and the
+expansion \eqref{eq:mcf} is in $1/\beta$. They cannot both describe
+a head.
+\emph{Reply.} They describe different heads. In the experiment of
+Section~\ref{sec:energy} the first block keeps $\beta^2\le1$ and the
+later blocks reach $20$ to $100$. The expansion parameter of
+\eqref{eq:mcf} is the kernel width relative to the curvature scale of
+the data manifold; whether a given head is in that regime is
+measurable, and for the later blocks of this model the logit variance
+says it is.
+\end{objection}
+
+\begin{objection}[the feed-forward blocks are two thirds of the parameters]
+Nothing in the mean-curvature picture describes them.
+\emph{Reply.} Correct. In the transport picture of
+Section~\ref{sec:fb} they are the part of the velocity field that
+acts on each token separately, and by \eqref{eq:dual} their kernel is
+$\sum c_k^2\rho^k$: they raise degree, attention lowers curvature. A
+theory of the two together is not in this paper.
+\end{objection}
+
+\begin{objection}[the equator tax is a property of a toy model]
+The $d^{k-1}$ law is proved for a single hidden direction and isotropic
+Gaussian inputs. Language is neither.
+\emph{Reply.} This is the most serious objection to
+Section~\ref{sec:energy}, and the experiment agrees with it: on text
+the low-degree part is learned in the first few percent of training
+and supplying it for free changes nothing at the end. The transferable
+content is the mechanism, not the exponent: a feature that is
+invisible to low-degree statistics costs polynomially more to find
+than one that is visible, and the remedy is to change what is visible.
+\end{objection}
+
+\begin{objection}[minimal is not the same as useful]
+A great sphere is minimal and carries no information about the task.
+\emph{Reply.} Yes. Minimality is the condition for being a fixed
+point of attention, not for solving the problem; the task enters as
+the boundary condition, $\lambda_L=\ell$, exactly as a wire frame
+determines a soap film. The hypothesis is that the trained network is
+the film spanned by the task, not that it is any minimal surface.
+\end{objection}
+
+\subsection*{Predictions}
+
+Each of the following is a measurement that could come out the other
+way.
+
+\begin{enumerate}[itemsep=1pt,topsep=3pt]
+\item \textbf{Takahashi residual.} For a trained head with nearly
+symmetric kernel, the regression of $(I-A)x$ on $x$ over a token
+cloud has a small residual in the head's read subspace, and the
+residual decreases during training.
+\item \textbf{Bimodal bending.} By Simons' gap, pairs of heads sharing
+a representation have $|A|^2$ clustered near $0$ and near $m$, not
+spread between.
+\item \textbf{Variance proportional to dimension.} The energy each
+head's read subspace carries is proportional to its effective
+dimension (Proposition~\ref{prop:clifford}).
+\item \textbf{Degree follows temperature.} A head's function is
+approximable by polynomial features of degree about
+$\beta^2+2.33\beta$ and no lower, with $\beta^2$ the measured logit
+variance (Theorem~\ref{thm:poisson}).
+\item \textbf{Equal work and straight paths} improve with transport
+regularisation: the coefficient of variation of the per-block geodesic
+step, and the ratio of path length to end-to-end distance, both fall
+towards their optimal values $0$ and $1$ as the weight on kinetic
+energy is raised (Corollary~\ref{cor:hopflax}).
+\item \textbf{Balance.} $W_\ell W_\ell^{\!\top}-W_{\ell+1}^{\!\top}W_{\ell+1}$
+across each linear interface decays at rate $2\gamma$ in training time
+(Proposition~\ref{prop:balance}).
+\item \textbf{Integration beats descent where it applies.} Any feature
+that a second-order Stein statistic can see is found with $O(d)$
+samples by an eigenvector computation, and SGD from that start has no
+search phase.
+\end{enumerate}
+
+\begin{openq}\label{oq:main}
+(i) Is there a version of Theorem~\ref{thm:mcf} for non-symmetric
+kernels, in which the antisymmetric part appears as a drift along the
+manifold, a magnetic term? (ii) Which closed minimal submanifolds of
+the sphere are \emph{stable} fixed points of the attention flow with
+mean shift? Great spheres are unstable under mean shift (tokens
+cluster); is the Clifford product stable for $H\ge2$? (iii) What is
+the classification of stationary junctions of three-dimensional
+sheets, and does it bound the number of ways heads can share a
+subspace? (iv) Can the degree of a head, $\beta^2$, be scheduled
+rather than learned, growing with the affordable dimension
+(Heuristic~\ref{heur:afford})? (v) The forward\,=\,backward optimum has
+a symmetric Jacobian. Is there a training rule that uses this, in the
+manner of equilibrium propagation \cite{Scellier} or the
+forward-forward algorithm \cite{Hinton}, without their loss of
+accuracy? (vi) Does the equator tax have a measurable analogue in
+language models, in the form of features whose first appearance in
+training is delayed polynomially in width?
+\end{openq}
+
+
+\appendix
+\section{Reproducibility}\label{app:repro}
+
+All code is in the directory of this paper.
+
+\begin{itemize}[itemsep=1pt,topsep=3pt]
+\item \texttt{stokes\_sphere\_checks.py} --- 53 checks, \texttt{numpy}
+and \texttt{scipy} only; runs in about a minute. Each numbered check
+verifies one formula of the text against an independent computation
+(quadrature, finite differences, or direct simulation).
+\item \texttt{exp\_search\_phase.py} --- the single-index experiment
+of Section~\ref{sec:energy}; its output is
+\texttt{results\_search.json}.
+\item \texttt{exp\_transformer.py} (arguments: mode, seed, steps) ---
+the character-level transformer; modes \texttt{base}, \texttt{grown},
+\texttt{bigram}, \texttt{wd0}; one JSON file per run.
+\item \texttt{make\_figures.py} --- the four figures.
+\item \texttt{run\_experiments.sh} --- creates the pinned conda
+environment (\texttt{requirements.txt}) and runs everything.
+\end{itemize}
+
+\noindent The checks, grouped by section: height density and its
+correction (1); the operator identity on a non-zonal function (2);
+Stokes on a cap and its Gaussian limit (3); hemisphere, Mills ratio,
+boundary localisation (4); zonal harmonics to Hermite with the first
+correction (5); Pizzetti and its limit (6); Hermite as Taylor, for the
+rectifier (7); the dimension shift (8); dimension counts (9); the
+Poisson spectrum of attention, in the limit and at finite $d$ (10);
+the dual activation (11); spectrum and Mehler (12); Hopf--Lax (13);
+the adjoint gradient formula on $\Sph^2$ (14); balancedness (15);
+Takahashi on the Clifford torus (16); the moving volume peak (17); the
+search-phase ordinary differential equation (18); the width bound
+(19); the catalogue: Clifford hypersurfaces, Simons' threshold,
+Veronese (20); attention as mean curvature flow on circles and tori
+(21); Pl\"ucker vectors, Plateau balance, signed graphs, generic
+intersections (22).
+
+
+\begin{thebibliography}{99}\small
+\bibitem{Ansuini} A.~Ansuini, A.~Laio, J.~Macke, D.~Zoccolan. Intrinsic dimension of data representations in deep neural networks. \emph{NeurIPS} 2019.
+\bibitem{Arora} S.~Arora, N.~Cohen, E.~Hazan. On the optimization of deep networks: implicit acceleration by overparameterization. \emph{ICML} 2018.
+\bibitem{BelkinNiyogi} M.~Belkin, P.~Niyogi. Laplacian eigenmaps for dimensionality reduction and data representation. \emph{Neural Computation} 15 (2003).
+\bibitem{BenArous} G.~Ben Arous, R.~Gheissari, A.~Jagannath. Online stochastic gradient descent on non-convex losses from high-dimensional inference. \emph{JMLR} 22 (2021).
+\bibitem{BenamouBrenier} J.-D.~Benamou, Y.~Brenier. A computational fluid mechanics solution to the Monge--Kantorovich mass transfer problem. \emph{Numer.\ Math.} 84 (2000).
+\bibitem{BDG} E.~Bombieri, E.~De Giorgi, E.~Giusti. Minimal cones and the Bernstein problem. \emph{Invent.\ Math.} 7 (1969).
+\bibitem{Cartan} \'E.~Cartan. Sur des familles remarquables d'hypersurfaces isoparam\'etriques dans les espaces sph\'eriques. \emph{Math.\ Z.} 45 (1939).
+\bibitem{CdCK} S.~S.~Chern, M.~do Carmo, S.~Kobayashi. Minimal submanifolds of a sphere with second fundamental form of constant length. In \emph{Functional Analysis and Related Fields}, Springer 1970.
+\bibitem{NeuralODE} R.~T.~Q.~Chen, Y.~Rubanova, J.~Bettencourt, D.~Duvenaud. Neural ordinary differential equations. \emph{NeurIPS} 2018.
+\bibitem{Net2Net} T.~Chen, I.~Goodfellow, J.~Shlens. Net2Net: accelerating learning via knowledge transfer. \emph{ICLR} 2016.
+\bibitem{CoifmanLafon} R.~Coifman, S.~Lafon. Diffusion maps. \emph{Appl.\ Comput.\ Harmon.\ Anal.} 21 (2006).
+\bibitem{Cotler} J.~Cotler, S.~Rezchikov. Renormalizing diffusion models. arXiv:2308.12355 (2023).
+\bibitem{DamianSmoothing} A.~Damian, E.~Nichani, R.~Ge, J.~D.~Lee. Smoothing the landscape boosts the signal for SGD. \emph{NeurIPS} 2023.
+\bibitem{DamianGaps} A.~Damian, L.~Pillaud-Vivien, J.~D.~Lee, J.~Bruna. Computational-statistical gaps in Gaussian single-index models. \emph{COLT} 2024.
+\bibitem{Dandi} Y.~Dandi, E.~Troiani, L.~Arnaboldi, L.~Pesce, L.~Zdeborov\'a, F.~Krzakala. The benefits of reusing batches for gradient descent in two-layer networks. \emph{ICML} 2024.
+\bibitem{Daniely} A.~Daniely, R.~Frostig, Y.~Singer. Toward deeper understanding of neural networks: the power of initialization and a dual view on expressivity. \emph{NeurIPS} 2016.
+\bibitem{DiaconisFreedman} P.~Diaconis, D.~Freedman. A dozen de Finetti-style results in search of a theory. \emph{Ann.\ Inst.\ H.\ Poincar\'e} 23 (1987).
+\bibitem{doCarmoWallach} M.~do Carmo, N.~Wallach. Minimal immersions of spheres into spheres. \emph{Ann.\ of Math.} 93 (1971).
+\bibitem{DuHuLee} S.~Du, W.~Hu, J.~D.~Lee. Algorithmic regularization in learning deep homogeneous models: layers are automatically balanced. \emph{NeurIPS} 2018.
+\bibitem{EHanLi} W.~E, J.~Han, Q.~Li. A mean-field optimal control formulation of deep learning. \emph{Res.\ Math.\ Sci.} 6 (2019).
+\bibitem{EellsSampson} J.~Eells, J.~H.~Sampson. Harmonic mappings of Riemannian manifolds. \emph{Amer.\ J.\ Math.} 86 (1964).
+\bibitem{Federer} H.~Federer. \emph{Geometric Measure Theory}. Springer 1969.
+\bibitem{Geshkovski} B.~Geshkovski, C.~Letrouit, Y.~Polyanskiy, P.~Rigollet. A mathematical perspective on transformers. \emph{Bull.\ Amer.\ Math.\ Soc.} 62 (2025).
+\bibitem{GeshkovskiClusters} B.~Geshkovski, C.~Letrouit, Y.~Polyanskiy, P.~Rigollet. The emergence of clusters in self-attention dynamics. \emph{NeurIPS} 2023.
+\bibitem{Ghorbani} B.~Ghorbani, S.~Mei, T.~Misiakiewicz, A.~Montanari. Linearized two-layers neural networks in high dimension. \emph{Ann.\ Statist.} 49 (2021).
+\bibitem{Harary} F.~Harary. On the notion of balance of a signed graph. \emph{Michigan Math.\ J.} 2 (1953).
+\bibitem{HarveyLawson} R.~Harvey, H.~B.~Lawson. Calibrated geometries. \emph{Acta Math.} 148 (1982).
+\bibitem{Hinton} G.~Hinton. The forward-forward algorithm: some preliminary investigations. arXiv:2212.13345 (2022).
+\bibitem{Hsiang} W.-Y.~Hsiang. Minimal cones and the spherical Bernstein problem, I. \emph{Ann.\ of Math.} 118 (1983).
+\bibitem{LoRA} E.~Hu et al. LoRA: low-rank adaptation of large language models. \emph{ICLR} 2022.
+\bibitem{LasryLions} J.-M.~Lasry, P.-L.~Lions. Mean field games. \emph{Jpn.\ J.\ Math.} 2 (2007).
+\bibitem{LawlorMorgan} G.~Lawlor, F.~Morgan. Paired calibrations applied to soap films, immiscible fluids, and surfaces or networks minimizing other norms. \emph{Pacific J.\ Math.} 166 (1994).
+\bibitem{Lawson70} H.~B.~Lawson. Complete minimal surfaces in $S^3$. \emph{Ann.\ of Math.} 92 (1970).
+\bibitem{Lawson72} H.~B.~Lawson. The equivariant Plateau problem and interior regularity. \emph{Trans.\ Amer.\ Math.\ Soc.} 173 (1972).
+\bibitem{Ledoux} M.~Ledoux. \emph{The Concentration of Measure Phenomenon}. AMS 2001.
+\bibitem{Leonard} C.~L\'eonard. A survey of the Schr\"odinger problem and some of its connections with optimal transport. \emph{Discrete Contin.\ Dyn.\ Syst.} 34 (2014).
+\bibitem{Li} K.-C.~Li. On principal Hessian directions for data visualization and dimension reduction: another application of Stein's lemma. \emph{J.\ Amer.\ Statist.\ Assoc.} 87 (1992).
+\bibitem{LiChenTaiE} Q.~Li, L.~Chen, C.~Tai, W.~E. Maximum principle based algorithms for deep learning. \emph{JMLR} 18 (2018).
+\bibitem{Mondelli} M.~Mondelli, A.~Montanari. Fundamental limits of weak recovery with applications to phase retrieval. \emph{Found.\ Comput.\ Math.} 19 (2019).
+\bibitem{Munzner} H.~F.~M\"unzner. Isoparametrische Hyperfl\"achen in Sph\"aren. \emph{Math.\ Ann.} 251 (1980).
+\bibitem{Papyan} V.~Papyan, X.~Y.~Han, D.~Donoho. Prevalence of neural collapse during the terminal phase of deep learning training. \emph{PNAS} 117 (2020).
+\bibitem{Pizzetti} P.~Pizzetti. Sulla media dei valori che una funzione dei punti dello spazio assume alla superficie di una sfera. \emph{Rend.\ Lincei} 18 (1909).
+\bibitem{Poole} B.~Poole, S.~Lahiri, M.~Raghu, J.~Sohl-Dickstein, S.~Ganguli. Exponential expressivity in deep neural networks through transient chaos. \emph{NeurIPS} 2016.
+\bibitem{Pope} P.~Pope, C.~Zhu, A.~Abdelkader, M.~Goldblum, T.~Goldstein. The intrinsic dimension of images and its impact on learning. \emph{ICLR} 2021.
+\bibitem{Scellier} B.~Scellier, Y.~Bengio. Equilibrium propagation: bridging the gap between energy-based models and backpropagation. \emph{Front.\ Comput.\ Neurosci.} 11 (2017).
+\bibitem{Schoenberg} I.~J.~Schoenberg. Positive definite functions on spheres. \emph{Duke Math.\ J.} 9 (1942).
+\bibitem{Schoenholz} S.~Schoenholz, J.~Gilmer, S.~Ganguli, J.~Sohl-Dickstein. Deep information propagation. \emph{ICLR} 2017.
+\bibitem{Shen} S.~Shen, P.~Walsh, K.~Keutzer, J.~Dodge, M.~Peters, I.~Beltagy. Staged training for transformer language models. \emph{ICML} 2022.
+\bibitem{Simons} J.~Simons. Minimal varieties in Riemannian manifolds. \emph{Ann.\ of Math.} 88 (1968).
+\bibitem{SingerWu} A.~Singer, H.-T.~Wu. Vector diffusion maps and the connection Laplacian. \emph{Comm.\ Pure Appl.\ Math.} 65 (2012).
+\bibitem{Stein} C.~Stein. Estimation of the mean of a multivariate normal distribution. \emph{Ann.\ Statist.} 9 (1981).
+\bibitem{Takahashi} T.~Takahashi. Minimal immersions of Riemannian manifolds. \emph{J.\ Math.\ Soc.\ Japan} 18 (1966).
+\bibitem{Taylor} J.~E.~Taylor. The structure of singularities in soap-bubble-like and soap-film-like minimal surfaces. \emph{Ann.\ of Math.} 103 (1976).
+\bibitem{Villani} C.~Villani. \emph{Optimal Transport: Old and New}. Springer 2009.
+\bibitem{Whitney} H.~Whitney. The self-intersections of a smooth $n$-manifold in $2n$-space. \emph{Ann.\ of Math.} 45 (1944).
+\end{thebibliography}
+
+\end{document}
