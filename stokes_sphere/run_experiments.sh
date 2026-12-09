@@ -24,6 +24,11 @@ for job in "kin0 1" "kin0 2" "kin0.01 1" "kin0.01 2" "kin0.1 1" "kin0.1 2" "kin1
 done
 THREADS=6 python exp_transformer.py long 1 $((4 * STEPS)) &
 wait
+# do the savings stack?
+for sd in 1 2 3; do for m in "grown+bigram" "grown+kin0.01" "grown+bigram+kin0.01"; do
+  python exp_transformer.py "$m" $sd "$STEPS" &
+done; done
+wait
 # the renormalisation step with the rescaling (Section 10): steps are set so that arithmetic matches
 r() { python exp_transformer.py "$1" "$2" "$3" && { [ "$3" = "$STEPS" ] || mv "run_$1_$2.json" "run_$1@$3_$2.json"; }; }
 for sd in 1 2; do

@@ -322,12 +322,12 @@ def main():
     gen = torch.Generator().manual_seed(seed)
     train, val, V = load()
     table = None
-    if mode == "bigram":                                # the degree-one statistics, by counting
+    flags = mode.split("+")                             # e.g. grown+bigram+kin0.01 stacks three of the above
+    if "bigram" in flags:                                # the degree-one statistics, by counting
         C = torch.zeros(V, V); C.index_put_((train[:-1], train[1:]), torch.ones(len(train) - 1), accumulate=True)
         table = torch.log((C + 0.1) / (C.sum(1, keepdim=True) + 0.1 * V))
     wd = 0.0 if mode == "wd0" else 0.1
-    lam = float(mode[3:]) if mode.startswith("kin") else 0.0
-    flags = mode.split("+")
+    lam = next((float(f[3:]) for f in flags if f[:3] == "kin"), 0.0)
     causal = "masked" not in flags
     rg = "rg" in flags
     Kapp = next((int(f[1:]) for f in flags if f[:1] == "K" and f[1:].isdigit()), 8)
@@ -335,7 +335,7 @@ def main():
     Vn = V if causal else V + 1                         # one extra symbol: the blank
     track = []                                          # long: (flops, full-gradient norm, weight norm, diagnostics)
     budget = steps * cost(D, V)                         # FLOP budget, identical for every mode
-    stages = [(D, 1.0)] if mode != "grown" else [(D // 4, 0.10), (D // 2, 0.20), (D, 0.70)]
+    stages = [(D, 1.0)] if "grown" not in flags else [(D // 4, 0.10), (D // 2, 0.20), (D, 0.70)]
     net, log, spent, it, t0 = None, [], 0.0, batches(train, gen), time.time()
     out = {"mode": mode, "seed": seed, "steps": steps, "V": V, "budget": budget}
     for d, frac in stages:
@@ -354,6 +354,7 @@ def main():
                 loss = masked_loss(net, x, gen)
             elif lam > 0:
                 lo, st, _ = net(x, diag=True)
+                lo = lo + (table[x] if table is not None else 0)
                 loss = F.cross_entropy(lo.view(-1, V), y.view(-1)) + lam * kinetic(st)
             else:
                 lo = net(x) + (table[x] if table is not None else 0)

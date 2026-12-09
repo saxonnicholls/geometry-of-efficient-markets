@@ -119,7 +119,7 @@ a backward pass through one application trains it with $1.5$ times
 less arithmetic than the full backward pass. That network is still
 $0.10$ nats behind an ordinary transformer at equal arithmetic: the
 saving is real and is not yet a net one. Fifty-three numerical checks
-and fifty-four training runs accompany the text.
+and sixty-three training runs accompany the text.
 \end{abstract}
 
 \vspace{0.4em}
@@ -1382,6 +1382,17 @@ degrees is small: the network learns them in the first few percent of
 training anyway. Whatever the equator tax of language is, it is paid
 on features further up.
 
+\paragraph{Do the savings stack?} Partly. Three seeds each, same
+budget, measured as the share of the budget needed to reach the
+baseline's final loss: growth alone $0.73$; the bigram table alone
+$0.90$; both $0.69$; growth with the small transport cost of the next
+subsections ($\lambda=0.01$) $0.72$; all three $0.64$. Together they
+save a factor of $1.56$ and end $0.072$ nats lower at equal budget.
+The product of the separate factors would be $1.5$ for the first two;
+they give $1.44$. The gains overlap, because each of them works on the
+early part of training. The same caution applies as above: counted in
+seconds on this machine, the grown schedules are slower.
+
 \subsection{Where the trained network is}
 
 The same runs test the predictions of Sections~\ref{sec:functions}
@@ -1826,10 +1837,11 @@ arithmetic. The forward applications are now the cost; making them
 cheap is the next step.
 \end{enumerate}
 
-None of these is a hundred-fold saving. On the evidence in this paper
-the honest estimate for the total is a small integer factor, obtained
-by stacking the three taxes, with the search tax the only one that can
-grow with scale.
+None of these is a hundred-fold saving. Stacked, the three that were
+measured on the ordinary transformer save a factor of $1.56$ in
+arithmetic. The fixed-point route saves $1.5$ on its own network and
+nothing net. The search tax is the only one that can grow with scale,
+and it has been measured only in a model with one hidden direction.
 
 
 \section{Objections, predictions, open questions}\label{sec:objections}
