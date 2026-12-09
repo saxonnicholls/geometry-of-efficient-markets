@@ -1,4 +1,4 @@
-"""make_figures.py -- the four figures of "Intelligence as a Forest of Minimal
+"""make_figures.py -- the five figures of "Intelligence as a Forest of Minimal
 Surfaces". Reads results_search.json and run_*.json; everything else is
 computed here. Dependencies: numpy, scipy, matplotlib."""
 import glob, json, math
@@ -118,4 +118,30 @@ if b0:
     ax[2].set_ylabel("antisymmetric share of $Q^{\\top}K$"); ax[2].set_title("Each head: degree and arrow of time")
     ax[2].axhline(0.5, color=INK, lw=0.6, ls=":"); ax[2].legend(fontsize=8)
 fig.tight_layout(); fig.savefig("figures/fig4_transformer.pdf"); fig.savefig("figures/fig4_transformer.png", dpi=200); plt.close(fig)
+# ------------------------------------------------------------------ figure 5
+mean = lambda m, key, where="trained": np.mean([r[where][key] for r in by(m)], 0)
+fig, ax = plt.subplots(1, 3, figsize=(10.5, 3.1))
+if by("tied") and by("masked") and by("kin0"):
+    ax[0].plot(Lr, mean("kin0", "step"), "o-", color=INK, ms=4, lw=1.2, label="four separate blocks (causal)")
+    ax[0].plot(Lr, mean("tied", "step"), "o-", color=C1, ms=4, lw=1.2, label="one block, iterated")
+    ax[0].plot(np.arange(4, 9), np.r_[mean("tied", "step")[-1], mean("tied", "beyond")], "o--", color=C1, ms=3, lw=0.9)
+    ax[0].plot(Lr, mean("masked", "step"), "s-", color=C3, ms=4, lw=1.2, label="no direction (separate blocks)")
+    ax[0].set_yscale("log"); ax[0].set_xticks(range(1, 9)); ax[0].set_xlabel("application of a block")
+    ax[0].set_ylabel("geodesic step (radians)"); ax[0].set_title("Approach to a fixed point"); ax[0].legend(fontsize=7.5)
+    for lam, off in (("0", (-4, 8)), ("0.01", (-22, 8)), ("0.1", (6, 2)), ("1", (8, -3))):
+        rr = by("kin" + lam)
+        xs = np.mean([r["trained"]["straight"] for r in rr]); ys = np.mean([r["final"] for r in rr])
+        ax[1].plot(xs, ys, "o", color=C2, ms=5)
+        ax[1].annotate("$\\lambda=%s$" % lam, (xs, ys), textcoords="offset points", xytext=off, fontsize=8)
+    ax[1].set_xlim(1.0, 2.2); ax[1].set_ylim(1.48, 1.72); ax[1].axvline(1.0, color=INK, lw=0.6, ls=":")
+    ax[1].set_xlabel("path length / end-to-end distance  (1 = great circle)")
+    ax[1].set_ylabel("validation loss (nats/char)"); ax[1].set_title("The price of a straighter path")
+    f0 = np.array([r["init"]["flux"] for r in by("masked")]); f1 = np.array([r["trained"]["flux"] for r in by("masked")])
+    for k in range(len(f0)):
+        ax[2].plot(Lr, f0[k], "o--", color=INK, ms=4, lw=1, label="initialisation" if k == 0 else None)
+        ax[2].plot(Lr, f1[k], "s-", color=C3, ms=4, lw=1.2, label="trained" if k == 0 else None)
+    ax[2].set_ylim(0, 0.3); ax[2].set_xticks(Lr); ax[2].set_xlabel("block")
+    ax[2].set_ylabel("antisymmetric share of the flux $\\pi_iA_{ij}$")
+    ax[2].set_title("Detailed balance, no direction"); ax[2].legend(fontsize=8)
+fig.tight_layout(); fig.savefig("figures/fig5_fixed_point.pdf"); fig.savefig("figures/fig5_fixed_point.png", dpi=200); plt.close(fig)
 print("figures written")

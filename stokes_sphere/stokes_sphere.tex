@@ -102,12 +102,19 @@ removable by integration --- measured in a single-index model as
 $d^{1.7}$ samples against $d^{1.1}$, a factor of $34$ in data and $6$
 in arithmetic at $d=512$), a \emph{width} tax (a bounded factor,
 $(k+2)/k$; measured $1.37$ on a small transformer), and a
-\emph{backward} tax (at most three; open). The same transformer,
-once trained, moves tokens equal distances per block but along a path
-twice as long as the geodesic, and its heads stay as irreversible as
-random matrices: it is not at the forward\,=\,backward optimum.
-Fifty-three numerical checks and nine training runs accompany the
-text.
+\emph{backward} tax (at most three; attempted and not collected). The
+same transformer, once trained, moves tokens equal distances per block
+but along a path twice as long as the geodesic, and its heads stay as
+irreversible as random matrices. We separate three meanings of ``fully
+learnt'' --- a stationary point of the loss, the minimal-action
+optimum, and a fixed point of the renormalisation step, where the
+backward operator is the forward one with its current reversed --- and
+test each. Training longer does not straighten the path; a third of
+the transport can be removed at no cost and the rest cannot; one block
+iterated approaches a fixed point too slowly for a one-step backward
+pass to work; and a task with no arrow of time drives attention
+towards detailed balance without being asked. Fifty-three numerical
+checks and twenty-four training runs accompany the text.
 \end{abstract}
 
 \vspace{0.4em}
@@ -1370,7 +1377,7 @@ degrees is small: the network learns them in the first few percent of
 training anyway. Whatever the equator tax of language is, it is paid
 on features further up.
 
-\subsection{What the trained network looks like}
+\subsection{Where the trained network is}
 
 The same runs test the predictions of Sections~\ref{sec:functions}
 and~\ref{sec:fb}. Results are means over the three baseline seeds.
@@ -1379,7 +1386,7 @@ and~\ref{sec:fb}. Results are means over the three baseline seeds.
 \centering\small
 \begin{tabular}{@{}p{4.9cm}p{2.9cm}p{3.1cm}p{3.4cm}@{}}
 \toprule
-Quantity & Initialisation & Trained & Prediction at the optimum \\
+Quantity & Initialisation & Trained & Section~\ref{sec:fb} predicts \\
 \midrule
 Geodesic step per block (radians) & $0.14,0.14,0.14,0.14$ & $0.71,0.61,0.65,0.72$ & equal \\
 \quad coefficient of variation & $0.02$ & $0.07$ \ ($0.10$ without weight decay) & $0$ \\
@@ -1393,50 +1400,235 @@ Participation dimension by depth & $25,25,25,25,25$ & $24,12,20,31,21$ & --- \\
 \caption{Diagnostics of the width-$128$ baseline.}\label{tab:diag}
 \end{table}
 
-\begin{itemize}[itemsep=2pt,topsep=3pt]
-\item \textbf{Equal work per block: approximately yes.} The four
-blocks move a token by nearly the same angle, to within seven percent,
-and slightly more evenly with weight decay than without ($0.07$
-against $0.10$; one seed, so weak).
-\item \textbf{Straight paths: no.} The path through depth is twice as
-long as the great circle joining its ends. A ratio of exactly $2$ is
-what four mutually orthogonal steps of equal length give
-($\sqrt4$), and it is the same before and after training. The blocks
-move tokens in orthogonal directions, as concentration of measure says
-generic updates will. In transport terms the network spends
-$2.04^2\approx4$ times the minimal kinetic energy for the displacement
-it achieves. The trained network is not at the forward\,=\,backward
-optimum of Theorem~\ref{thm:fb}; nothing in its loss asked it to be.
-\item \textbf{The degree of a head.} Heads in the first block keep
-$\beta^2\le1$: by Theorem~\ref{thm:poisson} they are polynomials of
-degree at most four and linear attention would serve. Heads in blocks
-two to four reach logit variances of $20$ to $100$. That is far
-outside the low-degree regime, and squarely inside the large-$\beta$
-regime in which Theorem~\ref{thm:mcf} is an expansion. The two halves
-of this paper apply to different layers of the same network.
-\item \textbf{Reversibility: no.} The antisymmetric share of every
-head's kernel stays at one half, the value for a random matrix. In a
-causal model the heads do not drift towards detailed balance. By
-Proposition~\ref{prop:db} the forward and backward operators of these
-heads are genuinely different, and Theorem~\ref{thm:mcf} describes
-only the symmetric half of each.
-\item \textbf{Dimension.} The participation dimension of the residual
-stream is in the tens: it halves in the first block and peaks before
-the last. It is neither five to seven nor the width.
+Two things in the table are as the theory wants. The blocks do nearly
+equal work, and the degree of a head sorts by depth: heads in the
+first block keep $\beta^2\le1$, so by Theorem~\ref{thm:poisson} they
+are polynomials of degree at most four and linear attention would
+serve, while heads in blocks two to four reach logit variances of $20$
+to $100$, squarely inside the large-$\beta$ regime in which
+Theorem~\ref{thm:mcf} is an expansion. The participation dimension of
+the stream is in the tens, neither five to seven nor the width.
+
+Two things are not. The path through depth is twice as long as the
+great circle joining its ends, which is exactly what four mutually
+orthogonal steps of equal length give ($\sqrt4$): the cosine between
+the displacements of consecutive blocks is $0.01$. And the
+antisymmetric share of every head's kernel stays at one half, the
+value for a random matrix. The trained network is not where
+Theorem~\ref{thm:fb} and Proposition~\ref{prop:db} put the optimum.
+The rest of this section asks where it is instead.
+
+\subsection{Three meanings of ``fully learnt''}
+
+The phrase has been carrying three different conditions.
+
+\begin{enumerate}[itemsep=2pt,topsep=3pt]
+\item \textbf{A stationary point of the loss.} The gradient with
+respect to every weight vanishes. By Theorem~\ref{thm:pairing} the
+gradient with respect to a weight is the pairing of a forward feature
+with the backward field, so this says that the backward signal is
+uncorrelated with every feature the forward pass computes. The loss
+itself does not go to zero: for next-character prediction its floor is
+the conditional entropy of the text, and what vanishes at the floor is
+the conditional mean of (truth minus prediction). This condition says
+nothing about the shape of the path through depth.
+\item \textbf{The minimal-action optimum.} Theorem~\ref{thm:fb} is a
+statement about the loss \emph{plus the kinetic energy}. Great
+circles, constant speed and non-crossing are properties of that
+objective. Cross-entropy with weight decay contains the balance of
+Proposition~\ref{prop:balance}, which is why equal work appears, and
+nothing that penalises a turn.
+\item \textbf{A fixed point of the renormalisation step.} Read each
+block as one step of a coarse-graining (Section~\ref{sec:rg}). A fixed
+point is a block that is the same at every depth and a token law that
+the block leaves invariant. This is the condition under which forward
+and backward become one operator, by the following standard fact.
+\end{enumerate}
+
+\begin{proposition}[forward and backward at a fixed point]\label{prop:fixed}
+Let $P$ be a Markov operator with invariant measure $\pi$, and let
+$P^*$ be its adjoint in $L^2(\pi)$, the operator that carries the
+backward field. Then $P^*$ is again a Markov operator with invariant
+measure $\pi$, and
+\[
+P=S+R,\qquad P^*=S-R,\qquad S=\tfrac12(P+P^*),\quad R=\tfrac12(P-P^*).
+\]
+$S$ is reversible with respect to $\pi$. $R$ carries the stationary
+probability current $J_{ij}=\pi_iP_{ij}-\pi_jP_{ji}$, and $R=0$ if and
+only if $P$ satisfies detailed balance.
+\end{proposition}
+
+So at a fixed point the backward operator is not a second object to be
+computed. It is the forward operator with its current reversed, and
+when there is no current the two are equal. A task with no preferred
+direction has no reason to carry a current. A causal language model
+must carry one: its mask makes every attention chain strictly one-way,
+and the asymmetry it needs (a verb looks for its subject) is the
+content of what it learns. For a causal model the most that can be
+asked is a steady state, reversible part plus current.
+
+The fixed point is also where the backward pass is cheap. If the
+stream $x^\star$ is a fixed point of a block $f_\theta$, the implicit
+function theorem gives the gradient as
+$\partial_\theta f^{\!\top}(I-J^{\!\top})^{-1}\partial_x\ell$ with
+$J=\partial_xf$, and $(I-J^{\!\top})^{-1}=\sum_{k\ge0}(J^{\!\top})^k$.
+Keeping only $k=0$ is a backward pass through \emph{one} application of
+the block, whatever the depth \cite{Bai,Fung}. The terms dropped are
+of relative size $\rho/(1-\rho)$, where $\rho$ is the contraction rate
+of the block at the fixed point. Networks of this kind exist: weight
+tying across depth \cite{Dehghani}, deep equilibrium models
+\cite{Bai}, and, with a symmetric attention energy, the Energy
+Transformer \cite{Hoover}. The question for this paper is whether the
+fixed point is where training goes, and whether the cheap backward
+pass can be collected.
+
+\subsection{Four experiments}
+
+All use the same network, data and step count as the baseline unless
+stated; each row of Table~\ref{tab:fixed} is a mean over two seeds
+(one for the long run).
+
+\begin{enumerate}[itemsep=2pt,topsep=3pt]
+\item \textbf{Longer.} Four times the steps with a cosine decay of the
+learning rate, logging the norm of the gradient averaged over sixteen
+fixed batches.
+\item \textbf{Transport cost.} The loss plus
+$\lambda\cdot\tfrac L2\sum_\ell|s_{\ell+1}-s_\ell|^2/d$, the discrete
+kinetic energy of Theorem~\ref{thm:fb}, for
+$\lambda\in\{0.01,0.1,1\}$.
+\item \textbf{One block, iterated.} The four blocks share one set of
+weights. A second version sends the backward pass through the last
+application only, keeping the skip connection.
+\item \textbf{A task without a direction.} The causal mask is removed
+and the network is trained to restore $15\%$ of the characters, blanked
+at random. The weights are \emph{not} tied. Besides the kernel
+asymmetry we measure detailed balance directly: with $\pi$ the
+stationary law of an attention matrix $A$ and $F_{ij}=\pi_iA_{ij}$ its
+probability flux, the share $|\tfrac12(F-F^{\!\top})|^2/|F|^2$ is zero
+exactly when the chain is reversible.
+\end{enumerate}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{4.7cm}p{1.5cm}p{1.2cm}p{3.3cm}p{3.6cm}@{}}
+\toprule
+Run & Loss & Path ratio & Step per block (rad) & Cost of removing one block \\
+\midrule
+Baseline, $2000$ steps & $1.517$ & $2.03$ & $0.71,0.61,0.65,0.72$ & $+0.71$ to $+1.76$ \\
+Baseline, $8000$ steps & $1.270$ & $2.15$ & $0.73,0.65,0.73,0.83$ & $+0.90$ to $+2.58$ \\
+Transport cost, $\lambda=0.01$ & $1.517$ & $1.81$ & $0.55,0.53,0.53,0.57$ & $+0.59$ to $+1.64$ \\
+Transport cost, $\lambda=0.1$ & $1.542$ & $1.58$ & $0.27,0.34,0.33,0.32$ & $+0.45$ to $+0.72$ \\
+Transport cost, $\lambda=1$ & $1.680$ & $1.45$ & $0.11,0.12,0.13,0.14$ & $+0.13$ to $+0.31$ \\
+One block, iterated & $1.659$ & $1.40$ & $0.72,0.50,0.37,0.28$ & $+0.10$ \\
+\quad backward through the last application only & $2.180$ & $1.66$ & $1.11,0.49,0.34,0.25$ & $+0.11$ \\
+\midrule
+No direction (restore blanks) & $2.54^{\dagger}$ & $1.66$ & $0.89,0.44,0.29,0.29$ & first $+1.1$; others $+0.04$ to $+0.25$ \\
+\bottomrule
+\end{tabular}
+\caption{Where training goes. Loss is validation loss in nats per
+character. $^\dagger$A different task (nats per blanked character,
+from $4.8$ at initialisation), not comparable with the rows above.}\label{tab:fixed}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_fixed_point.pdf}
+\caption{Left: the angle a token moves at each application of a block.
+Separate blocks do equal work; one block iterated contracts, and keeps
+contracting when applied four more times (dashed); the task without a
+direction contracts although its blocks are separate. Centre: the
+price of a straighter path. Right: detailed balance of the attention
+chains in the task without a direction, before and after training.}
+\label{fig:fixed}
+\end{figure}
+
+\paragraph{Convergence alone does not straighten the path.} Over
+$8000$ steps the loss falls to $1.270$ and the gradient norm from
+$0.59$ to $0.23$, so even this run stops well short of a stationary
+point. Meanwhile the path ratio moves the wrong way, from $1.70$ at
+step $400$ through $2.04$ at step $2000$ to $2.15$; consecutive
+blocks end slightly \emph{opposed} (cosines $-0.05$, $-0.01$,
+$-0.09$), and the antisymmetric share of the kernels stays at $0.49$.
+Condition~1 is being approached and condition~2 is not. As a causal
+language model learns, its blocks become more different from one
+another, not less.
+
+\paragraph{A third of the transport is free; the rest has a price.}
+A small transport cost ($\lambda=0.01$) leaves the loss unchanged to
+three digits, cuts the kinetic energy by $36\%$, lowers the path ratio
+from $2.03$ to $1.81$ and evens the work per block (coefficient of
+variation $0.03$ against $0.07$). That much of the baseline's motion
+was waste, and the equal-work prediction of
+Corollary~\ref{cor:hopflax} improves as predicted. Beyond that the
+prediction fails in its strong form: $\lambda=0.1$ costs $0.025$ nats
+for a ratio of $1.58$, $\lambda=1$ costs $0.16$ nats for $1.45$, and
+the ratio never approaches $1$. The straighter networks tolerate the
+loss of a block better, but at no setting is a block removable for
+less than the accuracy already given up. Straightening is not a route
+to a shallower causal model.
+
+\paragraph{One block iterated heads for a fixed point and does not
+arrive.} With tied weights the step contracts by a factor of about
+$0.72$ per application, consecutive displacements align (cosines
+$0.33$, $0.58$, $0.74$) and the path ratio falls to $1.40$: this is
+what an approach to a fixed point looks like. It costs $0.14$ nats at
+equal steps, with a quarter of the block parameters. But four
+applications are not convergence. Applied four more times the block
+keeps moving tokens ($0.22$, $0.18$, $0.16$, $0.14$ radians, a
+contraction of only $0.87$), and the loss read out there is $2.2$ to
+$2.3$: the network has learnt to be read after exactly four steps.
+
+\paragraph{The cheap backward pass is not collected.} Sending the
+gradient through the last application only halves the arithmetic per
+step ($(L+2)/3L$ at $L=4$; measured wall-clock ratio $0.47$) and
+reaches a loss of $2.18$. The full backward pass reaches that loss at
+$29\%$ of its budget, and at equal arithmetic stands at about $1.92$.
+The proposition above says why. With a contraction of $0.7$ to $0.9$
+the dropped terms $\rho/(1-\rho)$ are three to six times the term
+kept; the one-application gradient is a good approximation only when
+$\rho$ is well below one half. (The contraction of the step is a
+proxy for the norm of the Jacobian, which was not measured.)
+
+\paragraph{Without a direction, the network finds the fixed point
+unprompted.} This is the result that supports the fixed-point reading.
+In the task with no arrow of time, and with \emph{separate} weights in
+each block:
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item the flux asymmetry of the attention chains falls from
+$0.22$--$0.24$ at initialisation to $0.04$--$0.14$: training moves
+attention towards detailed balance by a factor of two to six;
+\item the kernel of the first block becomes more symmetric
+(antisymmetric share $0.36$, against $0.47$ in the causal model);
+later blocks stay near $0.46$--$0.49$;
+\item the step contracts with depth, $0.89,0.44,0.29,0.29$, as in the
+tied network and unlike the causal baseline;
+\item every block after the first can be removed for $0.04$ to $0.25$
+nats, against $0.7$ to $1.8$ in the causal model;
+\item the logit variances stay below $20$, against $20$ to $100$ in
+blocks two to four of the causal model.
 \end{itemize}
+Nothing in the loss asked for any of this. A network trained on a
+symmetric task behaves as an iteration towards a reversible fixed
+point; the same network trained to predict the next character does
+not.
 
 \subsection{The backward tax}
 
 The backward pass costs about twice the forward pass, so it is two
-thirds of training. Section~\ref{sec:fb} says that at the optimum it
-carries no new information: the velocity is the gradient of the
-backward field, the Jacobian is symmetric, and adjacent layers are
-balanced. Local learning rules built on this idea exist
-\cite{Scellier,Hinton}. They have not matched back-propagation at
-scale, and the measurements above explain part of why: a trained
-causal transformer is far from the symmetric, reversible state those
-rules assume. A factor of three is the most that could be won here,
-and this paper does not win it.
+thirds of training. At a fixed point with strong contraction it costs
+one block instead of $L$, and the saving $3L/(L+2)$ tends to three.
+The measurements locate what stands in the way. First, the direction
+of the task: a causal model carries a current that the reversible
+theory does not describe, and its blocks differentiate with training.
+Second, the contraction: a tied block trained by the ordinary loss
+contracts at $0.7$ to $0.9$, too weakly for the one-application
+gradient. Local learning rules built on the symmetric picture exist
+\cite{Scellier,Hinton} and have not matched back-propagation at scale;
+the same two obstacles apply to them. The tax is therefore still
+uncollected here, with one concrete lead: the symmetric task reaches
+the fixed-point regime without being asked, so that is where a cheap
+backward pass should be tried first, with the contraction rate
+trained as an explicit target.
 
 \subsection{What is not claimed}
 
@@ -1473,10 +1665,14 @@ $\det(U_h^{\!\top}U_{h'})$ for two heads' read subspaces exceeds the
 fluctuation level, they are one node of the graph of
 Section~\ref{sec:graph}. Untested.
 \item \textbf{Pay for transport.} Add the kinetic energy of
-Theorem~\ref{thm:fb} to the loss. The measured path is twice the
-geodesic; a network trained to shorten it would need fewer blocks for
-the same displacement. Untested, and the most direct test of the
-forward\,=\,backward equation.
+Theorem~\ref{thm:fb} to the loss with a small weight. Measured: a
+third of the transport goes at no cost in loss, and the work per block
+evens out. It does not buy a shallower network.
+\item \textbf{Iterate one block to its fixed point, and train the
+contraction.} The route to the backward tax
+(Proposition~\ref{prop:fixed}). Measured here and \emph{not} working
+at depth four on a causal model; the symmetric task is where to try
+next.
 \end{enumerate}
 
 None of these is a hundred-fold saving. On the evidence in this paper
@@ -1571,7 +1767,13 @@ variance (Theorem~\ref{thm:poisson}).
 regularisation: the coefficient of variation of the per-block geodesic
 step, and the ratio of path length to end-to-end distance, both fall
 towards their optimal values $0$ and $1$ as the weight on kinetic
-energy is raised (Corollary~\ref{cor:hopflax}).
+energy is raised (Corollary~\ref{cor:hopflax}). \emph{Tested in
+Section~\ref{sec:energy}: true for a small weight ($0.07\to0.03$ and
+$2.03\to1.81$), and the ratio stalls near $1.45$ at a cost in loss.}
+\item \textbf{Reversibility follows the task.} Attention trained on a
+task with no direction is closer to detailed balance than at
+initialisation; attention trained causally is not.
+\emph{Tested: flux asymmetry $0.23\to0.04$--$0.14$.}
 \item \textbf{Balance.} $W_\ell W_\ell^{\!\top}-W_{\ell+1}^{\!\top}W_{\ell+1}$
 across each linear interface decays at rate $2\gamma$ in training time
 (Proposition~\ref{prop:balance}).
@@ -1596,7 +1798,9 @@ rather than learned, growing with the affordable dimension
 a symmetric Jacobian. Is there a training rule that uses this, in the
 manner of equilibrium propagation \cite{Scellier} or the
 forward-forward algorithm \cite{Hinton}, without their loss of
-accuracy? (vi) Does the equator tax have a measurable analogue in
+accuracy? The one-application gradient of Section~\ref{sec:energy}
+fails at a contraction of $0.7$ to $0.9$; can the contraction be
+trained down without losing the function? (vi) Does the equator tax have a measurable analogue in
 language models, in the form of features whose first appearance in
 training is delayed polynomially in width?
 \end{openq}
@@ -1617,8 +1821,10 @@ of Section~\ref{sec:energy}; its output is
 \texttt{results\_search.json}.
 \item \texttt{exp\_transformer.py} (arguments: mode, seed, steps) ---
 the character-level transformer; modes \texttt{base}, \texttt{grown},
-\texttt{bigram}, \texttt{wd0}; one JSON file per run.
-\item \texttt{make\_figures.py} --- the four figures.
+\texttt{bigram}, \texttt{wd0}, and for the fixed-point experiments
+\texttt{long}, \texttt{kin}$\lambda$, \texttt{tied},
+\texttt{tiedjfb}, \texttt{masked}; one JSON file per run.
+\item \texttt{make\_figures.py} --- the five figures.
 \item \texttt{run\_experiments.sh} --- creates the pinned conda
 environment (\texttt{requirements.txt}) and runs everything.
 \end{itemize}
@@ -1643,6 +1849,7 @@ intersections (22).
 \begin{thebibliography}{99}\small
 \bibitem{Ansuini} A.~Ansuini, A.~Laio, J.~Macke, D.~Zoccolan. Intrinsic dimension of data representations in deep neural networks. \emph{NeurIPS} 2019.
 \bibitem{Arora} S.~Arora, N.~Cohen, E.~Hazan. On the optimization of deep networks: implicit acceleration by overparameterization. \emph{ICML} 2018.
+\bibitem{Bai} S.~Bai, J.~Z.~Kolter, V.~Koltun. Deep equilibrium models. \emph{NeurIPS} 2019.
 \bibitem{BelkinNiyogi} M.~Belkin, P.~Niyogi. Laplacian eigenmaps for dimensionality reduction and data representation. \emph{Neural Computation} 15 (2003).
 \bibitem{BenArous} G.~Ben Arous, R.~Gheissari, A.~Jagannath. Online stochastic gradient descent on non-convex losses from high-dimensional inference. \emph{JMLR} 22 (2021).
 \bibitem{BenamouBrenier} J.-D.~Benamou, Y.~Brenier. A computational fluid mechanics solution to the Monge--Kantorovich mass transfer problem. \emph{Numer.\ Math.} 84 (2000).
@@ -1657,18 +1864,21 @@ intersections (22).
 \bibitem{DamianGaps} A.~Damian, L.~Pillaud-Vivien, J.~D.~Lee, J.~Bruna. Computational-statistical gaps in Gaussian single-index models. \emph{COLT} 2024.
 \bibitem{Dandi} Y.~Dandi, E.~Troiani, L.~Arnaboldi, L.~Pesce, L.~Zdeborov\'a, F.~Krzakala. The benefits of reusing batches for gradient descent in two-layer networks. \emph{ICML} 2024.
 \bibitem{Daniely} A.~Daniely, R.~Frostig, Y.~Singer. Toward deeper understanding of neural networks: the power of initialization and a dual view on expressivity. \emph{NeurIPS} 2016.
+\bibitem{Dehghani} M.~Dehghani, S.~Gouws, O.~Vinyals, J.~Uszkoreit, {\L}.~Kaiser. Universal transformers. \emph{ICLR} 2019.
 \bibitem{DiaconisFreedman} P.~Diaconis, D.~Freedman. A dozen de Finetti-style results in search of a theory. \emph{Ann.\ Inst.\ H.\ Poincar\'e} 23 (1987).
 \bibitem{doCarmoWallach} M.~do Carmo, N.~Wallach. Minimal immersions of spheres into spheres. \emph{Ann.\ of Math.} 93 (1971).
 \bibitem{DuHuLee} S.~Du, W.~Hu, J.~D.~Lee. Algorithmic regularization in learning deep homogeneous models: layers are automatically balanced. \emph{NeurIPS} 2018.
 \bibitem{EHanLi} W.~E, J.~Han, Q.~Li. A mean-field optimal control formulation of deep learning. \emph{Res.\ Math.\ Sci.} 6 (2019).
 \bibitem{EellsSampson} J.~Eells, J.~H.~Sampson. Harmonic mappings of Riemannian manifolds. \emph{Amer.\ J.\ Math.} 86 (1964).
 \bibitem{Federer} H.~Federer. \emph{Geometric Measure Theory}. Springer 1969.
+\bibitem{Fung} S.~W.~Fung, H.~Heaton, Q.~Li, D.~McKenzie, S.~Osher, W.~Yin. JFB: Jacobian-free backpropagation for implicit networks. \emph{AAAI} 2022.
 \bibitem{Geshkovski} B.~Geshkovski, C.~Letrouit, Y.~Polyanskiy, P.~Rigollet. A mathematical perspective on transformers. \emph{Bull.\ Amer.\ Math.\ Soc.} 62 (2025).
 \bibitem{GeshkovskiClusters} B.~Geshkovski, C.~Letrouit, Y.~Polyanskiy, P.~Rigollet. The emergence of clusters in self-attention dynamics. \emph{NeurIPS} 2023.
 \bibitem{Ghorbani} B.~Ghorbani, S.~Mei, T.~Misiakiewicz, A.~Montanari. Linearized two-layers neural networks in high dimension. \emph{Ann.\ Statist.} 49 (2021).
 \bibitem{Harary} F.~Harary. On the notion of balance of a signed graph. \emph{Michigan Math.\ J.} 2 (1953).
 \bibitem{HarveyLawson} R.~Harvey, H.~B.~Lawson. Calibrated geometries. \emph{Acta Math.} 148 (1982).
 \bibitem{Hinton} G.~Hinton. The forward-forward algorithm: some preliminary investigations. arXiv:2212.13345 (2022).
+\bibitem{Hoover} B.~Hoover, Y.~Liang, B.~Pham, R.~Panda, H.~Strobelt, D.~H.~Chau, M.~Zaki, D.~Krotov. Energy transformer. \emph{NeurIPS} 2023.
 \bibitem{Hsiang} W.-Y.~Hsiang. Minimal cones and the spherical Bernstein problem, I. \emph{Ann.\ of Math.} 118 (1983).
 \bibitem{LoRA} E.~Hu et al. LoRA: low-rank adaptation of large language models. \emph{ICLR} 2022.
 \bibitem{LasryLions} J.-M.~Lasry, P.-L.~Lions. Mean field games. \emph{Jpn.\ J.\ Math.} 2 (2007).

@@ -12,6 +12,22 @@ Modes
   grown    coarse-to-fine: width d/4, then d/2, then d, with function-preserving
            growth, at the SAME total FLOP budget as `base`.
   wd0      `base` without weight decay (for the equal-work diagnostic).
+  long     `base` trained four times longer with a cosine learning-rate decay;
+           logs the norm of the full (averaged) gradient and every diagnostic
+           along the way.  Question: do the diagnostics move as the gradient
+           goes to zero?
+  kinLAM   `base` plus LAM times the transport cost  (L/2) sum_l |s_{l+1}-s_l|^2/d
+           (the kinetic energy of the minimal-action theorem).  kin0 = base.
+  tied     ONE block applied L times (a renormalisation step iterated towards
+           its fixed point); the same FLOPs per step as `base`, a quarter of
+           the block parameters.
+  tiedjfb  `tied`, with the backward pass sent through the last application
+           only (earlier applications are treated as constants apart from the
+           skip connection).  Valid exactly at a fixed point; the backward
+           pass then costs one block instead of L.
+  masked   the same network without the causal mask, trained to restore 15% of
+           the characters (a symmetric task).  Question: does attention become
+           reversible when the task has no direction?
 
 Diagnostics on the trained network (and at initialisation)
   step[l]      mean geodesic angle a token moves on the sphere in block l
@@ -20,6 +36,14 @@ Diagnostics on the trained network (and at initialisation)
                the head's degree spectrum (Section 4 of the paper)
   pr[l]        participation-ratio dimension of the residual stream
   asym[l,h]    antisymmetric share of the head's kernel Q^T K (0 = reversible)
+  turn[l]      cosine between the displacements of consecutive blocks
+               (1 = straight on, 0 = each block moves in a fresh direction)
+  drop[l]      validation loss with block l removed
+  beyond[k]    (tied only) angle moved by applications L+1..2L of the block, and
+               `beyond_loss`, the loss read out after 2L applications: at a
+               fixed point the first is zero and the second equals the loss
+  flux[l]      (masked only) antisymmetric share of the stationary probability
+               flux pi_i A_ij of the attention chain itself (0 = detailed balance)
 
 Usage: python exp_transformer.py MODE SEED [STEPS]
 Dependencies: numpy, torch.
@@ -50,26 +74,34 @@ def sphere(x):
     return x * (math.sqrt(x.shape[-1]) / x.norm(dim=-1, keepdim=True).clamp_min(1e-6))
 
 class Net(torch.nn.Module):
-    def __init__(self, V, d, gen):
+    def __init__(self, V, d, gen, causal=True, tie=False, jfb=False):
         super().__init__()
+        self.tie, self.jfb = tie, jfb
+        nb = 1 if tie else L
         self.V, self.d = V, d
         r = lambda *s, sc: torch.nn.Parameter(torch.randn(*s, generator=gen) * sc)
         self.emb = r(V, d, sc=1.0)
         self.pos = r(T, d, sc=0.5)
-        self.Q = torch.nn.ParameterList([r(d, d, sc=d ** -0.5) for _ in range(L)])   # [out, in]; heads slice `out`
-        self.K = torch.nn.ParameterList([r(d, d, sc=d ** -0.5) for _ in range(L)])
-        self.Vv = torch.nn.ParameterList([r(d, d, sc=d ** -0.5) for _ in range(L)])
-        self.O = torch.nn.ParameterList([r(d, d, sc=0.2 * d ** -0.5) for _ in range(L)])
-        self.W1 = torch.nn.ParameterList([r(4 * d, d, sc=d ** -0.5) for _ in range(L)])
-        self.W2 = torch.nn.ParameterList([r(d, 4 * d, sc=0.2 * (4 * d) ** -0.5) for _ in range(L)])
+        self.Q = torch.nn.ParameterList([r(d, d, sc=d ** -0.5) for _ in range(nb)])   # [out, in]; heads slice `out`
+        self.K = torch.nn.ParameterList([r(d, d, sc=d ** -0.5) for _ in range(nb)])
+        self.Vv = torch.nn.ParameterList([r(d, d, sc=d ** -0.5) for _ in range(nb)])
+        self.O = torch.nn.ParameterList([r(d, d, sc=0.2 * d ** -0.5) for _ in range(nb)])
+        self.W1 = torch.nn.ParameterList([r(4 * d, d, sc=d ** -0.5) for _ in range(nb)])
+        self.W2 = torch.nn.ParameterList([r(d, 4 * d, sc=0.2 * (4 * d) ** -0.5) for _ in range(nb)])
         self.U = r(V, d, sc=d ** -0.5)
-        self.register_buffer("mask", torch.tril(torch.ones(T, T)).bool())
+        self.causal = causal
+        self.register_buffer("mask", (torch.tril(torch.ones(T, T)) if causal else torch.ones(T, T)).bool())
 
-    def forward(self, idx, diag=False):
+    def forward(self, idx, diag=False, skip=None, iters=None):
         B, n = idx.shape; d, dh = self.d, self.d // H
         x = self.emb[idx] + self.pos[:n]
-        states, logit_var = [sphere(x)], []
-        for l in range(L):
+        states, logit_var, self.flux = [sphere(x)], [], []
+        n_it = iters or L
+        for it_ in range(n_it):
+            l = 0 if self.tie else it_
+            if it_ == skip:
+                states.append(sphere(x)); continue
+            x_in, last = x, it_ == n_it - 1
             s = sphere(x)
             q = (s @ self.Q[l].T).view(B, n, H, dh).transpose(1, 2)
             k = (s @ self.K[l].T).view(B, n, H, dh).transpose(1, 2)
@@ -82,8 +114,18 @@ class Net(torch.nn.Module):
                 var = (((att - mu[..., None]) ** 2) * m).sum(-1) / (cntk - 1)
                 logit_var.append(var[:, :, n // 2:].mean(dim=(0, 2)))
             att = att.masked_fill(~self.mask[:n, :n], float("-inf")).softmax(-1)
+            if diag and not self.causal:               # detailed balance of the chain: is pi_i A_ij symmetric?
+                with torch.no_grad():
+                    pi = torch.full(att.shape[:-1], 1.0 / n)
+                    for _ in range(200):
+                        pi = (pi[..., None, :] @ att).squeeze(-2)
+                    Fx = pi[..., None] * att
+                    self.flux.append((((Fx - Fx.transpose(-1, -2)) / 2).pow(2).sum((-1, -2))
+                                      / Fx.pow(2).sum((-1, -2))).mean().item())
             x = x + (att @ v).transpose(1, 2).reshape(B, n, d) @ self.O[l].T
             x = x + F.gelu(sphere(x) @ self.W1[l].T) @ self.W2[l].T
+            if self.jfb and self.training and not last:
+                x = x_in + (x - x_in).detach()         # keep the skip path, drop this application's Jacobian
             states.append(sphere(x))
         out = sphere(x) @ self.U.T
         return (out, states, logit_var) if diag else out
@@ -123,21 +165,51 @@ def batches(data, gen):
         ix = torch.randint(0, len(data) - T - 1, (BATCH,), generator=gen)
         yield torch.stack([data[i:i + T] for i in ix]), torch.stack([data[i + 1:i + T + 1] for i in ix])
 
+def masked_loss(net, x, g, skip=None):
+    """Restore 15% of the characters; the last vocabulary slot is the blank."""
+    m = torch.rand(x.shape, generator=g) < 0.15
+    lo = net(x.masked_fill(m, net.V - 1), skip=skip)
+    return F.cross_entropy(lo[m], x[m])
+
 @torch.no_grad()
-def evaluate(net, val, table):
+def evaluate(net, val, table, skip=None):
     g = torch.Generator().manual_seed(1234); tot = 0.0
     it = batches(val, g)
     for _ in range(20):
         x, y = next(it)
-        lo = net(x) + (table[x] if table is not None else 0)
+        if not net.causal:
+            tot += masked_loss(net, x, g, skip).item(); continue
+        lo = net(x, skip=skip) + (table[x] if table is not None else 0)
         tot += F.cross_entropy(lo.view(-1, net.V), y.view(-1)).item()
     return tot / 20
 
+def kinetic(states):
+    """(L/2) sum_l |s_{l+1}-s_l|^2 / d : the discrete  (1/2) int |v|^2 dt  with dt = 1/L."""
+    return 0.5 * L * sum(((states[l + 1] - states[l]) ** 2).sum(-1).mean() / states[0].shape[-1] for l in range(L))
+
+def full_gradient(net, data, table):
+    """Norm of the gradient averaged over 16 fixed batches, and the weight norm."""
+    g = torch.Generator().manual_seed(4321); it = batches(data, g)
+    acc = [torch.zeros_like(p) for p in net.parameters()]
+    for _ in range(16):
+        x, y = next(it)
+        loss = masked_loss(net, x, g) if not net.causal else F.cross_entropy(
+            (net(x) + (table[x] if table is not None else 0)).view(-1, net.V), y.view(-1))
+        for a, gr in zip(acc, torch.autograd.grad(loss, list(net.parameters()))):
+            a += gr / 16
+    gn = math.sqrt(sum((a ** 2).sum().item() for a in acc))
+    wn = math.sqrt(sum((p ** 2).sum().item() for p in net.parameters()))
+    return gn, wn
+
 @torch.no_grad()
-def diagnostics(net, val):
+def diagnostics(net, val, table=None, drop=False):
     g = torch.Generator().manual_seed(99)
     x, _ = next(batches(val, g))
+    if not net.causal:
+        x = x.masked_fill(torch.rand(x.shape, generator=g) < 0.15, net.V - 1)
     _, st, lv = net(x, diag=True)
+    flux = list(net.flux)
+    bl = (lambda l: 0) if net.tie else (lambda l: l)
     cos = lambda a, b: (a * b).sum(-1) / net.d
     ang = lambda a, b: torch.acos(cos(a, b).clamp(-1, 1))
     step = [ang(st[l], st[l + 1]).mean().item() for l in range(L)]
@@ -155,16 +227,30 @@ def diagnostics(net, val):
         row = []
         for hh in range(H):
             sl = slice(hh * dh, (hh + 1) * dh)
-            Bm = net.Q[l][sl].T @ net.K[l][sl]
+            Bm = net.Q[bl(l)][sl].T @ net.K[bl(l)][sl]
             row.append((((Bm - Bm.T) / 2).norm() ** 2 / Bm.norm() ** 2).item())
         asym.append(row)
-    return {"asym": asym, "step": step, "straight": straight, "end_to_end": total.mean().item(),
+    dl = [st[l + 1] - st[l] for l in range(L)]
+    turn = [F.cosine_similarity(dl[l], dl[l + 1], dim=-1).mean().item() for l in range(L - 1)]
+    extra = {"turn": turn, "flux": flux}
+    if net.tie:
+        lo2, st2, _ = net(x, diag=True, iters=2 * L)
+        extra["beyond"] = [ang(st2[k], st2[k + 1]).mean().item() for k in range(L, 2 * L)]
+        g2 = torch.Generator().manual_seed(1234); tot = 0.0; it2 = batches(val, g2)
+        for _ in range(20):
+            xx, yy = next(it2)
+            tot += F.cross_entropy(net(xx, iters=2 * L).view(-1, net.V), yy.view(-1)).item()
+        extra["beyond_loss"] = tot / 20
+    if drop:
+        extra["drop"] = [evaluate(net, val, table, skip=l) for l in range(L)]
+    return {**extra, "asym": asym, "step": step, "straight": straight, "end_to_end": total.mean().item(),
             "beta2": [v.tolist() for v in lv], "pr": pr}
 
 def main():
     mode, seed = sys.argv[1], int(sys.argv[2])
     steps = int(sys.argv[3]) if len(sys.argv) > 3 else 4000
-    torch.manual_seed(seed); torch.set_num_threads(3)
+    import os
+    torch.manual_seed(seed); torch.set_num_threads(int(os.environ.get("THREADS", "3")))
     gen = torch.Generator().manual_seed(seed)
     train, val, V = load()
     table = None
@@ -172,28 +258,45 @@ def main():
         C = torch.zeros(V, V); C.index_put_((train[:-1], train[1:]), torch.ones(len(train) - 1), accumulate=True)
         table = torch.log((C + 0.1) / (C.sum(1, keepdim=True) + 0.1 * V))
     wd = 0.0 if mode == "wd0" else 0.1
+    lam = float(mode[3:]) if mode.startswith("kin") else 0.0
+    causal = mode != "masked"
+    Vn = V if causal else V + 1                         # one extra symbol: the blank
+    track = []                                          # long: (flops, full-gradient norm, weight norm, diagnostics)
     budget = steps * cost(D, V)                         # FLOP budget, identical for every mode
     stages = [(D, 1.0)] if mode != "grown" else [(D // 4, 0.10), (D // 2, 0.20), (D, 0.70)]
     net, log, spent, it, t0 = None, [], 0.0, batches(train, gen), time.time()
     out = {"mode": mode, "seed": seed, "steps": steps, "V": V, "budget": budget}
     for d, frac in stages:
-        net = Net(V, d, gen) if net is None else grow(net, d, gen)
+        net = Net(Vn, d, gen, causal, tie=mode.startswith("tied"), jfb=mode == "tiedjfb") if net is None else grow(net, d, gen)
         if "init" not in out:
             out["init"] = diagnostics(net, val)
         opt = torch.optim.AdamW(net.parameters(), lr=LR, weight_decay=wd, betas=(0.9, 0.98))
         n_stage = int(round(frac * budget / cost(d, V)))
         log.append({"flops": spent / budget, "val": evaluate(net, val, table), "d": d})
         for i in range(n_stage):
-            for gp in opt.param_groups: gp["lr"] = LR * min(1.0, (i + 1) / WARM)
+            decay = 0.5 * (1 + math.cos(math.pi * i / n_stage)) if mode == "long" else 1.0
+            for gp in opt.param_groups: gp["lr"] = LR * min(1.0, (i + 1) / WARM) * decay
             x, y = next(it)
-            lo = net(x) + (table[x] if table is not None else 0)
-            loss = F.cross_entropy(lo.view(-1, V), y.view(-1))
+            if not causal:
+                loss = masked_loss(net, x, gen)
+            elif lam > 0:
+                lo, st, _ = net(x, diag=True)
+                loss = F.cross_entropy(lo.view(-1, V), y.view(-1)) + lam * kinetic(st)
+            else:
+                lo = net(x) + (table[x] if table is not None else 0)
+                loss = F.cross_entropy(lo.view(-1, V), y.view(-1))
             opt.zero_grad(set_to_none=True); loss.backward(); opt.step()
             spent += cost(d, V)
             if (i + 1) % max(1, n_stage // 20) == 0:
                 log.append({"flops": spent / budget, "val": evaluate(net, val, table), "d": d})
+                if mode == "long":
+                    gn, wn = full_gradient(net, train, table)
+                    track.append({**diagnostics(net, val), "at": i + 1, "val": log[-1]["val"],
+                                  "train": evaluate(net, train, table), "grad": gn, "weight": wn})
+                    print(f"long {i+1}: val {log[-1]['val']:.4f} grad {gn:.4f} straight {track[-1]['straight']:.3f}", flush=True)
         print(f"{mode} seed {seed} d={d}: {n_stage} steps, val {log[-1]['val']:.4f}, {time.time()-t0:.0f}s", flush=True)
-    out["log"] = log; out["final"] = log[-1]["val"]; out["trained"] = diagnostics(net, val)
+    out["log"] = log; out["final"] = log[-1]["val"]; out["trained"] = diagnostics(net, val, table, drop=True)
+    out["track"] = track
     out["seconds"] = time.time() - t0
     json.dump(out, open(f"run_{mode}_{seed}.json", "w"))
 
