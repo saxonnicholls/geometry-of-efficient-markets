@@ -1,4 +1,4 @@
-"""make_figures.py -- the five figures of "Intelligence as a Forest of Minimal
+"""make_figures.py -- the six figures of "Intelligence as a Forest of Minimal
 Surfaces". Reads results_search.json and run_*.json; everything else is
 computed here. Dependencies: numpy, scipy, matplotlib."""
 import glob, json, math
@@ -144,4 +144,33 @@ if by("tied") and by("masked") and by("kin0"):
     ax[2].set_ylabel("antisymmetric share of the flux $\\pi_iA_{ij}$")
     ax[2].set_title("Detailed balance, no direction"); ax[2].legend(fontsize=8)
 fig.tight_layout(); fig.savefig("figures/fig5_fixed_point.pdf"); fig.savefig("figures/fig5_fixed_point.png", dpi=200); plt.close(fig)
+# ------------------------------------------------------------------ figure 6
+ld = lambda pat: [json.load(open(f)) for f in sorted(glob.glob(pat))]
+full, j20, j48 = ld("run_rg+K8_?.json"), ld("run_rg+K8+jfb_?.json"), ld("run_rg+K8+jfb@4800_?.json")
+fig, ax = plt.subplots(1, 3, figsize=(10.5, 3.1))
+if full and j48:
+    for rs, c, lab in ((full, INK, "full backward"), (j48, C1, "one-application backward")):
+        st = np.mean([r["trained"]["step"] for r in rs], 0); bd = np.mean([r["trained"]["beyond"] for r in rs], 0)
+        ax[0].plot(range(1, 9), st, "o-", color=c, ms=4, lw=1.2, label=lab)
+        ax[0].plot(range(8, 17), np.r_[st[-1], bd], "o--", color=c, ms=3, lw=0.9)
+    ax[0].set_yscale("log"); ax[0].set_xticks(range(2, 17, 2)); ax[0].set_xlabel("application of the step"); ax[0].set_ylabel("geodesic step (radians)")
+    ax[0].set_title("With the rescaling: a fixed point"); ax[0].legend(fontsize=8)
+    def arith(rs, units):
+        g = np.linspace(0.05, 1, 60) * units
+        return g, np.mean([np.interp(g, [e["flops"] * units for e in r["log"]], [e["val"] for e in r["log"]]) for r in rs], 0)
+    for rs, units, c, lab in ((b0, 24000, C3, "four separate blocks"), (full, 48000, INK, "$K=8$, full backward"),
+                              (j48, 48000, C1, "$K=8$, one-application backward")):
+        g, v = arith(rs, units); ax[1].plot(g / 1000, v, color=c, lw=1.3, label=lab)
+    ax[1].set_ylim(1.45, 2.6); ax[1].set_xlabel("arithmetic (thousands of block-forward units)")
+    ax[1].set_ylabel("validation loss (nats/char)"); ax[1].set_title("Causal task: loss against arithmetic"); ax[1].legend(fontsize=7.5, loc="upper right")
+    Ks, ls = [], []
+    for K, stp in ((2, 6000), (3, 4800), (4, 4000), (6, 3000)):
+        rs = ld(f"run_rg+K{K}+jfb@{stp}_?.json")
+        if rs: Ks.append(K); ls.append(np.mean([r["final"] for r in rs]))
+    Ks.append(8); ls.append(np.mean([np.interp(0.5, [e["flops"] for e in r["log"]], [e["val"] for e in r["log"]]) for r in j48]))
+    ax[2].plot(Ks, ls, "o-", color=C1, ms=5, lw=1.2, label="one block, one-application backward")
+    ax[2].axhline(np.mean([r["final"] for r in b0]), color=C3, lw=1.2, label="four separate blocks")
+    ax[2].set_ylim(1.45, 1.85); ax[2].set_xticks(Ks); ax[2].set_xlabel("applications $K$")
+    ax[2].set_ylabel("validation loss (nats/char)"); ax[2].set_title("Same arithmetic (24,000 units)"); ax[2].legend(fontsize=8)
+fig.tight_layout(); fig.savefig("figures/fig6_rg_step.pdf"); fig.savefig("figures/fig6_rg_step.png", dpi=200); plt.close(fig)
 print("figures written")

@@ -25,6 +25,18 @@ Modes
            only (earlier applications are treated as constants apart from the
            skip connection).  Valid exactly at a fixed point; the backward
            pass then costs one block instead of L.
+  A+B+...  the renormalisation step proper.  Flags joined by `+`:
+             rg      s -> sphere(block(s + u)): one tied block, the stream
+                     renormalised after every application and the embedding u
+                     injected each time (without the renormalisation the norm
+                     of the stream grows and the angle steps shrink for that
+                     reason alone)
+             K<n>    number of applications (default 8)
+             masked  the symmetric task instead of next-character prediction
+             jfb     backward through the last application only
+             jr<w>   plus w times a Hutchinson estimate of |J^T v|^2/|v|^2,
+                     J the Jacobian of the step: the contraction as a target
+           e.g.  masked+rg+K8+jfb+jr1
   masked   the same network without the causal mask, trained to restore 15% of
            the characters (a symmetric task).  Question: does attention become
            reversible when the task has no direction?
@@ -42,18 +54,21 @@ Diagnostics on the trained network (and at initialisation)
   beyond[k]    (tied only) angle moved by applications L+1..2L of the block, and
                `beyond_loss`, the loss read out after 2L applications: at a
                fixed point the first is zero and the second equals the loss
+  norm[l]      |x|/sqrt(d) of the un-normalised stream at each depth
+  gain, sigma  (rg only) typical and largest singular value of the Jacobian of
+               the step at the last state: the contraction rate itself
   flux[l]      (masked only) antisymmetric share of the stationary probability
                flux pi_i A_ij of the attention chain itself (0 = detailed balance)
 
 Usage: python exp_transformer.py MODE SEED [STEPS]
 Dependencies: numpy, torch.
 """
-import glob, json, math, sys, time
+import glob, json, math, os, sys, time
 import numpy as np
 import torch
 import torch.nn.functional as F
 
-T, L, H, D = 64, 4, 4, 128
+T, L, H, D = 64, 4, 4, int(os.environ.get("WIDTH", "128"))   # WIDTH=256: the equal-parameter fixed-point runs
 BATCH, LR, WARM = 32, 1e-3, 100
 
 def load():
@@ -74,16 +89,17 @@ def sphere(x):
     return x * (math.sqrt(x.shape[-1]) / x.norm(dim=-1, keepdim=True).clamp_min(1e-6))
 
 class Net(torch.nn.Module):
-    def __init__(self, V, d, gen, causal=True, tie=False, jfb=False):
+    def __init__(self, V, d, gen, causal=True, tie=False, jfb=False, rg=False, K=None):
         super().__init__()
-        self.tie, self.jfb = tie, jfb
+        self.tie, self.jfb, self.rg, self.K = tie or rg, jfb, rg, K or L
+        tie = self.tie
         nb = 1 if tie else L
         self.V, self.d = V, d
         r = lambda *s, sc: torch.nn.Parameter(torch.randn(*s, generator=gen) * sc)
         self.emb = r(V, d, sc=1.0)
         self.pos = r(T, d, sc=0.5)
         self.Q = torch.nn.ParameterList([r(d, d, sc=d ** -0.5) for _ in range(nb)])   # [out, in]; heads slice `out`
-        self.K = torch.nn.ParameterList([r(d, d, sc=d ** -0.5) for _ in range(nb)])
+        self.K_ = torch.nn.ParameterList([r(d, d, sc=d ** -0.5) for _ in range(nb)])
         self.Vv = torch.nn.ParameterList([r(d, d, sc=d ** -0.5) for _ in range(nb)])
         self.O = torch.nn.ParameterList([r(d, d, sc=0.2 * d ** -0.5) for _ in range(nb)])
         self.W1 = torch.nn.ParameterList([r(4 * d, d, sc=d ** -0.5) for _ in range(nb)])
@@ -92,41 +108,70 @@ class Net(torch.nn.Module):
         self.causal = causal
         self.register_buffer("mask", (torch.tril(torch.ones(T, T)) if causal else torch.ones(T, T)).bool())
 
+    def block(self, x, l, diag, logit_var):
+        B, n, d = x.shape; dh = d // H
+        s = sphere(x)
+        q = (s @ self.Q[l].T).view(B, n, H, dh).transpose(1, 2)
+        k = (s @ self.K_[l].T).view(B, n, H, dh).transpose(1, 2)
+        v = (s @ self.Vv[l].T).view(B, n, H, dh).transpose(1, 2)
+        att = q @ k.transpose(-1, -2) / math.sqrt(dh)
+        if diag:                                       # variance of the logits over the visible keys, per head
+            m = self.mask[:n, :n]
+            cntk = m.sum(-1).clamp_min(2)
+            mu = (att * m).sum(-1) / cntk
+            var = (((att - mu[..., None]) ** 2) * m).sum(-1) / (cntk - 1)
+            logit_var.append(var[:, :, n // 2:].mean(dim=(0, 2)))
+        att = att.masked_fill(~self.mask[:n, :n], float("-inf")).softmax(-1)
+        if diag and not self.causal:                   # detailed balance of the chain: is pi_i A_ij symmetric?
+            with torch.no_grad():
+                pi = torch.full(att.shape[:-1], 1.0 / n)
+                for _ in range(200):
+                    pi = (pi[..., None, :] @ att).squeeze(-2)
+                Fx = pi[..., None] * att
+                self.flux.append((((Fx - Fx.transpose(-1, -2)) / 2).pow(2).sum((-1, -2))
+                                  / Fx.pow(2).sum((-1, -2))).mean().item())
+        x = x + (att @ v).transpose(1, 2).reshape(B, n, d) @ self.O[l].T
+        return x + F.gelu(sphere(x) @ self.W1[l].T) @ self.W2[l].T
+
+    def phi(self, s, u):
+        """One renormalisation step: inject the input, apply the block, rescale to the sphere."""
+        return sphere(self.block(s + u, 0, False, []))
+
+    def forward_rg(self, idx, diag, iters):
+        u = self.emb[idx] + self.pos[:idx.shape[1]]
+        s = torch.zeros_like(u)
+        states, logit_var, self.flux, self.norms = [sphere(u)], [], [], []
+        n_it = iters or self.K
+        for k in range(n_it):
+            last = k == n_it - 1
+            if self.jfb and not last and not diag:
+                with torch.no_grad():
+                    s = sphere(self.block(s + u, 0, False, logit_var))
+            else:
+                if last: self.s_prev, self.u = s.detach(), u
+                s = sphere(self.block(s + u, 0, diag, logit_var))
+            states.append(s)
+        out = s @ self.U.T
+        return (out, states, logit_var) if diag else out
+
     def forward(self, idx, diag=False, skip=None, iters=None):
-        B, n = idx.shape; d, dh = self.d, self.d // H
+        if self.rg:
+            return self.forward_rg(idx, diag, iters)
+        B, n = idx.shape; d = self.d
         x = self.emb[idx] + self.pos[:n]
         states, logit_var, self.flux = [sphere(x)], [], []
+        self.norms = [(x.norm(dim=-1).mean() / math.sqrt(d)).item()] if diag else []
         n_it = iters or L
         for it_ in range(n_it):
             l = 0 if self.tie else it_
             if it_ == skip:
                 states.append(sphere(x)); continue
             x_in, last = x, it_ == n_it - 1
-            s = sphere(x)
-            q = (s @ self.Q[l].T).view(B, n, H, dh).transpose(1, 2)
-            k = (s @ self.K[l].T).view(B, n, H, dh).transpose(1, 2)
-            v = (s @ self.Vv[l].T).view(B, n, H, dh).transpose(1, 2)
-            att = q @ k.transpose(-1, -2) / math.sqrt(dh)
-            if diag:                                   # variance of the logits over the visible keys, per head
-                m = self.mask[:n, :n]
-                cntk = m.sum(-1).clamp_min(2)
-                mu = (att * m).sum(-1) / cntk
-                var = (((att - mu[..., None]) ** 2) * m).sum(-1) / (cntk - 1)
-                logit_var.append(var[:, :, n // 2:].mean(dim=(0, 2)))
-            att = att.masked_fill(~self.mask[:n, :n], float("-inf")).softmax(-1)
-            if diag and not self.causal:               # detailed balance of the chain: is pi_i A_ij symmetric?
-                with torch.no_grad():
-                    pi = torch.full(att.shape[:-1], 1.0 / n)
-                    for _ in range(200):
-                        pi = (pi[..., None, :] @ att).squeeze(-2)
-                    Fx = pi[..., None] * att
-                    self.flux.append((((Fx - Fx.transpose(-1, -2)) / 2).pow(2).sum((-1, -2))
-                                      / Fx.pow(2).sum((-1, -2))).mean().item())
-            x = x + (att @ v).transpose(1, 2).reshape(B, n, d) @ self.O[l].T
-            x = x + F.gelu(sphere(x) @ self.W1[l].T) @ self.W2[l].T
+            x = self.block(x, l, diag, logit_var)
             if self.jfb and self.training and not last:
                 x = x_in + (x - x_in).detach()         # keep the skip path, drop this application's Jacobian
             states.append(sphere(x))
+            if diag: self.norms.append((x.norm(dim=-1).mean() / math.sqrt(d)).item())
         out = sphere(x) @ self.U.T
         return (out, states, logit_var) if diag else out
 
@@ -146,7 +191,7 @@ def grow(net, d1, gen):
         new.pos.zero_(); new.pos[:, :d0] = net.pos
         new.U.copy_(rnd(V, d1, sc=d1 ** -0.5)); new.U[:, :d0] = net.U / r
         for l in range(L):
-            for name, scale, zero_new_rows in (("Q", r ** -0.5, True), ("K", r ** -0.5, False), ("Vv", 1 / r, False)):
+            for name, scale, zero_new_rows in (("Q", r ** -0.5, True), ("K_", r ** -0.5, False), ("Vv", 1 / r, False)):
                 W = getattr(new, name)[l]
                 W.copy_(rnd(d1, d1, sc=d1 ** -0.5))
                 if zero_new_rows:
@@ -183,6 +228,13 @@ def evaluate(net, val, table, skip=None):
         tot += F.cross_entropy(lo.view(-1, net.V), y.view(-1)).item()
     return tot / 20
 
+def jac_penalty(net):
+    """Hutchinson estimate of |J^T v|^2/|v|^2 for the last renormalisation step."""
+    s = net.s_prev.clone().requires_grad_(True)
+    out = net.phi(s, net.u.detach()); v = torch.randn_like(out)
+    (gr,) = torch.autograd.grad((out * v).sum(), s, create_graph=True)
+    return gr.pow(2).sum() / v.pow(2).sum()
+
 def kinetic(states):
     """(L/2) sum_l |s_{l+1}-s_l|^2 / d : the discrete  (1/2) int |v|^2 dt  with dt = 1/L."""
     return 0.5 * L * sum(((states[l + 1] - states[l]) ** 2).sum(-1).mean() / states[0].shape[-1] for l in range(L))
@@ -212,9 +264,10 @@ def diagnostics(net, val, table=None, drop=False):
     bl = (lambda l: 0) if net.tie else (lambda l: l)
     cos = lambda a, b: (a * b).sum(-1) / net.d
     ang = lambda a, b: torch.acos(cos(a, b).clamp(-1, 1))
-    step = [ang(st[l], st[l + 1]).mean().item() for l in range(L)]
+    nS = len(st) - 1
+    step = [ang(st[l], st[l + 1]).mean().item() for l in range(nS)]
     total = ang(st[0], st[-1])
-    straight = (sum(ang(st[l], st[l + 1]) for l in range(L)) / total.clamp_min(1e-6)).mean().item()
+    straight = (sum(ang(st[l], st[l + 1]) for l in range(nS)) / total.clamp_min(1e-6)).mean().item()
     pr = []
     for s in st:
         z = s.reshape(-1, net.d); z = z - z.mean(0)
@@ -223,17 +276,32 @@ def diagnostics(net, val, table=None, drop=False):
     # reversibility of each head: B = Q_h^T K_h; a = |antisymmetric part|^2 / |B|^2
     # (0 = symmetric kernel = reversible attention chain, 1/2 = random, 1 = pure rotation)
     dh = net.d // H; asym = []
-    for l in range(L):
+    for l in range(len(net.Q) if net.rg else L):
         row = []
         for hh in range(H):
             sl = slice(hh * dh, (hh + 1) * dh)
-            Bm = net.Q[bl(l)][sl].T @ net.K[bl(l)][sl]
+            Bm = net.Q[bl(l)][sl].T @ net.K_[bl(l)][sl]
             row.append((((Bm - Bm.T) / 2).norm() ** 2 / Bm.norm() ** 2).item())
         asym.append(row)
-    dl = [st[l + 1] - st[l] for l in range(L)]
-    turn = [F.cosine_similarity(dl[l], dl[l + 1], dim=-1).mean().item() for l in range(L - 1)]
-    extra = {"turn": turn, "flux": flux}
-    if net.tie:
+    dl = [st[l + 1] - st[l] for l in range(nS)]
+    turn = [F.cosine_similarity(dl[l], dl[l + 1], dim=-1).mean().item() for l in range(nS - 1)]
+    extra = {"turn": turn, "flux": flux, "norm": list(net.norms)}
+    if net.rg:
+        K0 = net.K; _, st2, _ = net(x, diag=True, iters=2 * K0)
+        extra["beyond"] = [ang(st2[k], st2[k + 1]).mean().item() for k in range(K0, 2 * K0)]
+        net.K = 2 * K0; extra["beyond_loss"] = evaluate(net, val, table); net.K = K0
+        with torch.enable_grad():                       # the contraction rate itself
+            net(x); u0 = net.u.detach(); s0 = st[-1].detach(); f = lambda z: net.phi(z, u0)
+            jvp, vjp = torch.autograd.functional.jvp, torch.autograd.functional.vjp
+            gains = []
+            for _ in range(4):
+                v = torch.randn(s0.shape, generator=g)
+                gains.append((jvp(f, s0, v)[1].norm() / v.norm()).item())
+            v = torch.randn(s0.shape, generator=g)
+            for _ in range(15):
+                v = vjp(f, s0, jvp(f, s0, v)[1])[1]; v = v / v.norm()
+            extra["gain"] = float(np.mean(gains)); extra["sigma"] = (jvp(f, s0, v)[1].norm() / v.norm()).item()
+    elif net.tie:
         lo2, st2, _ = net(x, diag=True, iters=2 * L)
         extra["beyond"] = [ang(st2[k], st2[k + 1]).mean().item() for k in range(L, 2 * L)]
         g2 = torch.Generator().manual_seed(1234); tot = 0.0; it2 = batches(val, g2)
@@ -241,7 +309,7 @@ def diagnostics(net, val, table=None, drop=False):
             xx, yy = next(it2)
             tot += F.cross_entropy(net(xx, iters=2 * L).view(-1, net.V), yy.view(-1)).item()
         extra["beyond_loss"] = tot / 20
-    if drop:
+    if drop and not net.rg:
         extra["drop"] = [evaluate(net, val, table, skip=l) for l in range(L)]
     return {**extra, "asym": asym, "step": step, "straight": straight, "end_to_end": total.mean().item(),
             "beta2": [v.tolist() for v in lv], "pr": pr}
@@ -259,7 +327,11 @@ def main():
         table = torch.log((C + 0.1) / (C.sum(1, keepdim=True) + 0.1 * V))
     wd = 0.0 if mode == "wd0" else 0.1
     lam = float(mode[3:]) if mode.startswith("kin") else 0.0
-    causal = mode != "masked"
+    flags = mode.split("+")
+    causal = "masked" not in flags
+    rg = "rg" in flags
+    Kapp = next((int(f[1:]) for f in flags if f[:1] == "K" and f[1:].isdigit()), 8)
+    jr = next((float(f[2:]) for f in flags if f[:2] == "jr"), 0.0)
     Vn = V if causal else V + 1                         # one extra symbol: the blank
     track = []                                          # long: (flops, full-gradient norm, weight norm, diagnostics)
     budget = steps * cost(D, V)                         # FLOP budget, identical for every mode
@@ -267,7 +339,8 @@ def main():
     net, log, spent, it, t0 = None, [], 0.0, batches(train, gen), time.time()
     out = {"mode": mode, "seed": seed, "steps": steps, "V": V, "budget": budget}
     for d, frac in stages:
-        net = Net(Vn, d, gen, causal, tie=mode.startswith("tied"), jfb=mode == "tiedjfb") if net is None else grow(net, d, gen)
+        net = Net(Vn, d, gen, causal, tie=mode.startswith("tied"), jfb=mode == "tiedjfb" or "jfb" in flags,
+                  rg=rg, K=Kapp) if net is None else grow(net, d, gen)
         if "init" not in out:
             out["init"] = diagnostics(net, val)
         opt = torch.optim.AdamW(net.parameters(), lr=LR, weight_decay=wd, betas=(0.9, 0.98))
@@ -285,6 +358,8 @@ def main():
             else:
                 lo = net(x) + (table[x] if table is not None else 0)
                 loss = F.cross_entropy(lo.view(-1, V), y.view(-1))
+            if jr > 0:
+                loss = loss + jr * jac_penalty(net)
             opt.zero_grad(set_to_none=True); loss.backward(); opt.step()
             spent += cost(d, V)
             if (i + 1) % max(1, n_stage // 20) == 0:

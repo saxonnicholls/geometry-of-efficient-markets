@@ -49,8 +49,8 @@ are hypotheses, and it records the ideas that did not survive.
 | `stokes_sphere.tex`, `.pdf`, `.md` | the paper |
 | `stokes_sphere_checks.py` | 53 numerical checks (numpy, scipy) |
 | `exp_search_phase.py` | SGD from the equator vs one Stokes integral, single-index model |
-| `exp_transformer.py` | character-level transformer on `../papers/*.md`: base / grown / bigram / wd0, and the fixed-point experiments long / kinλ / tied / tiedjfb / masked |
-| `make_figures.py` | the five figures |
+| `exp_transformer.py` | character-level transformer on `../papers/*.md`: base / grown / bigram / wd0, and the fixed-point experiments long / kinλ / tied / tiedjfb / masked, and the renormalisation step as `+`-joined flags (rg, K8, jfb, jr1, masked) |
+| `make_figures.py` | the six figures |
 | `run_experiments.sh`, `requirements.txt` | pinned conda env `stokes-sphere`; runs everything |
 | `results_search.json`, `run_*.json` | measured results |
 

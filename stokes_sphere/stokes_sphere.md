@@ -8,7 +8,7 @@ Saxon Nicholls · December 2026
 
 **Abstract.**
 
-Almost all of a high-dimensional sphere lies within $`d^{-1/2}`$ of any equator. This paper turns that one fact into a working calculus and asks what it says about the cost of training a transformer. On the sphere $`\mathbb{S}^{d-1}(\sqrt d)`$, where normalisation layers put every token, the Laplace–Beltrami operator is *exactly* $`\Delta_{\mathbb{S}}=\mathcal{L}-\tfrac1d\,\mathsf{E}(\mathsf{E}-2)`$: the Ornstein–Uhlenbeck operator plus a single $`1/d`$ correction built from the Euler operator. Everything else follows from that line. Stokes’ theorem on a cap becomes Stein’s lemma with a boundary term; every Taylor series becomes a Stokes integral (the Hermite coefficients of $`f`$ are the Taylor coefficients of its spherical average, and each integration by parts raises the dimension of the sphere by two); a smooth activation at $`d=784`$ is linear to four digits; and the softmax kernel $`e^{\beta u}`$ has a *Poisson$`(\beta^2)`$* spectrum over polynomial degree, so the inverse temperature of an attention head is the square root of the degree it computes. We then write training as a pair of flows — the forward transport of the data and the backward transport of the loss — and show in what sense they coincide when learning is complete: their pairing is conserved in depth; under minimal action the velocity is the gradient of the backward field, every token moves on a great circle at constant speed, and trajectories never cross; with weight decay adjacent layers satisfy $`W_\ell W_\ell^{\!\top}=W_{\ell+1}^{\!\top}W_{\ell+1}`$; and for an attention head forward = backward is detailed balance. The geometric core is a proposition: *self-attention is mean curvature flow*. In the continuum limit one attention step moves the data manifold by half its mean curvature vector, plus a mean-shift term, so the surfaces attention leaves fixed are exactly the minimal submanifolds of the sphere, and the simplest fixed point of $`H`$ heads is the generalised Clifford torus. We catalogue the minimal surfaces of $`\mathbb{R}^5`$ to $`\mathbb{R}^8`$, show that a forest of them is a graph whose nodes are Plücker vectors and whose edges obey a Kirchhoff law, and compute why Simons’ threshold is eight. Because the claim in the title is strong, we are equally explicit about what fails: the five-dimensional peak of the unit ball is an artefact of the unit of length, Simons’ theorem is a statement about codimension one, and the hundred-fold savings quoted for low-dimensional surrogates do not survive contact with an experiment. What survives is an accounting. Training pays three taxes: a *search* tax (polynomial in $`d`$, removable by integration — measured in a single-index model as $`d^{1.7}`$ samples against $`d^{1.1}`$, a factor of $`34`$ in data and $`6`$ in arithmetic at $`d=512`$), a *width* tax (a bounded factor, $`(k+2)/k`$; measured $`1.37`$ on a small transformer), and a *backward* tax (at most three; attempted and not collected). The same transformer, once trained, moves tokens equal distances per block but along a path twice as long as the geodesic, and its heads stay as irreversible as random matrices. We separate three meanings of “fully learnt” — a stationary point of the loss, the minimal-action optimum, and a fixed point of the renormalisation step, where the backward operator is the forward one with its current reversed — and test each. Training longer does not straighten the path; a third of the transport can be removed at no cost and the rest cannot; one block iterated approaches a fixed point too slowly for a one-step backward pass to work; and a task with no arrow of time drives attention towards detailed balance without being asked. Fifty-three numerical checks and twenty-four training runs accompany the text.
+Almost all of a high-dimensional sphere lies within $`d^{-1/2}`$ of any equator. This paper turns that one fact into a working calculus and asks what it says about the cost of training a transformer. On the sphere $`\mathbb{S}^{d-1}(\sqrt d)`$, where normalisation layers put every token, the Laplace–Beltrami operator is *exactly* $`\Delta_{\mathbb{S}}=\mathcal{L}-\tfrac1d\,\mathsf{E}(\mathsf{E}-2)`$: the Ornstein–Uhlenbeck operator plus a single $`1/d`$ correction built from the Euler operator. Everything else follows from that line. Stokes’ theorem on a cap becomes Stein’s lemma with a boundary term; every Taylor series becomes a Stokes integral (the Hermite coefficients of $`f`$ are the Taylor coefficients of its spherical average, and each integration by parts raises the dimension of the sphere by two); a smooth activation at $`d=784`$ is linear to four digits; and the softmax kernel $`e^{\beta u}`$ has a *Poisson$`(\beta^2)`$* spectrum over polynomial degree, so the inverse temperature of an attention head is the square root of the degree it computes. We then write training as a pair of flows — the forward transport of the data and the backward transport of the loss — and show in what sense they coincide when learning is complete: their pairing is conserved in depth; under minimal action the velocity is the gradient of the backward field, every token moves on a great circle at constant speed, and trajectories never cross; with weight decay adjacent layers satisfy $`W_\ell W_\ell^{\!\top}=W_{\ell+1}^{\!\top}W_{\ell+1}`$; and for an attention head forward = backward is detailed balance. The geometric core is a proposition: *self-attention is mean curvature flow*. In the continuum limit one attention step moves the data manifold by half its mean curvature vector, plus a mean-shift term, so the surfaces attention leaves fixed are exactly the minimal submanifolds of the sphere, and the simplest fixed point of $`H`$ heads is the generalised Clifford torus. We catalogue the minimal surfaces of $`\mathbb{R}^5`$ to $`\mathbb{R}^8`$, show that a forest of them is a graph whose nodes are Plücker vectors and whose edges obey a Kirchhoff law, and compute why Simons’ threshold is eight. Because the claim in the title is strong, we are equally explicit about what fails: the five-dimensional peak of the unit ball is an artefact of the unit of length, Simons’ theorem is a statement about codimension one, and the hundred-fold savings quoted for low-dimensional surrogates do not survive contact with an experiment. What survives is an accounting. Training pays three taxes: a *search* tax (polynomial in $`d`$, removable by integration — measured in a single-index model as $`d^{1.7}`$ samples against $`d^{1.1}`$, a factor of $`34`$ in data and $`6`$ in arithmetic at $`d=512`$), a *width* tax (a bounded factor, $`(k+2)/k`$; measured $`1.37`$ on a small transformer), and a *backward* tax (at most three; partly collected, at no net gain so far). The same transformer, once trained, moves tokens equal distances per block but along a path twice as long as the geodesic, and its heads stay as irreversible as random matrices. We separate three meanings of “fully learnt” — a stationary point of the loss, the minimal-action optimum, and a fixed point of the renormalisation step, where the backward operator is the forward one with its current reversed — and test each. Training longer does not straighten the path; a third of the transport can be removed at no cost and the rest cannot; a task with no arrow of time drives attention towards detailed balance without being asked; and a single block, iterated with a rescaling to the sphere after each application, does settle on a fixed point, where a backward pass through one application trains it with $`1.5`$ times less arithmetic than the full backward pass. That network is still $`0.10`$ nats behind an ordinary transformer at equal arithmetic: the saving is real and is not yet a net one. Fifty-three numerical checks and fifty-four training runs accompany the text.
 
 **Keywords.** concentration of measure; Stokes’ theorem; Stein’s lemma; Pizzetti’s formula; Hermite and Gegenbauer expansions; self-attention; mean curvature flow; minimal submanifolds of spheres; Takahashi’s theorem; Simons cone; renormalisation group; information exponent; optimal transport.
 
@@ -642,7 +642,7 @@ Where training goes. Loss is validation loss in nats per character. $`^\dagger`$
 
 <figure data-latex-placement="h">
 <img src="figures/fig5_fixed_point.png" />
-<figcaption>Left: the angle a token moves at each application of a block. Separate blocks do equal work; one block iterated contracts, and keeps contracting when applied four more times (dashed); the task without a direction contracts although its blocks are separate. Centre: the price of a straighter path. Right: detailed balance of the attention chains in the task without a direction, before and after training.</figcaption>
+<figcaption>Left: the angle a token moves at each application of a block. Separate blocks do equal work; one block iterated contracts, and keeps shrinking when applied four more times (dashed); so does the task without a direction. Most of this shrinkage is growth of the norm of the stream (see the text); Figure 6 shows the iteration with the rescaling. Centre: the price of a straighter path. Right: detailed balance of the attention chains in the task without a direction, before and after training.</figcaption>
 </figure>
 
 ##### Convergence alone does not straighten the path.
@@ -655,7 +655,7 @@ A small transport cost ($`\lambda=0.01`$) leaves the loss unchanged to three dig
 
 ##### One block iterated heads for a fixed point and does not arrive.
 
-With tied weights the step contracts by a factor of about $`0.72`$ per application, consecutive displacements align (cosines $`0.33`$, $`0.58`$, $`0.74`$) and the path ratio falls to $`1.40`$: this is what an approach to a fixed point looks like. It costs $`0.14`$ nats at equal steps, with a quarter of the block parameters. But four applications are not convergence. Applied four more times the block keeps moving tokens ($`0.22`$, $`0.18`$, $`0.16`$, $`0.14`$ radians, a contraction of only $`0.87`$), and the loss read out there is $`2.2`$ to $`2.3`$: the network has learnt to be read after exactly four steps.
+With tied weights the angle step shrinks by a factor of about $`0.72`$ per application, consecutive displacements align (cosines $`0.33`$, $`0.58`$, $`0.74`$) and the path ratio falls to $`1.40`$. This looks like an approach to a fixed point; most of the shrinkage is not one, for a reason given in the next subsection. It costs $`0.14`$ nats at equal steps, with a quarter of the block parameters. But four applications are not convergence. Applied four more times the block keeps moving tokens ($`0.22`$, $`0.18`$, $`0.16`$, $`0.14`$ radians, a contraction of only $`0.87`$), and the loss read out there is $`2.2`$ to $`2.3`$: the network has learnt to be read after exactly four steps.
 
 ##### The cheap backward pass is not collected.
 
@@ -669,7 +669,7 @@ This is the result that supports the fixed-point reading. In the task with no ar
 
 - the kernel of the first block becomes more symmetric (antisymmetric share $`0.36`$, against $`0.47`$ in the causal model); later blocks stay near $`0.46`$–$`0.49`$;
 
-- the step contracts with depth, $`0.89,0.44,0.29,0.29`$, as in the tied network and unlike the causal baseline;
+- the angle step shrinks with depth, $`0.89,0.44,0.29,0.29`$, unlike the causal baseline (but see the next subsection: most of this is growth of the norm);
 
 - every block after the first can be removed for $`0.04`$ to $`0.25`$ nats, against $`0.7`$ to $`1.8`$ in the causal model;
 
@@ -677,15 +677,73 @@ This is the result that supports the fixed-point reading. In the task with no ar
 
 Nothing in the loss asked for any of this. A network trained on a symmetric task behaves as an iteration towards a reversible fixed point; the same network trained to predict the next character does not.
 
-### 10.6 The backward tax
+### 10.6 The renormalisation step, with the rescaling
 
-The backward pass costs about twice the forward pass, so it is two thirds of training. At a fixed point with strong contraction it costs one block instead of $`L`$, and the saving $`3L/(L+2)`$ tends to three. The measurements locate what stands in the way. First, the direction of the task: a causal model carries a current that the reversible theory does not describe, and its blocks differentiate with training. Second, the contraction: a tied block trained by the ordinary loss contracts at $`0.7`$ to $`0.9`$, too weakly for the one-application gradient. Local learning rules built on the symmetric picture exist \[31, 49\] and have not matched back-propagation at scale; the same two obstacles apply to them. The tax is therefore still uncollected here, with one concrete lead: the symmetric task reaches the fixed-point regime without being asked, so that is where a cheap backward pass should be tried first, with the contraction rate trained as an explicit target.
+The last two findings carry a flaw, and repairing it changes the conclusion. In the networks above the stream is never rescaled: each block adds to it, its norm grows with depth (by a factor of $`1.8`$ in the iterated block, $`2.9`$ in the task without a direction), and the angle moved by a token shrinks for that reason alone. Multiplied back by the norm, the iterated block’s updates fall only from $`0.69`$ to $`0.42`$ over four applications, and those of the task without a direction from $`1.07`$ to $`0.66`$. The shrinking steps reported above are therefore mostly not an approach to a fixed point. (The alignment of consecutive steps, the detailed-balance measurements and the cost of removing a block do not depend on the norm and stand.)
 
-### 10.7 What is not claimed
+A renormalisation step has two halves, a coarse-graining and a rescaling, and the networks above had only the first. The step proper is
+``` math
+\Phi_u(s)=\mathrm{proj}_{\mathbb{S}^{d-1}(\sqrt d)}\bigl(s+u+f_\theta(s+u)\bigr),
+```
+one tied block $`f_\theta`$, the stream put back on the sphere after every application, and the embedding $`u`$ of the input injected each time, as in a deep equilibrium model \[3\]. We train this network with $`K`$ applications, and measure the contraction directly from the Jacobian $`J=\partial_s\Phi_u`$ at the last state: the *typical gain* $`\mathbb{E}|Jv|/|v|`$ over random $`v`$, and the largest singular value. One unit of arithmetic is one forward application of the block for one step; a backward application costs two. The baseline spends $`12`$ units a step; $`\Phi`$ with $`K=8`$ spends $`24`$ with the full backward pass and $`10`$ with the backward pass through the last application only.
+
+| Causal task | Steps | Arithmetic | Loss | Loss read after $`2K`$ |
+|:---|:---|:---|:---|:---|
+| Four separate blocks (baseline) | $`2000`$ | $`24{,}000`$ | $`1.517`$ | — |
+| $`\Phi`$, $`K=8`$, full backward | $`2000`$ | $`48{,}000`$ | $`1.699`$ | $`1.720`$ |
+| $`\Phi`$, $`K=8`$, one-application backward | $`2000`$ | $`20{,}000`$ | $`1.842`$ | $`1.855`$ |
+| $`\Phi`$, $`K=8`$, one-application backward | $`4800`$ | $`48{,}000`$ | $`1.612`$ | $`1.643`$ |
+| $`\Phi`$, $`K=2`$, one-application backward | $`6000`$ | $`24{,}000`$ | $`1.616`$ | $`1.873`$ |
+| $`\Phi`$, $`K=3`$, one-application backward | $`4800`$ | $`24{,}000`$ | $`1.631`$ | $`1.725`$ |
+| $`\Phi`$, $`K=4`$, one-application backward | $`4000`$ | $`24{,}000`$ | $`1.669`$ | $`1.729`$ |
+| $`\Phi`$, $`K=6`$, one-application backward | $`3000`$ | $`24{,}000`$ | $`1.719`$ | $`1.752`$ |
+| $`\Phi`$, $`K=2`$, width $`256`$ | $`1500`$ | $`24{,}000`$ | $`1.679`$ | $`1.814`$ |
+| $`\Phi`$, $`K=3`$, width $`256`$ | $`1200`$ | $`24{,}000`$ | $`1.718`$ | $`1.759`$ |
+
+The renormalisation step on the causal task; means of two seeds, which agree to $`0.03`$ nats in every row. The last column reads the prediction out after twice as many applications as were trained: at a fixed point it equals the loss.
+
+<figure data-latex-placement="h">
+<img src="figures/fig6_rg_step.png" />
+<figcaption>Left: with the rescaling, the iteration converges; applications beyond the trained eight are dashed. Centre: loss against arithmetic for the full and the one-application backward pass, with the ordinary transformer for reference. Right: the number of applications at the baseline’s budget.</figcaption>
+</figure>
+
+##### The fixed point is real, and a causal model can sit at one.
+
+With $`K=8`$ the step falls from $`1.31`$ radians to $`0.05`$ ($`1.31,0.49,0.31,0.21,0.14,0.10,0.07,0.05`$) and keeps falling afterwards; read out after sixteen applications instead of eight, the loss changes by $`0.02`$ nats. The antisymmetric share of the kernels is still $`0.51`$. This is the steady state with a current that Proposition 10.2 allows: a fixed point does not require reversibility.
+
+##### At the fixed point the cheap backward pass wins.
+
+At equal steps the one-application gradient is worse ($`1.842`$ against $`1.699`$) and each step costs $`0.41`$ of the time (measured; the count gives $`10/24`$). At equal arithmetic it is better: $`1.612`$ against $`1.699`$, both seeds. It reaches the full method’s final loss with $`32{,}400`$ units instead of $`48{,}000`$, a saving of a factor $`1.48`$. On the task without a direction, run for $`5000`$ steps, the same holds with more noise: both methods leave a long plateau at about the same step, so the cheap one reaches a loss of $`2.2`$ with $`1.4`$ and $`2.5`$ times less arithmetic in the two seeds; at equal steps the full method ends lower ($`1.53`$, $`1.75`$ against $`1.89`$, $`2.08`$). This is the first place in the paper where part of the backward tax is actually collected.
+
+##### Contraction is not one number.
+
+The typical gain of the trained step is $`0.74`$ ($`0.62`$ under the one-application gradient; $`0.47`$ at initialisation). Its largest singular value is $`19`$ ($`7`$; $`0.6`$ at initialisation). The iteration converges, so the spectral radius is at most one, but the map is far from a contraction in norm: training builds a few directions along which a perturbation is amplified before it decays, in a bulk that contracts. In the language of Section 6 these are the relevant directions, and a fixed point with none would compute nothing. The estimate $`\rho/(1-\rho)`$ of the previous subsection is too crude for such a map; the one-application gradient works here although no norm bound says it should.
+
+##### Training the contraction down buys nothing.
+
+Adding a penalty on $`|J^{\!\top}v|^2/|v|^2`$ does what it is asked: the typical gain falls to $`0.05`$–$`0.09`$ and the iteration converges in two or three applications instead of five to eight. It doubles the cost of a step, and at $`2000`$ steps on the task without a direction the penalised runs were still on the plateau ($`3.3`$–$`3.4`$) that unpenalised runs had begun to leave ($`2.8`$–$`3.4`$). A strongly contracting step is a shallow network. The cheap backward pass wants contraction; computation wants relevant directions; the trained network keeps the second.
+
+##### Depth of iteration is not free, and the ordinary transformer is still ahead.
+
+With the one-application gradient the backward pass costs two units whatever $`K`$ is, so the arithmetic is nearly all forward. At the baseline’s budget fewer applications are better: the loss rises from $`1.616`$ at $`K=2`$ to $`1.719`$ at $`K=6`$. At $`K=2`$ the network is not at a fixed point (reading out after four applications costs $`0.26`$ nats), so the best point of this family is the one that has stopped being the family. And the best is $`0.10`$ nats behind four separate blocks at the same arithmetic. Doubling the width, which gives the tied block the parameters of the four separate ones, does not close the gap ($`1.68`$).
+
+On the task without a direction, the kernels of the tied block become markedly more symmetric: antisymmetric share $`0.23`$–$`0.31`$ in four runs, against $`0.48`$–$`0.52`$ in the causal ones. The flux measure is mixed in this architecture ($`0.10`$–$`0.21`$ from $`0.23`$).
+
+### 10.7 The backward tax
+
+The backward pass costs about twice the forward pass, so it is two thirds of training. The measurements now say three things about it.
+
+*It can be collected at a fixed point.* With the rescaling a network settles on a fixed point of its own step, causal or not, and there a backward pass through one application trains it with a factor $`1.5`$ less arithmetic than the full backward pass. The ceiling of this saving, $`3K/(K+2)`$, is $`2.4`$ at $`K=8`$.
+
+*It does not pay yet.* The fixed-point network is itself more expensive than the transformer it replaces, because it spends on forward applications what it saves on backward ones. At equal arithmetic it is $`0.10`$ nats behind in this experiment. No net saving in the energy of training a causal language model has been shown.
+
+*Where the remainder is.* The forward applications before the last carry no gradient and need not be exact: they could be run at lower precision, started from the previous step’s fixed point, or accelerated, none of which was tried. And the backward signal lives in a few amplified directions of the step, which suggests a correction of low rank to the one-application gradient in place of the full series. Local learning rules built on the symmetric picture exist \[31, 49\] and have not matched back-propagation at scale; the result here is weaker than what they aim for and is measured.
+
+### 10.8 What is not claimed
 
 One can replace a transformer block by a small number of low-dimensional autoencoding charts and count parameters and FLOPs. The count comes out twenty times smaller in parameters and, with sparse routing, hundreds of times smaller in FLOPs. That is arithmetic about a different and much smaller model. It says nothing about whether the small model computes the same function, and I know of no measurement that it does. The dimension usually proposed for the charts, seven, rests on the two arguments dismissed in Section 8. No such figure is reported here.
 
-### 10.8 A programme
+### 10.9 A programme
 
 Ranked by how much evidence stands behind each.
 
@@ -699,7 +757,7 @@ Ranked by how much evidence stands behind each.
 
 5.  **Pay for transport.** Add the kinetic energy of Theorem 5.2 to the loss with a small weight. Measured: a third of the transport goes at no cost in loss, and the work per block evens out. It does not buy a shallower network.
 
-6.  **Iterate one block to its fixed point, and train the contraction.** The route to the backward tax (Proposition 10.2). Measured here and *not* working at depth four on a causal model; the symmetric task is where to try next.
+6.  **Iterate one block to its fixed point, and train the fixed point with a one-application gradient.** The route to the backward tax (Proposition 10.2). Measured: a factor of $`1.5`$ in arithmetic against the full backward pass on the same network, and still $`0.10`$ nats behind an ordinary transformer at equal arithmetic. The forward applications are now the cost; making them cheap is the next step.
 
 None of these is a hundred-fold saving. On the evidence in this paper the honest estimate for the total is a small integer factor, obtained by stacking the three taxes, with the search tax the only one that can grow with scale.
 
@@ -737,7 +795,7 @@ Each of the following is a measurement that could come out the other way.
 
 8.  **Integration beats descent where it applies.** Any feature that a second-order Stein statistic can see is found with $`O(d)`$ samples by an eigenvector computation, and SGD from that start has no search phase.
 
-**Open Questions 11.1**. (i) Is there a version of Theorem 7.1 for non-symmetric kernels, in which the antisymmetric part appears as a drift along the manifold, a magnetic term? (ii) Which closed minimal submanifolds of the sphere are *stable* fixed points of the attention flow with mean shift? Great spheres are unstable under mean shift (tokens cluster); is the Clifford product stable for $`H\ge2`$? (iii) What is the classification of stationary junctions of three-dimensional sheets, and does it bound the number of ways heads can share a subspace? (iv) Can the degree of a head, $`\beta^2`$, be scheduled rather than learned, growing with the affordable dimension (Heuristic 8.1)? (v) The forward = backward optimum has a symmetric Jacobian. Is there a training rule that uses this, in the manner of equilibrium propagation \[49\] or the forward-forward algorithm \[31\], without their loss of accuracy? The one-application gradient of Section 10 fails at a contraction of $`0.7`$ to $`0.9`$; can the contraction be trained down without losing the function? (vi) Does the equator tax have a measurable analogue in language models, in the form of features whose first appearance in training is delayed polynomially in width?
+**Open Questions 11.1**. (i) Is there a version of Theorem 7.1 for non-symmetric kernels, in which the antisymmetric part appears as a drift along the manifold, a magnetic term? (ii) Which closed minimal submanifolds of the sphere are *stable* fixed points of the attention flow with mean shift? Great spheres are unstable under mean shift (tokens cluster); is the Clifford product stable for $`H\ge2`$? (iii) What is the classification of stationary junctions of three-dimensional sheets, and does it bound the number of ways heads can share a subspace? (iv) Can the degree of a head, $`\beta^2`$, be scheduled rather than learned, growing with the affordable dimension (Heuristic 8.1)? (v) The forward = backward optimum has a symmetric Jacobian. Is there a training rule that uses this, in the manner of equilibrium propagation \[49\] or the forward-forward algorithm \[31\], without their loss of accuracy? The one-application gradient of Section 10 works at a fixed point whose step has typical gain $`0.7`$ and largest singular value near $`10`$; is the full gradient the one-application gradient plus a correction of low rank along the amplified directions? (vi) Does the equator tax have a measurable analogue in language models, in the form of features whose first appearance in training is delayed polynomially in width?
 
 ## Appendix A. Reproducibility
 
@@ -747,9 +805,9 @@ All code is in the directory of this paper.
 
 - `exp_search_phase.py` — the single-index experiment of Section 10; its output is `results_search.json`.
 
-- `exp_transformer.py` (arguments: mode, seed, steps) — the character-level transformer; modes `base`, `grown`, `bigram`, `wd0`, and for the fixed-point experiments `long`, `kin`$`\lambda`$, `tied`, `tiedjfb`, `masked`; one JSON file per run.
+- `exp_transformer.py` (arguments: mode, seed, steps) — the character-level transformer; modes `base`, `grown`, `bigram`, `wd0`, and for the fixed-point experiments `long`, `kin`$`\lambda`$, `tied`, `tiedjfb`, `masked`, and the renormalisation step as flags joined by `+` (`rg`, `K8`, `jfb`, `jr1`, `masked`); one JSON file per run.
 
-- `make_figures.py` — the five figures.
+- `make_figures.py` — the six figures.
 
 - `run_experiments.sh` — creates the pinned conda environment (`requirements.txt`) and runs everything.
 
